@@ -1,0 +1,13 @@
+{
+  "name": "consultorio",
+  "private": true,
+  "description": "Recordatorios automáticos de citas y lista de espera para un médico independiente",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "instalar": "npm --prefix server install && npm --prefix web install",
+    "build": "npm run instalar && npm --prefix web run build",
+    "start": "npm --prefix server start",
+    "dev": "npm --prefix server run dev & npm --prefix web run dev",
+    "test": "npm --prefix server test"
+  }
+}

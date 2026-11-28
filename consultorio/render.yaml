@@ -1,0 +1,23 @@
+# Despliegue en un clic en Render (Blueprint). El disco guarda la base SQLite.
+services:
+  - type: web
+    name: consultorio
+    runtime: docker
+    rootDir: consultorio
+    plan: starter            # el disco persistente requiere plan de pago
+    healthCheckPath: /salud
+    disk:
+      name: datos
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: PUBLIC_URL
+        sync: false
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: WA_TOKEN
+        sync: false
+      - key: WA_PHONE_ID
+        sync: false
