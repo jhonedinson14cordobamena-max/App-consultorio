@@ -1,6 +1,9 @@
 import { Router } from "express"
 import { leerConfig, CONFIG_DEFECTO } from "../db.js"
-import { crearCita, cambiarEstado, obtenerCita, ErrorNegocio } from "../servicios/agenda.js"
+import { crearCita, cambiarEstado, obtenerCita, reprogramarCita, notificarNuevaCita, ErrorNegocio } from "../servicios/agenda.js"
+import { horariosLibres } from "../servicios/disponibilidad.js"
+import { zonaValida } from "../servicios/zona.js"
+import { urlPublica } from "../servicios/formato.js"
 import { ofrecerHueco } from "../servicios/listaEspera.js"
 import { canalActivo } from "../servicios/mensajeria.js"
 import { soloDigitos } from "../servicios/formato.js"
@@ -17,6 +20,7 @@ export function rutasApi(db) {
   r.get("/resumen", h((req, res) => {
     const ahora = new Date().toISOString()
     const en7 = new Date(Date.now() + 7 * 86400_000).toISOString()
+    const hace90 = new Date(Date.now() - 90 * 86400_000).toISOString()
     const uno = (sql, ...p) => Object.values(db.prepare(sql).get(...p))[0]
     res.json({
       canal: canalActivo(),
@@ -25,6 +29,13 @@ export function rutasApi(db) {
       en_espera: uno("SELECT COUNT(*) FROM lista_espera WHERE estado IN ('esperando','ofrecido')"),
       recordatorios_hoy: uno("SELECT COUNT(*) FROM recordatorios WHERE estado = 'enviado' AND enviado_en >= ?", ahora.slice(0, 10)),
       huecos_recuperados: uno("SELECT COUNT(*) FROM ofertas WHERE estado = 'aceptada'"),
+      reservas_online_30_dias: uno("SELECT COUNT(*) FROM citas WHERE origen = 'online' AND creado_en >= ?", new Date(Date.now() - 30 * 86400_000).toISOString()),
+      // Tasa de inasistencia (no-show) de los últimos 90 días
+      tasa_inasistencia: (() => {
+        const f = db.prepare("SELECT SUM(estado = 'no_asistio') AS no, COUNT(*) AS total FROM citas WHERE estado IN ('completada','no_asistio') AND inicio >= ?").get(hace90)
+        return f.total ? Math.round((100 * f.no) / f.total) : null
+      })(),
+      enlace_reserva: urlPublica("/reservar"),
     })
   }))
 
@@ -56,6 +67,27 @@ export function rutasApi(db) {
     res.json(db.prepare("SELECT * FROM pacientes WHERE id = ?").get(p.id))
   }))
 
+  /** Derecho al olvido (RGPD/GDPR): borra al paciente, sus citas y su historial de mensajes. */
+  r.delete("/pacientes/:id", h((req, res) => {
+    const id = Number(req.params.id)
+    db.prepare("DELETE FROM mensajes WHERE paciente_id = ?").run(id)
+    const { changes } = db.prepare("DELETE FROM pacientes WHERE id = ?").run(id)
+    if (!changes) throw new ErrorNegocio("Paciente no encontrado", 404)
+    res.json({ ok: true })
+  }))
+
+  /** Exportar los datos de un paciente (portabilidad RGPD / solicitud de registros HIPAA). */
+  r.get("/pacientes/:id/exportar", h((req, res) => {
+    const p = db.prepare("SELECT * FROM pacientes WHERE id = ?").get(req.params.id)
+    if (!p) throw new ErrorNegocio("Paciente no encontrado", 404)
+    res.attachment(`paciente-${p.id}.json`).json({
+      paciente: p,
+      citas: db.prepare("SELECT id, inicio, fin, motivo, estado, origen, creado_en FROM citas WHERE paciente_id = ?").all(p.id),
+      lista_espera: db.prepare("SELECT * FROM lista_espera WHERE paciente_id = ?").all(p.id),
+      mensajes: db.prepare("SELECT canal, texto, estado, creado_en FROM mensajes WHERE paciente_id = ?").all(p.id),
+    })
+  }))
+
   // ── Citas ──
   r.get("/citas", h((req, res) => {
     const desde = req.query.desde || new Date(Date.now() - 86400_000).toISOString()
@@ -68,13 +100,20 @@ export function rutasApi(db) {
     ).all(desde, hasta))
   }))
 
-  r.post("/citas", h((req, res) => {
+  r.post("/citas", h(async (req, res) => {
     const { paciente_id, inicio, duracion_min, motivo } = req.body ?? {}
-    res.status(201).json(crearCita(db, { pacienteId: paciente_id, inicio, duracionMin: duracion_min, motivo }))
+    const cita = crearCita(db, { pacienteId: paciente_id, inicio, duracionMin: duracion_min, motivo })
+    if (req.body.notificar !== false) await notificarNuevaCita(db, cita)
+    res.status(201).json(cita)
   }))
 
   r.patch("/citas/:id", h(async (req, res) => {
-    const { estado } = req.body ?? {}
+    const { estado, inicio } = req.body ?? {}
+    if (inicio) {
+      const nueva = await reprogramarCita(db, Number(req.params.id), inicio)
+      await notificarNuevaCita(db, nueva)
+      return res.json(nueva)
+    }
     if (!ESTADOS.includes(estado)) throw new ErrorNegocio("Estado inválido")
     res.json(await cambiarEstado(db, Number(req.params.id), estado))
   }))
@@ -129,6 +168,39 @@ export function rutasApi(db) {
     res.status(201).json(oferta)
   }))
 
+  // ── Horario de atención, bloqueos y disponibilidad ──
+  const HHMM = /^([01]\d|2[0-3]):[0-5]\d$/
+  r.get("/horarios", h((req, res) => res.json(db.prepare("SELECT * FROM horarios ORDER BY dia_semana, inicio").all())))
+
+  /** Reemplaza todo el horario semanal: [{ dia_semana, inicio, fin }]. */
+  r.put("/horarios", h((req, res) => {
+    const franjas = Array.isArray(req.body) ? req.body : []
+    for (const f of franjas)
+      if (!(f.dia_semana >= 0 && f.dia_semana <= 6) || !HHMM.test(f.inicio) || !HHMM.test(f.fin) || f.inicio >= f.fin)
+        throw new ErrorNegocio("Franja inválida: usa HH:MM y que el inicio sea antes del fin")
+    db.exec("BEGIN")
+    try {
+      db.exec("DELETE FROM horarios")
+      const ins = db.prepare("INSERT INTO horarios (dia_semana, inicio, fin) VALUES (?, ?, ?)")
+      for (const f of franjas) ins.run(f.dia_semana, f.inicio, f.fin)
+      db.exec("COMMIT")
+    } catch (e) { db.exec("ROLLBACK"); throw e }
+    res.json(db.prepare("SELECT * FROM horarios ORDER BY dia_semana, inicio").all())
+  }))
+
+  r.get("/bloqueos", h((req, res) => res.json(db.prepare("SELECT * FROM bloqueos WHERE hasta >= ? ORDER BY desde").all(new Date().toISOString()))))
+  r.post("/bloqueos", h((req, res) => {
+    const { desde, hasta, motivo } = req.body ?? {}
+    const a = new Date(desde), b = new Date(hasta)
+    if (isNaN(a) || isNaN(b) || a >= b) throw new ErrorNegocio("Rango inválido")
+    const { lastInsertRowid } = db.prepare("INSERT INTO bloqueos (desde, hasta, motivo) VALUES (?, ?, ?)").run(a.toISOString(), b.toISOString(), motivo || null)
+    const choques = db.prepare("SELECT COUNT(*) n FROM citas WHERE estado IN ('programada','confirmada') AND inicio < ? AND fin > ?").get(b.toISOString(), a.toISOString()).n
+    res.status(201).json({ ...db.prepare("SELECT * FROM bloqueos WHERE id = ?").get(lastInsertRowid), citas_afectadas: choques })
+  }))
+  r.delete("/bloqueos/:id", h((req, res) => { db.prepare("DELETE FROM bloqueos WHERE id = ?").run(req.params.id); res.json({ ok: true }) }))
+
+  r.get("/disponibles", h((req, res) => res.json(horariosLibres(db, { dias: Number(req.query.dias) || 14, desdeMs: Date.now(), duracionMin: req.query.duracion_min }))))
+
   // ── Mensajes y configuración ──
   r.get("/mensajes", h((req, res) => {
     res.json(db.prepare(
@@ -140,6 +212,8 @@ export function rutasApi(db) {
   r.get("/configuracion", h((req, res) => res.json(leerConfig(db))))
 
   r.put("/configuracion", h((req, res) => {
+    if (req.body?.zona_horaria && !zonaValida(req.body.zona_horaria)) throw new ErrorNegocio("Zona horaria no válida (ej. America/Bogota, Europe/Madrid, America/New_York)")
+    if (req.body?.idioma) try { new Intl.DateTimeFormat(req.body.idioma) } catch { throw new ErrorNegocio("Idioma no válido (ej. es-CO, es-ES, en-US)") }
     const up = db.prepare("UPDATE configuracion SET valor = ? WHERE clave = ?")
     for (const k of Object.keys(CONFIG_DEFECTO)) if (req.body?.[k] !== undefined) up.run(String(req.body[k]), k)
     res.json(leerConfig(db))

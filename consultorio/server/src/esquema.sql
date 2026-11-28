@@ -25,7 +25,7 @@ CREATE TABLE IF NOT EXISTS citas (
   estado       TEXT NOT NULL DEFAULT 'programada'
                CHECK (estado IN ('programada','confirmada','cancelada','completada','no_asistio')),
   token        TEXT NOT NULL UNIQUE,          -- enlace público para confirmar / cancelar
-  origen       TEXT NOT NULL DEFAULT 'manual' CHECK (origen IN ('manual','lista_espera')),
+  origen       TEXT NOT NULL DEFAULT 'manual' CHECK (origen IN ('manual','lista_espera','online')),
   creado_en    TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now')),
   actualizado_en TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now'))
 );
@@ -83,4 +83,20 @@ CREATE TABLE IF NOT EXISTS mensajes (
   estado      TEXT NOT NULL,                  -- enviado | fallido
   error       TEXT,
   creado_en   TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now'))
+);
+
+-- Horario de atención semanal (hora local del consultorio). Varias franjas por día = pausas.
+CREATE TABLE IF NOT EXISTS horarios (
+  id          INTEGER PRIMARY KEY,
+  dia_semana  INTEGER NOT NULL CHECK (dia_semana BETWEEN 0 AND 6),  -- 0 = domingo
+  inicio      TEXT NOT NULL,                  -- "08:00"
+  fin         TEXT NOT NULL                   -- "12:00"
+);
+
+-- Vacaciones, congresos, festivos: no se ofrecen horarios en estos rangos (UTC).
+CREATE TABLE IF NOT EXISTS bloqueos (
+  id      INTEGER PRIMARY KEY,
+  desde   TEXT NOT NULL,
+  hasta   TEXT NOT NULL,
+  motivo  TEXT
 );

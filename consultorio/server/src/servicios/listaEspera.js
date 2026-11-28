@@ -1,7 +1,8 @@
 import { randomBytes } from "node:crypto"
 import { leerConfig, transaccion, ahoraISO } from "../db.js"
 import { enviarMensaje } from "./mensajeria.js"
-import { fechaLegible, urlPublica } from "./formato.js"
+import { fechaCfg, urlPublica } from "./formato.js"
+import { textos } from "./textos.js"
 
 /**
  * Busca a la siguiente persona de la lista de espera que acepte ese horario
@@ -50,10 +51,7 @@ export async function ofrecerHueco(db, inicio, fin) {
   await enviarMensaje(db, {
     pacienteId: candidato.paciente_id,
     telefono: candidato.telefono,
-    texto:
-      `Hola ${candidato.nombre.split(" ")[0]}, se liberó un espacio en ${cfg.nombre_consultorio}: ` +
-      `${fechaLegible(inicio, cfg.zona_horaria)}\n` +
-      `Tienes ${cfg.oferta_minutos} minutos para tomarlo aquí: ${urlPublica(`/o/${token}`)}`,
+    texto: textos(cfg).oferta({ nombre: candidato.nombre, consultorio: cfg.nombre_consultorio, cuando: fechaCfg(inicio, cfg), minutos: cfg.oferta_minutos, url: urlPublica(`/o/${token}`) }),
   })
   return db.prepare("SELECT * FROM ofertas WHERE id = ?").get(oferta.id)
 }
@@ -64,18 +62,18 @@ export async function responderOferta(db, token, acepta, crearCita) {
     `SELECT o.*, le.paciente_id, le.motivo FROM ofertas o
      JOIN lista_espera le ON le.id = o.lista_espera_id WHERE o.token = ?`
   ).get(token)
-  if (!of) return { ok: false, mensaje: "Enlace no válido." }
-  if (of.estado !== "pendiente") return { ok: false, mensaje: "Esta oferta ya no está disponible." }
+  if (!of) return { ok: false, clave: "invalida" }
+  if (of.estado !== "pendiente") return { ok: false, clave: "no_disponible" }
   if (of.expira_en < ahoraISO()) {
     await expirarOferta(db, of)
-    return { ok: false, mensaje: "El tiempo para tomar este espacio ya terminó." }
+    return { ok: false, clave: "vencida" }
   }
 
   if (!acepta) {
     db.prepare("UPDATE ofertas SET estado = 'rechazada' WHERE id = ?").run(of.id)
     db.prepare("UPDATE lista_espera SET estado = 'esperando' WHERE id = ?").run(of.lista_espera_id)
     await ofrecerHueco(db, of.inicio, of.fin)
-    return { ok: true, mensaje: "Entendido. Sigues en la lista de espera." }
+    return { ok: true, clave: "rechazada" }
   }
 
   const duracion = (new Date(of.fin) - new Date(of.inicio)) / 60_000
@@ -85,11 +83,11 @@ export async function responderOferta(db, token, acepta, crearCita) {
   } catch (e) {
     db.prepare("UPDATE ofertas SET estado = 'anulada' WHERE id = ?").run(of.id)
     db.prepare("UPDATE lista_espera SET estado = 'esperando' WHERE id = ?").run(of.lista_espera_id)
-    return { ok: false, mensaje: "Lo sentimos, ese espacio ya fue tomado. Sigues en la lista de espera." }
+    return { ok: false, clave: "tomada" }
   }
   db.prepare("UPDATE ofertas SET estado = 'aceptada', cita_id = ? WHERE id = ?").run(cita.id, of.id)
   db.prepare("UPDATE lista_espera SET estado = 'asignado' WHERE id = ?").run(of.lista_espera_id)
-  return { ok: true, mensaje: "¡Listo! Tu cita quedó agendada.", cita }
+  return { ok: true, clave: "aceptada", cita }
 }
 
 async function expirarOferta(db, of) {

@@ -8,15 +8,28 @@ export const CONFIG_DEFECTO = {
   recordatorios_horas: "24,2",          // horas antes de la cita
   oferta_minutos: "30",                 // tiempo para aceptar un hueco liberado
   duracion_cita_min: "30",
+  idioma: "es-CO",                      // idioma de mensajes y páginas del paciente (es-*, en-*)
+  reserva_online: "1",                  // página pública /reservar
+  reserva_dias: "21",                   // cuántos días hacia adelante se pueden reservar
+  reserva_anticipacion_horas: "2",      // mínimo de antelación para reservar
+  reserva_max_por_telefono: "2",        // citas futuras por número (evita abusos)
 }
+
+// Primer arranque: lunes a viernes 8–12 y 14–18.
+const HORARIO_INICIAL = [1, 2, 3, 4, 5].flatMap((d) => [[d, "08:00", "12:00"], [d, "14:00", "18:00"]])
 
 export function abrirDB(ruta = process.env.DB_PATH || "./datos/consultorio.db") {
   if (ruta !== ":memory:") mkdirSync(dirname(ruta), { recursive: true })
   const db = new DatabaseSync(ruta)
   db.exec("PRAGMA journal_mode = WAL; PRAGMA foreign_keys = ON; PRAGMA busy_timeout = 5000;")
   db.exec(readFileSync(new URL("./esquema.sql", import.meta.url), "utf8"))
+  const primeraVez = !db.prepare("SELECT 1 FROM configuracion LIMIT 1").get()
   const ins = db.prepare("INSERT OR IGNORE INTO configuracion (clave, valor) VALUES (?, ?)")
   for (const [k, v] of Object.entries(CONFIG_DEFECTO)) ins.run(k, v)
+  if (primeraVez) {
+    const h = db.prepare("INSERT INTO horarios (dia_semana, inicio, fin) VALUES (?, ?, ?)")
+    for (const f of HORARIO_INICIAL) h.run(...f)
+  }
   return db
 }
 

@@ -5,11 +5,13 @@ import Pacientes from "./paginas/Pacientes.jsx"
 import ListaEspera from "./paginas/ListaEspera.jsx"
 import Mensajes from "./paginas/Mensajes.jsx"
 import Configuracion from "./paginas/Configuracion.jsx"
+import Horario from "./paginas/Horario.jsx"
 
 const PESTANAS = [
   ["agenda", "Agenda", Agenda],
   ["espera", "Lista de espera", ListaEspera],
   ["pacientes", "Pacientes", Pacientes],
+  ["horario", "Horario", Horario],
   ["mensajes", "Mensajes", Mensajes],
   ["config", "Ajustes", Configuracion],
 ]

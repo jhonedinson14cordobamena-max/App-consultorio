@@ -1,6 +1,9 @@
 import { randomBytes } from "node:crypto"
 import { leerConfig, transaccion, ahoraISO } from "../db.js"
 import { ofrecerHueco } from "./listaEspera.js"
+import { enviarMensaje } from "./mensajeria.js"
+import { textos } from "./textos.js"
+import { fechaCfg, urlPublica } from "./formato.js"
 
 export const nuevoToken = () => randomBytes(16).toString("base64url")
 
@@ -31,7 +34,7 @@ function programarRecordatorios(db, citaId, inicio) {
 }
 
 /** Crea una cita validando el cruce de horarios y programa sus recordatorios. */
-export function crearCita(db, { pacienteId, inicio, duracionMin, motivo, origen = "manual" }) {
+export function crearCita(db, { pacienteId, inicio, duracionMin, motivo, origen = "manual", excluirId = 0 }) {
   const ini = new Date(inicio)
   if (isNaN(ini)) throw new ErrorNegocio("Fecha de inicio inválida")
   const dur = Number(duracionMin) || Number(leerConfig(db).duracion_cita_min)
@@ -41,7 +44,7 @@ export function crearCita(db, { pacienteId, inicio, duracionMin, motivo, origen 
   return transaccion(db, () => {
     if (!db.prepare("SELECT 1 FROM pacientes WHERE id = ?").get(pacienteId))
       throw new ErrorNegocio("Paciente no existe", 404)
-    if (horarioOcupado(db, iniISO, fin)) throw new ErrorNegocio("Ese horario ya está ocupado", 409)
+    if (horarioOcupado(db, iniISO, fin, excluirId)) throw new ErrorNegocio("Ese horario ya está ocupado", 409)
     const { lastInsertRowid } = db.prepare(
       "INSERT INTO citas (paciente_id, inicio, fin, motivo, token, origen) VALUES (?, ?, ?, ?, ?, ?)"
     ).run(pacienteId, iniISO, fin, motivo ?? null, nuevoToken(), origen)
@@ -71,4 +74,29 @@ export async function cambiarEstado(db, id, estado) {
     if (new Date(cita.inicio).getTime() > Date.now()) await ofrecerHueco(db, cita.inicio, cita.fin)
   }
   return obtenerCita(db, id)
+}
+
+/** Mensaje inmediato al agendar, con el enlace para confirmar / cambiar / añadir al calendario. */
+export async function notificarNuevaCita(db, cita) {
+  const p = db.prepare("SELECT * FROM pacientes WHERE id = ?").get(cita.paciente_id)
+  if (!p?.acepta_mensajes) return
+  const cfg = leerConfig(db)
+  await enviarMensaje(db, {
+    pacienteId: p.id, telefono: p.telefono,
+    texto: textos(cfg).nuevaCita({ nombre: p.nombre, consultorio: cfg.nombre_consultorio, cuando: fechaCfg(cita.inicio, cfg), url: urlPublica(`/c/${cita.token}`) }),
+  })
+}
+
+/**
+ * El paciente (o el médico) cambia la fecha: se crea la cita nueva y se cancela la anterior,
+ * cuyo horario pasa automáticamente a la lista de espera.
+ */
+export async function reprogramarCita(db, id, nuevoInicio) {
+  const vieja = obtenerCita(db, id)
+  if (!vieja) throw new ErrorNegocio("Cita no encontrada", 404)
+  if (!["programada", "confirmada"].includes(vieja.estado)) throw new ErrorNegocio("Esta cita ya no se puede cambiar")
+  const duracion = (Date.parse(vieja.fin) - Date.parse(vieja.inicio)) / 60_000
+  const nueva = crearCita(db, { pacienteId: vieja.paciente_id, inicio: nuevoInicio, duracionMin: duracion, motivo: vieja.motivo, origen: vieja.origen, excluirId: vieja.id })
+  await cambiarEstado(db, vieja.id, "cancelada")
+  return nueva
 }

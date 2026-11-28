@@ -1,6 +1,7 @@
 import { leerConfig, ahoraISO } from "../db.js"
 import { enviarMensaje } from "./mensajeria.js"
-import { fechaLegible, urlPublica } from "./formato.js"
+import { fechaCfg, urlPublica } from "./formato.js"
+import { textos } from "./textos.js"
 import { procesarOfertasVencidas } from "./listaEspera.js"
 
 /** Envía los recordatorios cuya hora ya llegó. */
@@ -22,11 +23,10 @@ export async function enviarRecordatoriosPendientes(db) {
     const vigente = ["programada", "confirmada"].includes(r.estado_cita) && r.inicio > ahoraISO()
     if (!vigente || !r.acepta_mensajes) { marcar.run("omitido", null, null, r.id); continue }
 
-    const cuando = fechaLegible(r.inicio, cfg.zona_horaria)
-    const accion = r.estado_cita === "confirmada"
-      ? `Si necesitas cancelar: ${urlPublica(`/c/${r.token}`)}`
-      : `Confirma o cancela aquí: ${urlPublica(`/c/${r.token}`)}`
-    const texto = `Hola ${r.nombre.split(" ")[0]}, te recordamos tu cita en ${cfg.nombre_consultorio} el ${cuando}\n${accion}`
+    const texto = textos(cfg).recordatorio({
+      nombre: r.nombre, consultorio: cfg.nombre_consultorio, cuando: fechaCfg(r.inicio, cfg),
+      url: urlPublica(`/c/${r.token}`), confirmada: r.estado_cita === "confirmada",
+    })
 
     const { ok, error } = await enviarMensaje(db, { pacienteId: r.paciente_id, telefono: r.telefono, texto })
     marcar.run(ok ? "enviado" : "fallido", ahoraISO(), error, r.id)

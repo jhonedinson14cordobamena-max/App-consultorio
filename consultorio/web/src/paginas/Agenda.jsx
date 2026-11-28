@@ -1,5 +1,5 @@
 import { useState } from "react"
-import { api, hora, dia, aLocalInput } from "../api.js"
+import { api, hora, dia, fecha, aLocalInput } from "../api.js"
 import { useDatos } from "../hooks.js"
 import BuscarPaciente from "./BuscarPaciente.jsx"
 
@@ -14,8 +14,30 @@ function Resumen() {
       <div><b>{r.sin_confirmar}</b><span>sin confirmar</span></div>
       <div><b>{r.en_espera}</b><span>en lista de espera</span></div>
       <div><b>{r.huecos_recuperados}</b><span>huecos recuperados</span></div>
+      <div><b>{r.reservas_online_30_dias}</b><span>reservas en línea (30 días)</span></div>
+      <div><b>{r.tasa_inasistencia === null ? "—" : `${r.tasa_inasistencia}%`}</b><span>inasistencia (90 días)</span></div>
       {r.canal === "simulado" && <p className="aviso">Modo simulado: los mensajes se registran pero no se envían. Configura WhatsApp en el servidor.</p>}
     </div>
+  )
+}
+
+/** Cambiar de fecha: muestra los próximos horarios libres. */
+function Reprogramar({ cita, alTerminar }) {
+  const dur = (new Date(cita.fin) - new Date(cita.inicio)) / 60000
+  const { datos } = useDatos(`/disponibles?duracion_min=${dur}`)
+  const [inicio, setInicio] = useState("")
+  const guardar = async () => {
+    try { await api(`/citas/${cita.id}`, { method: "PATCH", body: { inicio } }); alTerminar() } catch (e) { alert(e.message) }
+  }
+  return (
+    <span className="acciones reprogramar">
+      <select value={inicio} onChange={(e) => setInicio(e.target.value)}>
+        <option value="">{datos ? (datos.length ? "Nuevo horario…" : "Sin horarios libres") : "Cargando…"}</option>
+        {(datos ?? []).slice(0, 120).map((h) => <option key={h.inicio} value={h.inicio}>{fecha(h.inicio)}</option>)}
+      </select>
+      <button className="primario" disabled={!inicio} onClick={guardar}>Mover</button>
+      <button onClick={alTerminar}>✕</button>
+    </span>
   )
 }
 
@@ -47,6 +69,7 @@ function NuevaCita({ alCrear }) {
 export default function Agenda() {
   const { datos: citas, recargar } = useDatos("/citas")
   const [clave, setClave] = useState(0) // refresca el resumen
+  const [moviendo, setMoviendo] = useState(null)
   const refrescar = () => { recargar(); setClave((k) => k + 1) }
 
   const cambiar = async (c, estado) => {
@@ -72,15 +95,19 @@ export default function Agenda() {
             <div key={c.id} className={`tarjeta cita ${c.estado}`}>
               <span className="hora">{hora(c.inicio)}</span>
               <span className="quien">{c.paciente_nombre}{c.motivo && <small> · {c.motivo}</small>}
-                {c.origen === "lista_espera" && <small className="chip">desde lista de espera</small>}</span>
+                {c.origen === "lista_espera" && <small className="chip">desde lista de espera</small>}
+                {c.origen === "online" && <small className="chip">reserva en línea</small>}</span>
               <span className={`estado ${c.estado}`}>{ETIQUETA[c.estado]}{c.recordatorios_enviados > 0 && " · 🔔"}</span>
               <span className="acciones">
                 {futura(c) && c.estado === "programada" && <button onClick={() => cambiar(c, "confirmada")}>Confirmar</button>}
                 {["programada", "confirmada"].includes(c.estado) && !futura(c) && <>
                   <button onClick={() => cambiar(c, "completada")}>Atendida</button>
                   <button onClick={() => cambiar(c, "no_asistio")}>No vino</button></>}
-                {futura(c) && ["programada", "confirmada"].includes(c.estado) && <button className="peligro" onClick={() => cambiar(c, "cancelada")}>Cancelar</button>}
+                {futura(c) && ["programada", "confirmada"].includes(c.estado) && <>
+                  <button onClick={() => setMoviendo(c.id)}>Cambiar fecha</button>
+                  <button className="peligro" onClick={() => cambiar(c, "cancelada")}>Cancelar</button></>}
               </span>
+              {moviendo === c.id && <Reprogramar cita={c} alTerminar={() => { setMoviendo(null); refrescar() }} />}
             </div>
           ))}
         </section>
