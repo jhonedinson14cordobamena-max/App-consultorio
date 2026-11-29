@@ -55,6 +55,12 @@ const CHARACTER_FACES = {
   "jephthah": "img/faces/jephthah.png",
   "naomi": "img/faces/naomi.png",
   "boaz": "img/faces/boaz.png",
+  "hannah": "img/faces/hannah.png",
+  "samuel-call": "img/faces/samuel-call.png",
+  "saul-disobedience": "img/faces/saul-disobedience.png",
+  "jonathan": "img/faces/jonathan.png",
+  "nathan-confronts": "img/faces/nathan-confronts.png",
+  "queen-of-sheba": "img/faces/queen-of-sheba.png",
 };
 
 const CHARACTER_FACES_BY_NAME = {
@@ -135,6 +141,17 @@ const CHARACTER_FACES_BY_NAME = {
   "Naomi": "img/faces/naomi.png",
   "Booz": "img/faces/boaz.png",
   "Boaz": "img/faces/boaz.png",
+  "Ana": "img/faces/hannah.png",
+  "Hannah": "img/faces/hannah.png",
+  "Samuel": "img/faces/samuel-call.png",
+  "Saúl": "img/faces/saul-disobedience.png",
+  "Saul": "img/faces/saul-disobedience.png",
+  "Jonatán": "img/faces/jonathan.png",
+  "Jonathan": "img/faces/jonathan.png",
+  "Natán": "img/faces/nathan-confronts.png",
+  "Nathan": "img/faces/nathan-confronts.png",
+  "La reina de Sabá": "img/faces/queen-of-sheba.png",
+  "The Queen of Sheba": "img/faces/queen-of-sheba.png",
 };
 
 function getCharacterFace(experienceId) {
