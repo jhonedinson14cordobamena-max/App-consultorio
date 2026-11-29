@@ -49,6 +49,12 @@ const CHARACTER_FACES = {
   "jethro": "img/faces/jethro.png",
   "korah": "img/faces/korah.png",
   "zelophehads-daughters": "img/faces/zelophehads-daughters.png",
+  "rahab": "img/faces/rahab.png",
+  "achan": "img/faces/achan.png",
+  "gideon": "img/faces/gideon.png",
+  "jephthah": "img/faces/jephthah.png",
+  "naomi": "img/faces/naomi.png",
+  "boaz": "img/faces/boaz.png",
 };
 
 const CHARACTER_FACES_BY_NAME = {
@@ -118,6 +124,17 @@ const CHARACTER_FACES_BY_NAME = {
   "Caleb": "img/faces/caleb.png",
   "Jetro": "img/faces/jethro.png",
   "Jethro": "img/faces/jethro.png",
+  "Rahab": "img/faces/rahab.png",
+  "Acán": "img/faces/achan.png",
+  "Achan": "img/faces/achan.png",
+  "Gedeón": "img/faces/gideon.png",
+  "Gideon": "img/faces/gideon.png",
+  "Jefté": "img/faces/jephthah.png",
+  "Jephthah": "img/faces/jephthah.png",
+  "Noemí": "img/faces/naomi.png",
+  "Naomi": "img/faces/naomi.png",
+  "Booz": "img/faces/boaz.png",
+  "Boaz": "img/faces/boaz.png",
 };
 
 function getCharacterFace(experienceId) {
