@@ -17,6 +17,7 @@
         <label for="lang-select" data-i18n="menu.langLabel">Idioma</label>
         <select id="lang-select"></select>
         <button id="btn-music-toggle" class="btn btn-tiny" type="button" title="Música" data-i18n-title="menu.musicToggleTitle">🔊</button>
+        <button id="btn-visuals-toggle" class="btn btn-tiny" type="button" title="Escenario 3D" data-i18n-title="menu.visualsToggleTitle">🌄</button>
       </div>
       <h1 data-i18n="menu.title">📖 Trivia Bíblica</h1>
       <p class="subtitle" data-i18n="menu.subtitle">120 niveles de dificultad — de aprendiz a experto</p>
@@ -121,6 +122,9 @@
           <span id="experience-progress-label" class="tier-label">Escena 1 de 3</span>
         </div>
         <button id="btn-experience-exit" class="btn btn-tiny">✕</button>
+      </div>
+      <div id="scene3d-stage" class="scene3d-stage">
+        <canvas id="scene3d-canvas"></canvas>
       </div>
       <img id="experience-portrait" class="face-portrait" alt="" style="display:none">
       <h3 id="experience-scene-text" class="question-text">...</h3>
@@ -307,6 +311,8 @@
 <script src="js/faces.js"></script>
 <script src="js/music.js"></script>
 <script src="js/rpg.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="js/scene3d.js"></script>
 <script src="js/api.js"></script>
 <script src="js/game.js"></script>
 </body>

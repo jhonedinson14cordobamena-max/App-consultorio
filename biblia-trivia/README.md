@@ -161,6 +161,12 @@ Desde el menú, el botón **"🏅 Mi Progreso"** abre una capa de progresión so
 
 `js/rpg.js` contiene todos los datos (rangos, rasgos y los 72 objetos); el progreso se guarda en el navegador y no afecta el acceso a los niveles de pago.
 
+## Escenario 3D en "Vive la Historia"
+
+Durante el relato interactivo, sobre el retrato del personaje, hay un escenario tridimensional real renderizado con **Three.js** (un motor 3D que corre en el navegador vía WebGL, cargado desde un CDN, sin instalar nada). No es un videojuego de acción ni personajes 3D animados realistas: es un entorno ambiental (cielo, niebla, suelo y partículas — polvo, estrellas, brasas, lluvia o rayos de luz según el caso) que cambia de color y comportamiento en vivo según el mismo "estado emocional" que ya usa la música (`js/music.js`), con una cámara que orbita suavemente y una presencia simbólica (un núcleo luminoso con una malla y un anillo, no un personaje humano) cuyo color varía según el protagonista de cada historia.
+
+`js/scene3d.js` controla todo esto; un botón 🌄/🌑 junto al de música permite desactivar el escenario 3D en cualquier momento (se recuerda la preferencia). Si el navegador no soporta WebGL o la librería no carga, el juego sigue funcionando normalmente sin el escenario.
+
 Todo el contenido está traducido en ambos idiomas: las 180 preguntas con su dato histórico, las 24 enseñanzas aplicadas, las más de 200 entradas de la Galería de Personajes, las 38 preguntas del modo Torá y Talmud, y los 72 relatos interactivos de Vive la Historia — además de toda la interfaz (menús, botones, pantallas de cuenta, muro de pago y certificado).
 
 La arquitectura (`js/i18n.js`) está pensada para agregar más idiomas fácilmente: cada archivo de contenido guarda su versión en español como `_ES` (canónica) y agrega variantes `_EN`, `_PT`, etc. con la misma estructura; si un idioma no tiene aún cierta traducción, el juego cae automáticamente al español en vez de romperse.

@@ -782,7 +782,11 @@ function startExperience(id) {
   const def = getExperienceById(id);
   state.experience = { id, index: -1, moods: getMoodSequenceForExperience(id, def.era) };
   AudioEngine.setMood(state.experience.moods[0]);
+  Scene3D.setMood(state.experience.moods[0]);
+  Scene3D.setFigureForExperience(def);
+  Scene3D.start();
   showScreen("screen-experience-play");
+  Scene3D.resize();
   showExperienceStep();
 }
 
@@ -806,6 +810,7 @@ function showExperienceStep() {
   if (index >= 0) {
     const moods = state.experience.moods;
     AudioEngine.setMood(moods[Math.min(index, moods.length - 1)]);
+    Scene3D.setMood(moods[Math.min(index, moods.length - 1)]);
   }
 
   if (index === -1) {
@@ -1041,6 +1046,7 @@ document.addEventListener("DOMContentLoaded", () => {
   loadProgress();
   loadRpgProgress();
   renderAccountBar();
+  Scene3D.init(document.getElementById("scene3d-canvas"));
 
   api
     .prices()
@@ -1093,6 +1099,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (confirm(t("experience.exitConfirm"))) {
       state.experience = null;
       AudioEngine.stop();
+      Scene3D.stop();
       renderExperienceList();
       showScreen("screen-experience-list");
     }
@@ -1100,6 +1107,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   document.getElementById("btn-experience-replay").addEventListener("click", () => {
     AudioEngine.stop();
+    Scene3D.stop();
     renderExperienceList();
     showScreen("screen-experience-list");
   });
@@ -1112,6 +1120,16 @@ document.addEventListener("DOMContentLoaded", () => {
   musicToggleBtn.addEventListener("click", () => {
     AudioEngine.toggleMuted();
     updateMusicToggleIcon();
+  });
+
+  const visualsToggleBtn = document.getElementById("btn-visuals-toggle");
+  const updateVisualsToggleIcon = () => {
+    visualsToggleBtn.textContent = Scene3D.isEnabled() ? "🌄" : "🌑";
+  };
+  updateVisualsToggleIcon();
+  visualsToggleBtn.addEventListener("click", () => {
+    Scene3D.toggleEnabled();
+    updateVisualsToggleIcon();
   });
 
   document.getElementById("btn-certificate").addEventListener("click", () => {
@@ -1129,6 +1147,7 @@ document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll(".btn-back-menu").forEach((btn) =>
     btn.addEventListener("click", () => {
       AudioEngine.stop();
+      Scene3D.stop();
       showScreen("screen-menu");
     })
   );

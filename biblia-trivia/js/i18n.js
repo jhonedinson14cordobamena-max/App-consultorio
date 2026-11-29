@@ -133,6 +133,7 @@ const UI_STRINGS = {
     "menu.btnLogout": "Cerrar sesión",
     "menu.langLabel": "Idioma",
     "menu.musicToggleTitle": "Música ambiental: activada/silenciada",
+    "menu.visualsToggleTitle": "Escenario 3D: activado/desactivado",
     "menu.btnRpg": "🏅 Mi Progreso",
 
     "howto.title": "Cómo jugar",
@@ -271,6 +272,7 @@ const UI_STRINGS = {
     "menu.btnLogout": "Log out",
     "menu.langLabel": "Language",
     "menu.musicToggleTitle": "Ambient music: on/muted",
+    "menu.visualsToggleTitle": "3D stage: on/off",
     "menu.btnRpg": "🏅 My Progress",
 
     "howto.title": "How to Play",
