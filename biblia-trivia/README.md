@@ -102,6 +102,12 @@ Desde el menú principal, el botón **"Personajes de la Biblia"** abre una galer
 
 **Nota honesta**: la Biblia menciona miles de nombres, muchos solo en genealogías. Esta galería no pretende ser una lista exhaustiva letra por letra, pero cubre de forma amplia y representativa a los personajes con papel narrativo en cada libro y época — todos ellos también aparecen en las preguntas de trivia o inspiran alguna de las enseñanzas aplicadas.
 
+## Retratos de personajes
+
+Los 25 personajes más icónicos del juego (Adán, Eva, Noé, Abraham, Jacob, José, Moisés, Josué, Débora, Sansón, Rut, David, Salomón, Elías, Isaías, Daniel, Ester, Job, Jonás, María, Juan el Bautista, Jesús, Pedro, Juan el apóstol y Pablo) tienen un retrato ilustrado en estilo de pintura realista clásica (`img/faces/`), visible en la Galería de Personajes y en "Vive la Historia" (en la lista, en la introducción y en el desenlace de cada relato).
+
+**Nota honesta**: son interpretaciones artísticas generadas por IA, no fotografías — no existe un registro fotográfico de estas figuras históricas/bíblicas. El estilo busca ser respetuoso y digno, en la tradición del arte religioso clásico. El resto de los 120 personajes de "Vive la Historia" y los más de 200 de la Galería no tienen retrato todavía; se puede ampliar la cobertura más adelante siguiendo el mismo proceso (`js/faces.js` mapea cada id a su imagen).
+
 ## Enseñanza aplicada: del pasado al presente
 
 Al superar cada nivel, el juego muestra una **enseñanza bíblica** con una estructura fija:

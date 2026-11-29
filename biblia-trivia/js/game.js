@@ -290,7 +290,9 @@ function renderCharacterGallery() {
     group.people.forEach((person) => {
       const row = document.createElement("p");
       row.className = "character-row";
-      row.innerHTML = `<strong>${person.name}</strong> — ${person.desc}`;
+      const face = getCharacterFaceByName(person.name);
+      const faceImg = face ? `<img src="${face}" alt="" class="face-thumb">` : "";
+      row.innerHTML = `${faceImg}<strong>${person.name}</strong> — ${person.desc}`;
       section.appendChild(row);
     });
 
@@ -745,7 +747,9 @@ function renderExperienceList() {
       row.type = "button";
       row.className = "experience-row";
       row.style.setProperty("--tier-color", exp.tierColor);
-      row.innerHTML = `<span class="experience-row-name">${exp.character} — ${exp.title}</span><span class="experience-row-ref">${exp.ref}</span>`;
+      const face = getCharacterFace(exp.id);
+      const faceImg = face ? `<img src="${face}" alt="" class="face-thumb">` : "";
+      row.innerHTML = `${faceImg}<span class="experience-row-name">${exp.character} — ${exp.title}</span><span class="experience-row-ref">${exp.ref}</span>`;
       row.addEventListener("click", () => startExperience(exp.id));
       section.appendChild(row);
     });
@@ -767,6 +771,15 @@ function showExperienceStep() {
   document.getElementById("experience-character-label").textContent = `${def.character} — ${def.title}`;
   document.getElementById("experience-feedback").style.display = "none";
   document.getElementById("btn-experience-continue").style.display = "none";
+
+  const portrait = document.getElementById("experience-portrait");
+  const face = getCharacterFace(def.id);
+  if (face) {
+    portrait.src = face;
+    portrait.style.display = "block";
+  } else {
+    portrait.style.display = "none";
+  }
 
   if (index === -1) {
     document.getElementById("experience-progress-label").textContent = def.ref;
@@ -822,6 +835,16 @@ function endExperience() {
   document.getElementById("experience-end-title").textContent = `${def.character} — ${def.title}`;
   document.getElementById("experience-end-text").textContent = def.ending;
   document.getElementById("experience-reflection-text").textContent = def.reflection;
+
+  const portrait = document.getElementById("experience-end-portrait");
+  const face = getCharacterFace(def.id);
+  if (face) {
+    portrait.src = face;
+    portrait.style.display = "block";
+  } else {
+    portrait.style.display = "none";
+  }
+
   showScreen("screen-experience-end");
 }
 
