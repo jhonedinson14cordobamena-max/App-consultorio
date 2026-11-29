@@ -139,12 +139,12 @@ Siete de los relatos —Noé y el diluvio, Abraham y la prueba de Isaac, Moisés
 Desde el menú, el botón **"📜 Torá y Leyendas del Talmud"** abre un espacio gratuito y separado de los 120 niveles de pago — no requiere cuenta ni suscripción. Cada ronda mezcla al azar 10 preguntas de dos fuentes muy distintas, siempre etiquetadas para que no se confundan:
 
 - **📖 Torá (texto bíblico)**: 20 preguntas que profundizan específicamente en Levítico, Números y Deuteronomio (fiestas, sacrificios, el Shemá, las hijas de Zelofehad, el monte Nebo, etc.), con referencia exacta de capítulo — igual de verificables que el resto del banco de preguntas del juego.
-- **✨ Leyenda del Talmud (tradición, no es la Biblia)**: 11 leyendas del Talmud y el Midrash (Hagadá) — como Abraham rompiendo los ídolos de su padre, el pastor Akiva y la piedra horadada por una gota de agua, o el debate del "horno de Ajnai" — cada una con su fuente exacta (tratado talmúdico) y marcada explícitamente como tradición oral judía posterior, **no** parte del texto de la Torá ni de la Biblia cristiana.
+- **✨ Leyenda del Talmud (tradición, no es la Biblia)**: 18 leyendas del Talmud y el Midrash (Hagadá) — como Abraham rompiendo los ídolos de su padre, el pastor Akiva y la piedra horadada por una gota de agua, el debate del "horno de Ajnai", Hilel enseñando "toda la Torá" parado en un pie, la paciencia de Hilel ante quien apostó a hacerlo enojar, o la cueva de Rabí Shimón bar Yojai tras el elogio de Yehudá bar Ilai a Roma — cada una con su fuente exacta (tratado talmúdico) y marcada explícitamente como tradición oral judía posterior, **no** parte del texto de la Torá ni de la Biblia cristiana.
 
 ## Idiomas
 
 El juego está disponible en **español** (idioma original) e **inglés**, con un selector en la esquina superior del menú. El idioma se detecta automáticamente del navegador la primera vez, y luego se recuerda en ese navegador.
 
-Todo el contenido está traducido en ambos idiomas: las 180 preguntas con su dato histórico, las 24 enseñanzas aplicadas, las más de 200 entradas de la Galería de Personajes, las 31 preguntas del modo Torá y Talmud, y los 72 relatos interactivos de Vive la Historia — además de toda la interfaz (menús, botones, pantallas de cuenta, muro de pago y certificado).
+Todo el contenido está traducido en ambos idiomas: las 180 preguntas con su dato histórico, las 24 enseñanzas aplicadas, las más de 200 entradas de la Galería de Personajes, las 38 preguntas del modo Torá y Talmud, y los 72 relatos interactivos de Vive la Historia — además de toda la interfaz (menús, botones, pantallas de cuenta, muro de pago y certificado).
 
 La arquitectura (`js/i18n.js`) está pensada para agregar más idiomas fácilmente: cada archivo de contenido guarda su versión en español como `_ES` (canónica) y agrega variantes `_EN`, `_PT`, etc. con la misma estructura; si un idioma no tiene aún cierta traducción, el juego cae automáticamente al español en vez de romperse.
