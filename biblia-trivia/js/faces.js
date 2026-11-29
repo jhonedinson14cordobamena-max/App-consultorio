@@ -33,6 +33,9 @@ const CHARACTER_FACES = {
   "peter-restoration": "img/faces/peter-restoration.png",
   "john-patmos": "img/faces/john-patmos.png",
   "saul-damascus": "img/faces/saul-damascus.png",
+  "cain": "img/faces/cain.png",
+  "enoch": "img/faces/enoch.png",
+  "lot": "img/faces/lot.png",
 };
 
 const CHARACTER_FACES_BY_NAME = {
@@ -78,6 +81,11 @@ const CHARACTER_FACES_BY_NAME = {
   "John (apostle)": "img/faces/john-patmos.png",
   "Pablo (Saulo de Tarso)": "img/faces/saul-damascus.png",
   "Paul (Saul of Tarsus)": "img/faces/saul-damascus.png",
+  "Caín": "img/faces/cain.png",
+  "Cain": "img/faces/cain.png",
+  "Enoc": "img/faces/enoch.png",
+  "Enoch": "img/faces/enoch.png",
+  "Lot": "img/faces/lot.png",
 };
 
 function getCharacterFace(experienceId) {
