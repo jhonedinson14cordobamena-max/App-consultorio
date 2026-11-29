@@ -167,6 +167,8 @@ Durante el relato interactivo, sobre el retrato del personaje, hay un escenario 
 
 `js/scene3d.js` controla todo esto; un botón 🌄/🌑 junto al de música permite desactivar el escenario 3D en cualquier momento (se recuerda la preferencia). Si el navegador no soporta WebGL o la librería no carga, el juego sigue funcionando normalmente sin el escenario.
 
+Además, cada una de las 8 épocas del Antiguo Testamento (las mismas de `js/rpg.js`) tiene un elemento de ambientación 3D propio junto a la presencia simbólica — un árbol para Orígenes, una tienda para los Patriarcas, una columna de fuego para el Éxodo, piedras conmemorativas para la Conquista, columnas de templo para el Reino, una corona partida para el Reino Dividido, un zigurat para el Exilio y un rollo para la Literatura Sapiencial — reforzando visualmente en qué momento de la historia bíblica está cada relato.
+
 Todo el contenido está traducido en ambos idiomas: las 180 preguntas con su dato histórico, las 24 enseñanzas aplicadas, las más de 200 entradas de la Galería de Personajes, las 38 preguntas del modo Torá y Talmud, y los 72 relatos interactivos de Vive la Historia — además de toda la interfaz (menús, botones, pantallas de cuenta, muro de pago y certificado).
 
 La arquitectura (`js/i18n.js`) está pensada para agregar más idiomas fácilmente: cada archivo de contenido guarda su versión en español como `_ES` (canónica) y agrega variantes `_EN`, `_PT`, etc. con la misma estructura; si un idioma no tiene aún cierta traducción, el juego cae automáticamente al español en vez de romperse.

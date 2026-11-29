@@ -784,6 +784,7 @@ function startExperience(id) {
   AudioEngine.setMood(state.experience.moods[0]);
   Scene3D.setMood(state.experience.moods[0]);
   Scene3D.setFigureForExperience(def);
+  Scene3D.setLandmarkForEra(getEraKeyForExperienceId(id));
   Scene3D.start();
   showScreen("screen-experience-play");
   Scene3D.resize();

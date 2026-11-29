@@ -53,6 +53,7 @@
 
   let figureGroup = null;
   let figureBaseY = 0.3;
+  let landmarkGroup = null;
 
   const current = {
     sky: null,
@@ -141,6 +142,184 @@
     group.position.y = figureBaseY;
     group.userData = { core, shell, ring };
     return group;
+  }
+
+  /*
+   * Elementos de ambientación por época del Antiguo Testamento: formas
+   * geométricas simples (no modelos realistas) que dan contexto visual
+   * al escenario — un árbol para Orígenes, una tienda para los
+   * Patriarcas, una columna de fuego para el Éxodo, etc.
+   */
+  function buildTreeLandmark() {
+    const group = new THREE.Group();
+    const trunk = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.1, 0.16, 1.1, 8),
+      new THREE.MeshStandardMaterial({ color: 0x5b3a21, roughness: 1 })
+    );
+    trunk.position.y = 0.55;
+    group.add(trunk);
+    const canopy = new THREE.Mesh(
+      new THREE.IcosahedronGeometry(0.55, 0),
+      new THREE.MeshStandardMaterial({ color: 0x4f7a4a, roughness: 0.8 })
+    );
+    canopy.position.y = 1.25;
+    group.add(canopy);
+    return group;
+  }
+
+  function buildTentLandmark() {
+    const group = new THREE.Group();
+    const tent = new THREE.Mesh(
+      new THREE.ConeGeometry(0.75, 1.1, 4),
+      new THREE.MeshStandardMaterial({ color: 0xc9a876, roughness: 1 })
+    );
+    tent.rotation.y = Math.PI / 4;
+    tent.position.y = 0.55;
+    group.add(tent);
+    return group;
+  }
+
+  function buildPillarLandmark() {
+    const group = new THREE.Group();
+    const pillar = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.22, 0.32, 2.2, 12),
+      new THREE.MeshStandardMaterial({
+        color: 0xffcf6b,
+        emissive: 0xff8a3d,
+        emissiveIntensity: 0.6,
+        transparent: true,
+        opacity: 0.85,
+      })
+    );
+    pillar.position.y = 1.1;
+    group.add(pillar);
+    return group;
+  }
+
+  function buildStonesLandmark() {
+    const group = new THREE.Group();
+    const positions = [
+      [-0.5, -0.2],
+      [0.4, 0.1],
+      [0, 0.4],
+      [0.7, -0.3],
+    ];
+    positions.forEach(([x, z], i) => {
+      const h = 0.4 + (i % 3) * 0.15;
+      const stone = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.12, 0.15, h, 6),
+        new THREE.MeshStandardMaterial({ color: 0x8a8378, roughness: 1 })
+      );
+      stone.position.set(x, h / 2, z);
+      stone.rotation.y = i;
+      group.add(stone);
+    });
+    return group;
+  }
+
+  function buildColumnsLandmark() {
+    const group = new THREE.Group();
+    const colMat = new THREE.MeshStandardMaterial({ color: 0xd9c9a3, roughness: 0.6 });
+    const colGeo = new THREE.CylinderGeometry(0.12, 0.12, 1.4, 12);
+    const left = new THREE.Mesh(colGeo, colMat);
+    left.position.set(-0.55, 0.7, 0);
+    const right = new THREE.Mesh(colGeo, colMat);
+    right.position.set(0.55, 0.7, 0);
+    group.add(left, right);
+    const lintel = new THREE.Mesh(new THREE.BoxGeometry(1.35, 0.18, 0.22), colMat);
+    lintel.position.set(0, 1.46, 0);
+    group.add(lintel);
+    return group;
+  }
+
+  function buildBrokenCrownLandmark() {
+    const group = new THREE.Group();
+    const stub = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.12, 0.14, 0.6, 10),
+      new THREE.MeshStandardMaterial({ color: 0xaa9c88, roughness: 0.8 })
+    );
+    stub.position.y = 0.3;
+    stub.rotation.z = 0.25;
+    group.add(stub);
+    const crown = new THREE.Mesh(
+      new THREE.TorusGeometry(0.28, 0.06, 8, 16),
+      new THREE.MeshStandardMaterial({ color: 0xf2b134, metalness: 0.3, roughness: 0.4 })
+    );
+    crown.position.y = 0.95;
+    crown.rotation.x = Math.PI / 2;
+    group.add(crown);
+    return group;
+  }
+
+  function buildZigguratLandmark() {
+    const group = new THREE.Group();
+    const levels = 3;
+    for (let i = 0; i < levels; i++) {
+      const size = 0.9 - i * 0.25;
+      const h = 0.22;
+      const block = new THREE.Mesh(
+        new THREE.BoxGeometry(size, h, size),
+        new THREE.MeshStandardMaterial({ color: 0x6b5a4a, roughness: 1 })
+      );
+      block.position.y = h / 2 + i * h;
+      group.add(block);
+    }
+    return group;
+  }
+
+  function buildScrollLandmark() {
+    const group = new THREE.Group();
+    const bodyMat = new THREE.MeshStandardMaterial({ color: 0xe8d9b5, roughness: 0.9 });
+    const body = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.28, 0.9, 16, 1, true), bodyMat);
+    body.rotation.z = Math.PI / 2;
+    body.position.y = 0.4;
+    group.add(body);
+    const endMat = new THREE.MeshStandardMaterial({ color: 0x6b4a2b, roughness: 0.8 });
+    const endGeo = new THREE.CylinderGeometry(0.32, 0.32, 0.08, 16);
+    const left = new THREE.Mesh(endGeo, endMat);
+    left.rotation.z = Math.PI / 2;
+    left.position.set(-0.45, 0.4, 0);
+    const right = new THREE.Mesh(endGeo, endMat);
+    right.rotation.z = Math.PI / 2;
+    right.position.set(0.45, 0.4, 0);
+    group.add(left, right);
+    return group;
+  }
+
+  const LANDMARK_BUILDERS = {
+    origins: buildTreeLandmark,
+    patriarchs: buildTentLandmark,
+    exodus: buildPillarLandmark,
+    conquest: buildStonesLandmark,
+    kingdom: buildColumnsLandmark,
+    divided: buildBrokenCrownLandmark,
+    exile: buildZigguratLandmark,
+    wisdom: buildScrollLandmark,
+  };
+
+  function disposeGroup(group) {
+    group.traverse((obj) => {
+      if (obj.geometry) obj.geometry.dispose();
+      if (obj.material) {
+        if (Array.isArray(obj.material)) obj.material.forEach((m) => m.dispose());
+        else obj.material.dispose();
+      }
+    });
+  }
+
+  function setLandmarkForEra(eraKey) {
+    if (!supported || !scene) return;
+    if (landmarkGroup) {
+      scene.remove(landmarkGroup);
+      disposeGroup(landmarkGroup);
+      landmarkGroup = null;
+    }
+    const builder = LANDMARK_BUILDERS[eraKey];
+    if (!builder) return;
+    landmarkGroup = builder();
+    landmarkGroup.position.set(-1.6, -0.9, -1.8);
+    landmarkGroup.scale.setScalar(1.15);
+    scene.add(landmarkGroup);
   }
 
   function buildParticles() {
@@ -306,6 +485,10 @@
       figureGroup.userData.shell.rotation.y -= delta * 0.15;
     }
 
+    if (landmarkGroup) {
+      landmarkGroup.rotation.y += delta * 0.08;
+    }
+
     renderer.render(scene, camera);
   }
 
@@ -361,6 +544,7 @@
     init,
     setMood,
     setFigureForExperience,
+    setLandmarkForEra,
     start: startLoop,
     stop,
     resize: onResize,
