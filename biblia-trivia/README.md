@@ -40,6 +40,7 @@ Con esto ya se puede jugar completo del nivel 1 al 20. Para desbloquear del 21 e
 - `js/torah-talmud.js` — modo bonus gratis: preguntas de la Torá (Levítico, Números, Deuteronomio) y leyendas del Talmud/Midrash, claramente diferenciadas.
 - `js/experiences.js` — modo bonus gratis "Vive la Historia": 72 relatos interactivos del Antiguo Testamento en segunda persona, agrupados por época, con decisiones en momentos clave.
 - `js/music.js` — motor de música ambiental generativa (Web Audio API) para "Vive la Historia", con un estado de ánimo sintetizado por escena.
+- `js/rpg.js` — sistema RPG ligero: rangos por XP, 8 rasgos (uno por época) y 72 objetos coleccionables, uno por personaje de "Vive la Historia".
 - `js/game.js` — motor del juego: progresión de dificultad, temporizador, vidas, puntaje, enseñanza aplicada, galería de personajes, modo Torá/Talmud, Vive la Historia, muro de pago, certificado e idiomas.
 - `backend/` — servidor Node.js/Express + SQLite: cuentas, progreso server-side de los niveles pagos, e integración con Wompi (checkout y webhooks). Ver `backend/README.md`.
 
@@ -149,6 +150,16 @@ El juego está disponible en **español** (idioma original) e **inglés**, con u
 ## Música ambiental en "Vive la Historia"
 
 Junto al selector de idioma hay un botón 🔊/🔇 que activa o silencia una música ambiental generativa durante "Vive la Historia". No es un archivo de audio: `js/music.js` sintetiza en el propio navegador, con la Web Audio API (osciladores, un filtro y una envolvente de volumen), una textura distinta según el estado emocional de cada momento del relato — tensión, asombro, lamento, triunfo, paz, valentía o misterio. Cada uno de los 72 personajes tiene su propia secuencia de estados (uno por escena, en los relatos de varias escenas), y la música cambia suavemente de una a otra sin interrumpirse. Se puede silenciar en cualquier momento; la preferencia se recuerda en el navegador.
+
+## Mi Progreso (sistema RPG ligero)
+
+Desde el menú, el botón **"🏅 Mi Progreso"** abre una capa de progresión sobre "Vive la Historia": no es un juego de acción en tiempo real, sino experiencia (XP), rangos, objetos coleccionables y rasgos, sobre la misma estructura narrativa.
+
+- **XP y rango**: cada relato completado por primera vez otorga 10 XP (relatos de una escena) o 30 XP (los 7 relatos de tres escenas: Noé, Abraham, Moisés, David, Daniel, Jonás y Ester). La XP acumulada determina uno de 10 rangos, de "Peregrino" a "Sabio de las Escrituras".
+- **Objetos coleccionables**: cada uno de los 72 personajes entrega, al completarlo, un objeto simbólico ligado a su historia (por ejemplo, la piedra de la honda de David, o el arcoíris del pacto de Noé), visible en una lista agrupada por época.
+- **Rasgos espirituales**: al completar los relatos de toda una época (de las 8 del Antiguo Testamento) se desbloquea un rasgo asociado — por ejemplo, "Fe que Camina" al terminar toda la época de los Patriarcas.
+
+`js/rpg.js` contiene todos los datos (rangos, rasgos y los 72 objetos); el progreso se guarda en el navegador y no afecta el acceso a los niveles de pago.
 
 Todo el contenido está traducido en ambos idiomas: las 180 preguntas con su dato histórico, las 24 enseñanzas aplicadas, las más de 200 entradas de la Galería de Personajes, las 38 preguntas del modo Torá y Talmud, y los 72 relatos interactivos de Vive la Historia — además de toda la interfaz (menús, botones, pantallas de cuenta, muro de pago y certificado).
 

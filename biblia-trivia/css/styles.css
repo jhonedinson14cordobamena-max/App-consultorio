@@ -557,6 +557,99 @@ body {
   border: 3px solid #d9c9a3;
 }
 
+/* Sistema RPG ligero: rango, XP, rasgos y objetos */
+
+.rpg-reward-box {
+  margin-top: 16px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(242, 177, 52, 0.2), rgba(132, 94, 194, 0.18));
+  border: 2px dashed var(--gold);
+  text-align: left;
+  font-weight: bold;
+}
+.rpg-reward-box p {
+  margin: 4px 0;
+}
+
+.rpg-rank-box {
+  margin: 14px 0 20px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: #fffaf0;
+  border: 2px solid #d9c9a3;
+}
+.rpg-rank-name {
+  font-size: 1.15rem;
+  font-weight: bold;
+  margin: 0 0 8px;
+  color: #6c5b7b;
+}
+.rpg-xp-bar {
+  width: 100%;
+  height: 14px;
+  border-radius: 7px;
+  background: #e8dcc0;
+  overflow: hidden;
+  border: 1px solid #cbb98f;
+}
+.rpg-xp-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--gold), #845ec2);
+  transition: width 0.4s ease;
+}
+.rpg-xp-label {
+  margin: 8px 0 0;
+  font-size: 0.82rem;
+  opacity: 0.75;
+}
+
+.rpg-traits-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.rpg-trait-card {
+  padding: 10px;
+  border-radius: 10px;
+  background: #fffaf0;
+  border: 2px solid #d9c9a3;
+  text-align: center;
+  font-size: 0.82rem;
+}
+.rpg-trait-card .rpg-trait-icon {
+  font-size: 1.6rem;
+  display: block;
+  margin-bottom: 4px;
+}
+.rpg-trait-card.locked {
+  opacity: 0.4;
+  filter: grayscale(1);
+}
+.rpg-trait-card strong {
+  display: block;
+  margin-bottom: 2px;
+}
+
+.rpg-item-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 4px 0;
+  font-size: 0.9rem;
+}
+.rpg-item-row .rpg-item-icon {
+  font-size: 1.3rem;
+  width: 28px;
+  text-align: center;
+  flex-shrink: 0;
+}
+.rpg-item-row.locked {
+  opacity: 0.4;
+}
+
 @media (min-width: 480px) {
   .result-actions {
     flex-direction: row;

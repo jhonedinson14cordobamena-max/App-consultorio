@@ -44,7 +44,8 @@ const state = {
   pendingTier: null,
   prices: { tier100Cop: 38000, tier120Cop: 15000 },
   torah: null, // estado de la ronda del modo Torá y Talmud
-  experience: null, // { id, index } del modo Vive la Historia
+  experience: null, // { id, index, moods } del modo Vive la Historia
+  rpg: { xp: 0, completed: {} }, // progreso RPG ligero: { xp, completed: { [experienceId]: true } }
 };
 
 /* ---------- Persistencia local (solo niveles 1-20, gratis) ---------- */
@@ -67,6 +68,24 @@ function saveProgress() {
     STORAGE_KEY,
     JSON.stringify({ unlockedLevel: state.unlockedLevel, totalScore: state.totalScore })
   );
+}
+
+const RPG_STORAGE_KEY = "trivia-biblica-rpg";
+
+function loadRpgProgress() {
+  try {
+    const raw = localStorage.getItem(RPG_STORAGE_KEY);
+    if (raw) {
+      const data = JSON.parse(raw);
+      state.rpg = { xp: data.xp || 0, completed: data.completed || {} };
+    }
+  } catch (e) {
+    state.rpg = { xp: 0, completed: {} };
+  }
+}
+
+function saveRpgProgress() {
+  localStorage.setItem(RPG_STORAGE_KEY, JSON.stringify(state.rpg));
 }
 
 /* ---------- Cuenta y progreso de pago (backend) ---------- */
@@ -192,6 +211,7 @@ function onLanguageChanged() {
   if (activeScreen === "screen-experience-list") renderExperienceList();
   if (activeScreen === "screen-experience-play" && state.experience) showExperienceStep();
   if (activeScreen === "screen-experience-end" && state.experience) endExperience();
+  if (activeScreen === "screen-rpg") renderRpgScreen();
 }
 
 /* ---------- Barra de cuenta (menú) ---------- */
@@ -852,7 +872,108 @@ function endExperience() {
     portrait.style.display = "none";
   }
 
+  renderExperienceReward(def);
   showScreen("screen-experience-end");
+}
+
+/* ---------- Sistema RPG ligero: XP, rasgos y objetos ---------- */
+
+function renderExperienceReward(def) {
+  const box = document.getElementById("experience-reward-box");
+  const xpEl = document.getElementById("experience-reward-xp");
+  const itemEl = document.getElementById("experience-reward-item");
+  const traitEl = document.getElementById("experience-reward-trait");
+  xpEl.textContent = "";
+  itemEl.textContent = "";
+  traitEl.textContent = "";
+
+  const alreadyCompleted = !!state.rpg.completed[def.id];
+  if (alreadyCompleted) {
+    box.style.display = "none";
+    return;
+  }
+
+  const xpGained = xpForExperience(def);
+  state.rpg.xp += xpGained;
+  state.rpg.completed[def.id] = true;
+
+  xpEl.textContent = t("experience.rewardXp", { xp: xpGained });
+
+  const item = getItemForExperience(def.id);
+  if (item) itemEl.textContent = t("experience.rewardItem", { icon: item.icon, name: item.name });
+
+  const eraKey = getEraKeyForExperienceId(def.id);
+  let unlockedTrait = null;
+  if (eraKey && ERA_GROUPS[eraKey].every((id) => state.rpg.completed[id])) {
+    const traits = getTraits();
+    unlockedTrait = traits.find((tr) => tr.key === eraKey) || null;
+  }
+  if (unlockedTrait) traitEl.textContent = t("experience.rewardTrait", { icon: unlockedTrait.icon, name: unlockedTrait.name });
+
+  saveRpgProgress();
+  box.style.display = "block";
+}
+
+function renderRpgScreen() {
+  const rank = getRankForXp(state.rpg.xp);
+  document.getElementById("rpg-rank-name").textContent = t("rpg.rankLabel", { name: rank.name });
+
+  const fill = document.getElementById("rpg-xp-fill");
+  const xpLabel = document.getElementById("rpg-xp-label");
+  if (rank.isMax) {
+    fill.style.width = "100%";
+    xpLabel.textContent = t("rpg.xpLabelMax", { xp: state.rpg.xp });
+  } else {
+    const span = rank.nextMinXp - rank.currentMinXp;
+    const into = state.rpg.xp - rank.currentMinXp;
+    fill.style.width = `${Math.max(4, Math.min(100, (into / span) * 100))}%`;
+    const traits = getTraits();
+    const nextRankAllRanks = getRanks();
+    xpLabel.textContent = t("rpg.xpLabelProgress", {
+      xp: state.rpg.xp,
+      remaining: rank.nextMinXp - state.rpg.xp,
+      nextName: nextRankAllRanks[rank.index + 1].name,
+    });
+  }
+
+  const traitsList = document.getElementById("rpg-traits-list");
+  traitsList.innerHTML = "";
+  getTraits().forEach((trait) => {
+    const unlocked = ERA_GROUPS[trait.key].every((id) => state.rpg.completed[id]);
+    const card = document.createElement("div");
+    card.className = "rpg-trait-card" + (unlocked ? "" : " locked");
+    card.innerHTML = `<span class="rpg-trait-icon">${trait.icon}</span><strong>${trait.name}</strong>${unlocked ? trait.desc : t("rpg.lockedTrait")}`;
+    traitsList.appendChild(card);
+  });
+
+  const itemsList = document.getElementById("rpg-items-list");
+  itemsList.innerHTML = "";
+  const exps = getExperiences();
+  let currentEraLabel = null;
+  const eraOrderIds = Object.values(ERA_GROUPS).flat();
+  eraOrderIds.forEach((id) => {
+    const def = exps.find((e) => e.id === id);
+    if (!def) return;
+    if (def.era !== currentEraLabel) {
+      currentEraLabel = def.era;
+      const heading = document.createElement("div");
+      heading.className = "character-group";
+      const h3 = document.createElement("h3");
+      h3.textContent = currentEraLabel;
+      heading.appendChild(h3);
+      itemsList.appendChild(heading);
+    }
+    const unlocked = !!state.rpg.completed[id];
+    const item = getItemForExperience(id);
+    const row = document.createElement("p");
+    row.className = "rpg-item-row" + (unlocked ? "" : " locked");
+    if (unlocked && item) {
+      row.innerHTML = `<span class="rpg-item-icon">${item.icon}</span><span><strong>${item.name}</strong> — ${item.desc}</span>`;
+    } else {
+      row.innerHTML = `<span class="rpg-item-icon">❔</span><span>${t("rpg.lockedItem")}</span>`;
+    }
+    itemsList.lastElementChild.appendChild(row);
+  });
 }
 
 /* ---------- Certificado ---------- */
@@ -918,6 +1039,7 @@ document.addEventListener("DOMContentLoaded", () => {
   applyStaticTranslations();
 
   loadProgress();
+  loadRpgProgress();
   renderAccountBar();
 
   api
@@ -960,6 +1082,11 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("btn-experience").addEventListener("click", () => {
     renderExperienceList();
     showScreen("screen-experience-list");
+  });
+
+  document.getElementById("btn-rpg").addEventListener("click", () => {
+    renderRpgScreen();
+    showScreen("screen-rpg");
   });
 
   document.getElementById("btn-experience-exit").addEventListener("click", () => {

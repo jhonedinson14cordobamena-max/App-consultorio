@@ -27,6 +27,7 @@
       <button id="btn-characters" class="btn btn-secondary" data-i18n="menu.btnCharacters">Personajes de la Biblia</button>
       <button id="btn-torah" class="btn btn-secondary" data-i18n="menu.btnTorah">📜 Torá y Leyendas del Talmud</button>
       <button id="btn-experience" class="btn btn-secondary" data-i18n="menu.btnExperience">🎭 Vive la Historia</button>
+      <button id="btn-rpg" class="btn btn-secondary" data-i18n="menu.btnRpg">🏅 Mi Progreso</button>
       <button id="btn-certificate" class="btn btn-gold" style="display:none" data-i18n="menu.btnCertificate">🎓 Mi certificado</button>
       <button id="btn-how-to-play" class="btn btn-secondary" data-i18n="menu.btnHowTo">Cómo jugar</button>
       <button id="btn-logout" class="btn btn-tertiary" style="display:none" data-i18n="menu.btnLogout">Cerrar sesión</button>
@@ -140,10 +141,33 @@
         <h3 data-i18n="experience.reflectionTitle">💡 Del pasado a tu presente</h3>
         <p id="experience-reflection-text" class="teaching-application"></p>
       </div>
+      <div id="experience-reward-box" class="rpg-reward-box" style="display:none">
+        <p id="experience-reward-xp"></p>
+        <p id="experience-reward-item"></p>
+        <p id="experience-reward-trait"></p>
+      </div>
       <div class="result-actions">
         <button id="btn-experience-replay" class="btn btn-primary" data-i18n="experience.btnReplay">Vivir otra historia</button>
         <button class="btn btn-tertiary btn-back-menu" data-i18n="experience.btnMenu">Volver al menú</button>
       </div>
+    </div>
+  </section>
+
+  <!-- Mi Progreso: sistema RPG ligero -->
+  <section id="screen-rpg" class="screen">
+    <div class="card characters-card">
+      <h2 data-i18n="rpg.title">Mi Progreso</h2>
+      <p class="mission" data-i18n="rpg.mission">...</p>
+      <div class="rpg-rank-box">
+        <p id="rpg-rank-name" class="rpg-rank-name"></p>
+        <div class="rpg-xp-bar"><div id="rpg-xp-fill" class="rpg-xp-fill"></div></div>
+        <p id="rpg-xp-label" class="rpg-xp-label"></p>
+      </div>
+      <h3 data-i18n="rpg.traitsTitle">Rasgos desbloqueados</h3>
+      <div id="rpg-traits-list" class="rpg-traits-list"></div>
+      <h3 data-i18n="rpg.itemsTitle">Objetos recolectados</h3>
+      <div id="rpg-items-list" class="characters-list"></div>
+      <button class="btn btn-secondary btn-back-menu" data-i18n="rpg.btnBack">Volver al menú</button>
     </div>
   </section>
 
@@ -282,6 +306,7 @@
 <script src="js/experiences.js"></script>
 <script src="js/faces.js"></script>
 <script src="js/music.js"></script>
+<script src="js/rpg.js"></script>
 <script src="js/api.js"></script>
 <script src="js/game.js"></script>
 </body>
