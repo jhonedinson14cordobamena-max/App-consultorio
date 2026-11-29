@@ -71,6 +71,16 @@ const CHARACTER_FACES = {
   "josiah": "img/faces/josiah.png",
   "jehoshaphat": "img/faces/jehoshaphat.png",
   "athaliah": "img/faces/athaliah.png",
+  "jeremiah-call": "img/faces/jeremiah-call.png",
+  "ezekiel-bones": "img/faces/ezekiel-bones.png",
+  "fiery-furnace-three": "img/faces/fiery-furnace-three.png",
+  "nebuchadnezzar": "img/faces/nebuchadnezzar.png",
+  "belshazzar": "img/faces/belshazzar.png",
+  "ezra": "img/faces/ezra.png",
+  "nehemiah-wall": "img/faces/nehemiah-wall.png",
+  "mordecai": "img/faces/mordecai.png",
+  "cyrus": "img/faces/cyrus.png",
+  "zerubbabel": "img/faces/zerubbabel.png",
 };
 
 const CHARACTER_FACES_BY_NAME = {
@@ -172,6 +182,20 @@ const CHARACTER_FACES_BY_NAME = {
   "Hezekiah": "img/faces/hezekiah.png",
   "Josías": "img/faces/josiah.png",
   "Josiah": "img/faces/josiah.png",
+  "Nabucodonosor": "img/faces/nebuchadnezzar.png",
+  "Nebuchadnezzar": "img/faces/nebuchadnezzar.png",
+  "Belsasar": "img/faces/belshazzar.png",
+  "Belshazzar": "img/faces/belshazzar.png",
+  "Ciro": "img/faces/cyrus.png",
+  "Cyrus": "img/faces/cyrus.png",
+  "Zorobabel": "img/faces/zerubbabel.png",
+  "Zerubbabel": "img/faces/zerubbabel.png",
+  "Esdras": "img/faces/ezra.png",
+  "Ezra": "img/faces/ezra.png",
+  "Nehemías": "img/faces/nehemiah-wall.png",
+  "Nehemiah": "img/faces/nehemiah-wall.png",
+  "Mardoqueo": "img/faces/mordecai.png",
+  "Mordecai": "img/faces/mordecai.png",
 };
 
 function getCharacterFace(experienceId) {
