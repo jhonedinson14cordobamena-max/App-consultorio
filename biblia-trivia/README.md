@@ -104,9 +104,9 @@ Desde el menú principal, el botón **"Personajes de la Biblia"** abre una galer
 
 ## Retratos de personajes
 
-Los 25 personajes más icónicos del juego (Adán, Eva, Noé, Abraham, Jacob, José, Moisés, Josué, Débora, Sansón, Rut, David, Salomón, Elías, Isaías, Daniel, Ester, Job, Jonás, María, Juan el Bautista, Jesús, Pedro, Juan el apóstol y Pablo) tienen un retrato ilustrado en estilo de pintura realista clásica (`img/faces/`), visible en la Galería de Personajes y en "Vive la Historia" (en la lista, en la introducción y en el desenlace de cada relato).
+Los 72 personajes del Antiguo Testamento de "Vive la Historia" (Génesis a Malaquías: desde Adán y Eva hasta Oseas, Amós, Miqueas, Habacuc y Sofonías) tienen un retrato ilustrado en estilo de pintura realista clásica (`img/faces/`), visible en la Galería de Personajes y en "Vive la Historia" (en la lista, en la introducción y en el desenlace de cada relato). Es cobertura completa de todo el Antiguo Testamento del modo.
 
-**Nota honesta**: son interpretaciones artísticas generadas por IA, no fotografías — no existe un registro fotográfico de estas figuras históricas/bíblicas. El estilo busca ser respetuoso y digno, en la tradición del arte religioso clásico. El resto de los 120 personajes de "Vive la Historia" y los más de 200 de la Galería no tienen retrato todavía; se puede ampliar la cobertura más adelante siguiendo el mismo proceso (`js/faces.js` mapea cada id a su imagen).
+**Nota honesta**: son interpretaciones artísticas generadas por IA, no fotografías — no existe un registro fotográfico de estas figuras históricas/bíblicas. El estilo busca ser respetuoso y digno, en la tradición del arte religioso clásico. Por decisión explícita, los personajes del Nuevo Testamento (las épocas "Los Evangelios" y "Hechos y la iglesia primitiva") no tienen retrato; el resto de la Galería de Personajes tampoco. `js/faces.js` mapea cada id a su imagen si se quiere ampliar la cobertura más adelante.
 
 ## Enseñanza aplicada: del pasado al presente
 
