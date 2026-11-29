@@ -78,6 +78,9 @@ function applyStaticTranslations() {
   document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
     el.setAttribute("placeholder", t(el.getAttribute("data-i18n-placeholder")));
   });
+  document.querySelectorAll("[data-i18n-title]").forEach((el) => {
+    el.setAttribute("title", t(el.getAttribute("data-i18n-title")));
+  });
 }
 
 /* ---------- Resolutores de contenido (con fallback a español) ---------- */
@@ -129,6 +132,7 @@ const UI_STRINGS = {
     "menu.btnHowTo": "Cómo jugar",
     "menu.btnLogout": "Cerrar sesión",
     "menu.langLabel": "Idioma",
+    "menu.musicToggleTitle": "Música ambiental: activada/silenciada",
 
     "howto.title": "Cómo jugar",
     "howto.mission": "Este juego se creó con un propósito: traer lo que ocurrió en el pasado bíblico al presente, para que puedas aplicarlo hoy y en tu futuro, no solo memorizarlo.",
@@ -252,6 +256,7 @@ const UI_STRINGS = {
     "menu.btnHowTo": "How to Play",
     "menu.btnLogout": "Log out",
     "menu.langLabel": "Language",
+    "menu.musicToggleTitle": "Ambient music: on/muted",
 
     "howto.title": "How to Play",
     "howto.mission": "This game was made with a purpose: to bring what happened in the biblical past into the present, so you can apply it today and in your future — not just memorize it.",

@@ -759,7 +759,9 @@ function renderExperienceList() {
 }
 
 function startExperience(id) {
-  state.experience = { id, index: -1 };
+  const def = getExperienceById(id);
+  state.experience = { id, index: -1, moods: getMoodSequenceForExperience(id, def.era) };
+  AudioEngine.setMood(state.experience.moods[0]);
   showScreen("screen-experience-play");
   showExperienceStep();
 }
@@ -779,6 +781,11 @@ function showExperienceStep() {
     portrait.style.display = "block";
   } else {
     portrait.style.display = "none";
+  }
+
+  if (index >= 0) {
+    const moods = state.experience.moods;
+    AudioEngine.setMood(moods[Math.min(index, moods.length - 1)]);
   }
 
   if (index === -1) {
@@ -958,14 +965,26 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("btn-experience-exit").addEventListener("click", () => {
     if (confirm(t("experience.exitConfirm"))) {
       state.experience = null;
+      AudioEngine.stop();
       renderExperienceList();
       showScreen("screen-experience-list");
     }
   });
 
   document.getElementById("btn-experience-replay").addEventListener("click", () => {
+    AudioEngine.stop();
     renderExperienceList();
     showScreen("screen-experience-list");
+  });
+
+  const musicToggleBtn = document.getElementById("btn-music-toggle");
+  const updateMusicToggleIcon = () => {
+    musicToggleBtn.textContent = AudioEngine.isMuted() ? "🔇" : "🔊";
+  };
+  updateMusicToggleIcon();
+  musicToggleBtn.addEventListener("click", () => {
+    AudioEngine.toggleMuted();
+    updateMusicToggleIcon();
   });
 
   document.getElementById("btn-certificate").addEventListener("click", () => {
@@ -981,7 +1000,10 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   document.querySelectorAll(".btn-back-menu").forEach((btn) =>
-    btn.addEventListener("click", () => showScreen("screen-menu"))
+    btn.addEventListener("click", () => {
+      AudioEngine.stop();
+      showScreen("screen-menu");
+    })
   );
 
   document.querySelectorAll(".btn-back-levels-from-auth").forEach((btn) =>
