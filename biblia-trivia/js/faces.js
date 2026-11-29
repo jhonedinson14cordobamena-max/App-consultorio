@@ -61,6 +61,16 @@ const CHARACTER_FACES = {
   "jonathan": "img/faces/jonathan.png",
   "nathan-confronts": "img/faces/nathan-confronts.png",
   "queen-of-sheba": "img/faces/queen-of-sheba.png",
+  "elijah-juniper": "img/faces/elijah-juniper.png",
+  "widow-zarephath": "img/faces/widow-zarephath.png",
+  "elisha-double": "img/faces/elisha-double.png",
+  "naaman": "img/faces/naaman.png",
+  "gehazi": "img/faces/gehazi.png",
+  "naboth": "img/faces/naboth.png",
+  "hezekiah": "img/faces/hezekiah.png",
+  "josiah": "img/faces/josiah.png",
+  "jehoshaphat": "img/faces/jehoshaphat.png",
+  "athaliah": "img/faces/athaliah.png",
 };
 
 const CHARACTER_FACES_BY_NAME = {
@@ -152,6 +162,16 @@ const CHARACTER_FACES_BY_NAME = {
   "Nathan": "img/faces/nathan-confronts.png",
   "La reina de Sabá": "img/faces/queen-of-sheba.png",
   "The Queen of Sheba": "img/faces/queen-of-sheba.png",
+  "Naamán": "img/faces/naaman.png",
+  "Naaman": "img/faces/naaman.png",
+  "Giezi": "img/faces/gehazi.png",
+  "Gehazi": "img/faces/gehazi.png",
+  "Joás": "img/faces/athaliah.png",
+  "Joash": "img/faces/athaliah.png",
+  "Ezequías": "img/faces/hezekiah.png",
+  "Hezekiah": "img/faces/hezekiah.png",
+  "Josías": "img/faces/josiah.png",
+  "Josiah": "img/faces/josiah.png",
 };
 
 function getCharacterFace(experienceId) {
