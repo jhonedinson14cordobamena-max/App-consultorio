@@ -36,6 +36,12 @@ const CHARACTER_FACES = {
   "cain": "img/faces/cain.png",
   "enoch": "img/faces/enoch.png",
   "lot": "img/faces/lot.png",
+  "sarah": "img/faces/sarah.png",
+  "hagar": "img/faces/hagar.png",
+  "esau": "img/faces/esau.png",
+  "rebekah": "img/faces/rebekah.png",
+  "judah": "img/faces/judah.png",
+  "melchizedek": "img/faces/melchizedek.png",
 };
 
 const CHARACTER_FACES_BY_NAME = {
@@ -86,6 +92,18 @@ const CHARACTER_FACES_BY_NAME = {
   "Enoc": "img/faces/enoch.png",
   "Enoch": "img/faces/enoch.png",
   "Lot": "img/faces/lot.png",
+  "Sara": "img/faces/sarah.png",
+  "Sarah": "img/faces/sarah.png",
+  "Agar": "img/faces/hagar.png",
+  "Hagar": "img/faces/hagar.png",
+  "Esaú": "img/faces/esau.png",
+  "Esau": "img/faces/esau.png",
+  "Rebeca": "img/faces/rebekah.png",
+  "Rebekah": "img/faces/rebekah.png",
+  "Judá": "img/faces/judah.png",
+  "Judah": "img/faces/judah.png",
+  "Melquisedec": "img/faces/melchizedek.png",
+  "Melchizedek": "img/faces/melchizedek.png",
 };
 
 function getCharacterFace(experienceId) {
