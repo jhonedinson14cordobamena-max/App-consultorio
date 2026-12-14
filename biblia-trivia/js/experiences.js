@@ -343,12 +343,22 @@ const EXPERIENCES_ES = [
     scenes: [{
       text: "Dios te advierte: puedes comer de todos los árboles del jardín, menos de uno, el del conocimiento del bien y del mal. 'El día que comas de él, ciertamente morirás', te dice.",
       choices: [
-        { label: "Grabar esa instrucción con toda seriedad", feedback: "Entiendes que es la única restricción en medio de una abundancia total, y decides guardarla con cuidado." },
-        { label: "Preguntarte por qué existe ese árbol si no debes comerlo", feedback: "La pregunta te ronda, pero confías en que Dios, que te ha dado todo lo demás, tiene una razón buena para ese límite." },
+        { label: "Grabar esa instrucción con toda seriedad", feedback: "Entiendes que es la única restricción en medio de una abundancia total, y decides guardarla con cuidado.", path: "confidence" },
+        { label: "Preguntarte por qué existe ese árbol si no debes comerlo", feedback: "La pregunta te ronda, pero confías en que Dios, que te ha dado todo lo demás, tiene una razón buena para ese límite.", path: "struggle" },
       ],
     }],
     ending: "Cuando Eva te ofrece el fruto de ese árbol, tú también comes. Dios los confronta y ambos son expulsados del Edén, pero ya promete que la descendencia de la mujer aplastará la cabeza de la serpiente.",
     reflection: "La única regla en medio de tanta abundancia terminó siendo la más difícil de guardar: la confianza se prueba, sobre todo, en lo pequeño.",
+    endings: {
+      confidence: {
+        ending: "Tomaste la instrucción de Dios con toda seriedad, y aun así, cuando llegó el momento, también comiste del fruto que Eva te ofreció. Dios los confronta y ambos son expulsados del Edén, pero ya promete que la descendencia de la mujer aplastará la cabeza de la serpiente.",
+        reflection: "Tu versión de Adán conocía la instrucción al derecho y al revés — y aun así cedió en el momento decisivo. Conocer la regla nunca ha sido lo mismo que resistir la tentación cuando llega.",
+      },
+      struggle: {
+        ending: "Te quedaste con la pregunta de por qué existía ese árbol, y esa duda abrió una grieta: cuando Eva te ofrece el fruto, también comes. Dios los confronta y ambos son expulsados del Edén, pero ya promete que la descendencia de la mujer aplastará la cabeza de la serpiente.",
+        reflection: "Tu versión de Adán empezó a dudar de la bondad del límite antes incluso de que llegara la tentación directa. Cuestionar por qué Dios pone un límite es, muchas veces, el primer paso hacia romperlo.",
+      },
+    },
   },
   {
     id: "eve",
@@ -361,12 +371,22 @@ const EXPERIENCES_ES = [
     scenes: [{
       text: "La serpiente te pregunta: '¿Conque Dios os ha dicho que no comáis de ningún árbol del jardín?', y te asegura que no morirás, sino que se te abrirán los ojos.",
       choices: [
-        { label: "Responder repitiendo lo que Dios había dicho", feedback: "Recuerdas la instrucción de Dios con precisión, aunque el fruto ya empieza a parecerte codiciable a la vista." },
-        { label: "Dejar que crezca la curiosidad por 'ser como Dios'", feedback: "La promesa de la serpiente resuena en ti: sabiduría, ojos abiertos, ser como Dios. La curiosidad empieza a pesar más que la advertencia." },
+        { label: "Responder repitiendo lo que Dios había dicho", feedback: "Recuerdas la instrucción de Dios con precisión, aunque el fruto ya empieza a parecerte codiciable a la vista.", path: "confidence" },
+        { label: "Dejar que crezca la curiosidad por 'ser como Dios'", feedback: "La promesa de la serpiente resuena en ti: sabiduría, ojos abiertos, ser como Dios. La curiosidad empieza a pesar más que la advertencia.", path: "struggle" },
       ],
     }],
     ending: "Comes del fruto y le das también a Adán, que come contigo. De inmediato reconocen su desnudez y sienten vergüenza por primera vez. Esa tarde, Dios los busca en el jardín, como siempre.",
     reflection: "La tentación no llegó como amenaza, sino como una promesa atractiva a medias verdadera, un patrón que se repite mucho después de Eva.",
+    endings: {
+      confidence: {
+        ending: "Recordaste con precisión la instrucción de Dios, pero aun así comes del fruto y le das también a Adán. De inmediato reconocen su desnudez y sienten vergüenza por primera vez. Esa tarde, Dios los busca en el jardín, como siempre.",
+        reflection: "Tu versión de Eva conocía la respuesta correcta de memoria. Saber exactamente qué dijo Dios no bastó para resistir cuando el fruto empezó a verse codiciable.",
+      },
+      struggle: {
+        ending: "Dejaste que la curiosidad por 'ser como Dios' creciera, y termina pesando más que la advertencia: comes del fruto y le das también a Adán. De inmediato reconocen su desnudez y sienten vergüenza por primera vez. Esa tarde, Dios los busca en el jardín, como siempre.",
+        reflection: "Tu versión de Eva fue honesta sobre su propia curiosidad creciente, en vez de negarla — y aun así no bastó para detenerla a tiempo. Reconocer el deseo no es lo mismo que resistirlo.",
+      },
+    },
   },
   {
     id: "cain",
@@ -379,12 +399,22 @@ const EXPERIENCES_ES = [
     scenes: [{
       text: "Dios mira con agrado la ofrenda de Abel, pero no la tuya. Sientes que el rostro se te enciende de ira y decepción.",
       choices: [
-        { label: "Escuchar la advertencia de Dios: 'el pecado está a la puerta; domínalo'", feedback: "Dios mismo te da la oportunidad de detenerte antes de actuar, señalando que el dominio propio todavía está a tu alcance." },
-        { label: "Dejar que el resentimiento crezca en silencio", feedback: "En vez de procesar el enojo, lo dejas fermentar, e invitas a tu hermano al campo." },
+        { label: "Escuchar la advertencia de Dios: 'el pecado está a la puerta; domínalo'", feedback: "Dios mismo te da la oportunidad de detenerte antes de actuar, señalando que el dominio propio todavía está a tu alcance.", path: "confidence" },
+        { label: "Dejar que el resentimiento crezca en silencio", feedback: "En vez de procesar el enojo, lo dejas fermentar, e invitas a tu hermano al campo.", path: "struggle" },
       ],
     }],
     ending: "En el campo te levantas contra Abel y lo matas. Dios te pregunta: '¿Dónde está tu hermano?'. Eres condenado a errar por la tierra, pero Dios te pone una marca de protección.",
     reflection: "Dios advirtió a Caín antes de que actuara: el pecado no se resiste solo con buena voluntad, sino con decisiones concretas tomadas a tiempo.",
+    endings: {
+      confidence: {
+        ending: "Escuchaste la advertencia de Dios de dominar el pecado que estaba a la puerta — y aun así, en el campo, te levantas contra Abel y lo matas. Dios te pregunta: '¿Dónde está tu hermano?'. Eres condenado a errar por la tierra, pero Dios te pone una marca de protección.",
+        reflection: "Tu versión de Caín oyó la advertencia más clara que cualquiera podría pedir, directamente de Dios, y aun así no la obedeció. Saber lo que hay que hacer nunca ha sido suficiente sin la decisión de hacerlo.",
+      },
+      struggle: {
+        ending: "Dejaste que el resentimiento creciera en silencio, sin procesarlo, hasta que en el campo te levantas contra Abel y lo matas. Dios te pregunta: '¿Dónde está tu hermano?'. Eres condenado a errar por la tierra, pero Dios te pone una marca de protección.",
+        reflection: "Tu versión de Caín dejó que la decepción no resuelta se pudriera hasta convertirse en violencia. Lo que no se nombra ni se procesa a tiempo no desaparece: se acumula.",
+      },
+    },
   },
   {
     id: "enoch",
@@ -397,12 +427,22 @@ const EXPERIENCES_ES = [
     scenes: [{
       text: "Año tras año decides vivir de forma distinta a tus contemporáneos: caminando en comunión constante con Dios, en medio de una generación que no lo hace.",
       choices: [
-        { label: "Mantener esa cercanía con Dios como prioridad diaria", feedback: "No es un momento aislado de fe, sino una forma de vivir sostenida durante 300 años, mientras engendras hijos e hijas." },
-        { label: "Notar cómo esa forma de vivir te distingue de los demás", feedback: "Vives distinto a tu generación, no por aislarte, sino por mantener esa comunión constante en medio de la vida diaria." },
+        { label: "Mantener esa cercanía con Dios como prioridad diaria", feedback: "No es un momento aislado de fe, sino una forma de vivir sostenida durante 300 años, mientras engendras hijos e hijas.", path: "confidence" },
+        { label: "Notar cómo esa forma de vivir te distingue de los demás", feedback: "Vives distinto a tu generación, no por aislarte, sino por mantener esa comunión constante en medio de la vida diaria.", path: "struggle" },
       ],
     }],
     ending: "Un día, sencillamente, 'ya no estaba, porque Dios se lo llevó'. Enoc no experimenta la muerte como los demás.",
     reflection: "Enoc no es recordado por un acto heroico puntual, sino por una constancia sostenida toda una vida: la fidelidad diaria que nadie ve es, muchas veces, la más significativa.",
+    endings: {
+      confidence: {
+        ending: "Mantuviste esa cercanía con Dios como prioridad diaria durante 300 años, mientras engendrabas hijos e hijas. Un día, sencillamente, 'ya no estaba, porque Dios se lo llevó'. Enoc no experimenta la muerte como los demás.",
+        reflection: "Tu versión de Enoc vivió esa comunión con Dios como una disciplina diaria y privada, sostenida sin que nadie más la viera. A veces la fidelidad más real es la que nadie aplaude.",
+      },
+      struggle: {
+        ending: "Notaste cómo esa forma de vivir te distinguía de los demás, sin aislarte de ellos, y sostuviste esa comunión constante en medio de la vida diaria. Un día, sencillamente, 'ya no estaba, porque Dios se lo llevó'. Enoc no experimenta la muerte como los demás.",
+        reflection: "Tu versión de Enoc vivió su fe de un modo visible para quienes lo rodeaban, sin buscar llamar la atención por ello. A veces caminar con Dios también significa ser notablemente distinto, aunque no sea esa la intención.",
+      },
+    },
   },
 
   // ---- Era: Los Patriarcas (nuevos) ----
@@ -417,12 +457,22 @@ const EXPERIENCES_ES = [
     scenes: [{
       text: "Los ángeles te toman de la mano al amanecer, urgiéndote a huir sin mirar atrás, hacia las montañas, mientras el fuego cae sobre Sodoma y Gomorra.",
       choices: [
-        { label: "Obedecer sin mirar atrás, aunque dejes tu mundo conocido", feedback: "Corres hacia adelante, dejando atrás la ciudad en llamas, confiando en la instrucción del ángel más que en la nostalgia." },
-        { label: "Sentir la tentación de mirar lo que dejas atrás", feedback: "El impulso de mirar atrás es fuerte, toda tu vida quedó ahí, pero sigues avanzando hacia las montañas." },
+        { label: "Obedecer sin mirar atrás, aunque dejes tu mundo conocido", feedback: "Corres hacia adelante, dejando atrás la ciudad en llamas, confiando en la instrucción del ángel más que en la nostalgia.", path: "confidence" },
+        { label: "Sentir la tentación de mirar lo que dejas atrás", feedback: "El impulso de mirar atrás es fuerte, toda tu vida quedó ahí, pero sigues avanzando hacia las montañas.", path: "struggle" },
       ],
     }],
     ending: "Escapas con vida, pero tu esposa mira atrás y se convierte en estatua de sal. La ciudad queda reducida a cenizas, tal como Dios había advertido.",
     reflection: "A veces la salvación exige no aferrarse a lo que se deja atrás, por doloroso que sea soltarlo.",
+    endings: {
+      confidence: {
+        ending: "Obedeces sin mirar atrás, dejando por completo tu vida en Sodoma. Escapas con vida, pero tu esposa mira atrás y se convierte en estatua de sal. La ciudad queda reducida a cenizas, tal como Dios había advertido.",
+        reflection: "Tu versión de Lot no se permitió ni un instante de nostalgia por lo que dejaba. A veces obedecer por completo, sin condiciones, es lo que separa la salvación de la pérdida.",
+      },
+      struggle: {
+        ending: "Sientes con fuerza la tentación de mirar lo que dejas atrás, pero sigues avanzando hacia las montañas sin detenerte. Escapas con vida, pero tu esposa mira atrás y se convierte en estatua de sal. La ciudad queda reducida a cenizas, tal como Dios había advertido.",
+        reflection: "Tu versión de Lot sintió el tirón de lo que dejaba atrás y, aun así, siguió caminando. No hace falta no sentir el apego para soltarlo: hace falta seguir avanzando de todas formas.",
+      },
+    },
   },
   {
     id: "sarah",
@@ -435,12 +485,22 @@ const EXPERIENCES_ES = [
     scenes: [{
       text: "Escuchas la conversación desde la entrada de la tienda y te ríes para tus adentros: '¿después de vieja tendré deleite, siendo también mi señor ya viejo?'.",
       choices: [
-        { label: "Reconocer tu risa cuando Dios te pregunta al respecto", feedback: "Cuando Dios pregunta '¿por qué se rió Sara?', tienes miedo y lo niegas al principio, pero su pregunta —'¿hay algo difícil para el Señor?'— se queda contigo." },
-        { label: "Dejar que la incredulidad compita con una esperanza casi abandonada", feedback: "Años de espera te enseñaron a no esperar demasiado, pero algo en la promesa se niega a apagarse del todo." },
+        { label: "Reconocer tu risa cuando Dios te pregunta al respecto", feedback: "Cuando Dios pregunta '¿por qué se rió Sara?', tienes miedo y lo niegas al principio, pero su pregunta —'¿hay algo difícil para el Señor?'— se queda contigo.", path: "confidence" },
+        { label: "Dejar que la incredulidad compita con una esperanza casi abandonada", feedback: "Años de espera te enseñaron a no esperar demasiado, pero algo en la promesa se niega a apagarse del todo.", path: "struggle" },
       ],
     }],
     ending: "Al año siguiente, tal como se prometió, das a luz a Isaac, cuyo nombre significa 'él ríe'. La risa de incredulidad se convierte en risa de alegría.",
     reflection: "La promesa de Dios no dependía de la capacidad de Sara para creerla del todo, sino de la fidelidad de quien la hizo.",
+    endings: {
+      confidence: {
+        ending: "Cuando Dios te pregunta por tu risa, al principio tienes miedo y lo niegas, pero su pregunta —'¿hay algo difícil para el Señor?'— se queda contigo. Al año siguiente, tal como se prometió, das a luz a Isaac, cuyo nombre significa 'él ríe'. La risa de incredulidad se convierte en risa de alegría.",
+        reflection: "Tu versión de Sara fue confrontada con su propia duda y no pudo escapar de la pregunta de Dios. A veces la fe empieza precisamente ahí: en el momento en que ya no podemos seguir negando lo que dudamos.",
+      },
+      struggle: {
+        ending: "Dejas que la incredulidad compita con una esperanza casi abandonada, sin resolver del todo esa lucha interior. Al año siguiente, tal como se prometió, das a luz a Isaac, cuyo nombre significa 'él ríe'. La risa de incredulidad se convierte en risa de alegría.",
+        reflection: "Tu versión de Sara cargó durante años una esperanza que se negaba a morir del todo, incluso sin saber si valía la pena sostenerla. Dios cumplió la promesa sin exigirle que la creyera perfectamente primero.",
+      },
+    },
   },
   {
     id: "hagar",
@@ -453,12 +513,22 @@ const EXPERIENCES_ES = [
     scenes: [{
       text: "Pones a tu hijo bajo un arbusto, te alejas para no verlo morir, y lloras en voz alta, sintiéndote completamente invisible y abandonada.",
       choices: [
-        { label: "Clamar a Dios en medio de la desesperación total", feedback: "Un ángel te llama por nombre desde el cielo: 'Agar, ¿qué tienes? Dios ha oído la voz del muchacho.'" },
-        { label: "Sentir que nadie podría verte en ese lugar", feedback: "En tu dolor más profundo descubres que no estabas tan sola como creías: Dios abre tus ojos y ves un pozo que no habías notado." },
+        { label: "Clamar a Dios en medio de la desesperación total", feedback: "Un ángel te llama por nombre desde el cielo: 'Agar, ¿qué tienes? Dios ha oído la voz del muchacho.'", path: "confidence" },
+        { label: "Sentir que nadie podría verte en ese lugar", feedback: "En tu dolor más profundo descubres que no estabas tan sola como creías: Dios abre tus ojos y ves un pozo que no habías notado.", path: "struggle" },
       ],
     }],
     ending: "Dios provee agua y promete hacer de Ismael una gran nación también. Le das a Dios un nombre nuevo: 'El Dios que me ve'.",
     reflection: "Agar fue quizás la primera persona en la Biblia en llamar a Dios por un nombre propio, y lo hizo en su momento de mayor invisibilidad.",
+    endings: {
+      confidence: {
+        ending: "Clamas a Dios en medio de la desesperación total, y un ángel te llama por nombre desde el cielo: 'Agar, ¿qué tienes? Dios ha oído la voz del muchacho.' Dios provee agua y promete hacer de Ismael una gran nación también. Le das a Dios un nombre nuevo: 'El Dios que me ve'.",
+        reflection: "Tu versión de Agar gritó su dolor directamente a Dios en vez de guardarlo en silencio. A veces el clamor más desesperado es también el más honesto — y el que Dios responde.",
+      },
+      struggle: {
+        ending: "Sientes que nadie podría verte en ese lugar, completamente invisible y abandonada — y aun en esa sensación, Dios abre tus ojos y ves un pozo que no habías notado. Dios provee agua y promete hacer de Ismael una gran nación también. Le das a Dios un nombre nuevo: 'El Dios que me ve'.",
+        reflection: "Tu versión de Agar se sintió invisible hasta el final, y fue precisamente ahí donde descubrió que no lo era. Sentirse abandonado no siempre significa estarlo.",
+      },
+    },
   },
   {
     id: "jacob-wrestling",
@@ -471,12 +541,22 @@ const EXPERIENCES_ES = [
     scenes: [{
       text: "Un hombre lucha contigo hasta el amanecer. Al ver que no puede vencerte, te toca la cadera y te la disloca, pero tú sigues sujetándolo.",
       choices: [
-        { label: "Aferrarte con todo: 'No te dejaré si no me bendices'", feedback: "A pesar del dolor y el cansancio, decides no soltar, porque necesitas esa bendición más que tu propia comodidad." },
-        { label: "Sentir el impulso de rendirte ante alguien más que un hombre", feedback: "Reconoces que esto es más grande que una pelea física, y aun cojeando, decides seguir aferrado hasta el amanecer." },
+        { label: "Aferrarte con todo: 'No te dejaré si no me bendices'", feedback: "A pesar del dolor y el cansancio, decides no soltar, porque necesitas esa bendición más que tu propia comodidad.", path: "confidence" },
+        { label: "Sentir el impulso de rendirte ante alguien más que un hombre", feedback: "Reconoces que esto es más grande que una pelea física, y aun cojeando, decides seguir aferrado hasta el amanecer.", path: "struggle" },
       ],
     }],
     ending: "El hombre te bendice y te cambia el nombre a Israel, 'el que lucha con Dios'. Al amanecer te reencuentras con Esaú, quien corre a abrazarte en lugar de atacarte.",
     reflection: "Jacob salió cojeando de esa noche, pero también transformado: a veces la bendición más profunda llega después de la lucha más honesta.",
+    endings: {
+      confidence: {
+        ending: "Te aferras con todo, decidido a no soltar hasta recibir la bendición, a pesar del dolor y el cansancio. El hombre te bendice y te cambia el nombre a Israel, 'el que lucha con Dios'. Al amanecer te reencuentras con Esaú, quien corre a abrazarte en lugar de atacarte.",
+        reflection: "Tu versión de Jacob no dudó en aferrarse con toda su fuerza. A veces la persistencia descarada, sin matices, es exactamente lo que la bendición requiere.",
+      },
+      struggle: {
+        ending: "Sientes el impulso de rendirte ante alguien que reconoces como más que un hombre, y aun cojeando, decides seguir aferrado hasta el amanecer. El hombre te bendice y te cambia el nombre a Israel, 'el que lucha con Dios'. Al amanecer te reencuentras con Esaú, quien corre a abrazarte en lugar de atacarte.",
+        reflection: "Tu versión de Jacob sintió el impulso de soltar, de rendirse, y aun así no lo hizo. La lucha más honesta no es la que no duele, sino la que se sostiene a pesar de querer parar.",
+      },
+    },
   },
   {
     id: "esau",
@@ -489,12 +569,22 @@ const EXPERIENCES_ES = [
     scenes: [{
       text: "Jacob te dice: 'Véndeme hoy tu primogenitura.' El hambre del momento parece más urgente que un derecho que no puedes ver ni tocar todavía.",
       choices: [
-        { label: "Pensar: '¿de qué me sirve si me muero de hambre?'", feedback: "El hambre inmediata pesa más que un beneficio futuro y abstracto, y aceptas el trato sin pensarlo demasiado." },
-        { label: "Dudar un instante, sabiendo que es más que un simple guiso", feedback: "Sabes que es una decisión importante, pero el cansancio te empuja a resolverlo rápido, sin pensar en las consecuencias." },
+        { label: "Pensar: '¿de qué me sirve si me muero de hambre?'", feedback: "El hambre inmediata pesa más que un beneficio futuro y abstracto, y aceptas el trato sin pensarlo demasiado.", path: "confidence" },
+        { label: "Dudar un instante, sabiendo que es más que un simple guiso", feedback: "Sabes que es una decisión importante, pero el cansancio te empuja a resolverlo rápido, sin pensar en las consecuencias.", path: "struggle" },
       ],
     }],
     ending: "Vendes tu primogenitura por un plato de lentejas. Años después, cuando Isaac bendice a Jacob en tu lugar, lloras amargamente por lo que perdiste ese día.",
     reflection: "Esaú despreció algo valioso por una satisfacción inmediata, una decisión pequeña que le costó mucho más de lo que imaginó.",
+    endings: {
+      confidence: {
+        ending: "Piensas: '¿de qué me sirve esto si me muero de hambre?', y aceptas el trato sin pensarlo demasiado. Vendes tu primogenitura por un plato de lentejas. Años después, cuando Isaac bendice a Jacob en tu lugar, lloras amargamente por lo que perdiste ese día.",
+        reflection: "Tu versión de Esaú ni siquiera dudó antes de vender algo invaluable. Cuando el hambre del momento manda sin resistencia, las decisiones más grandes se toman con la ligereza de las más pequeñas.",
+      },
+      struggle: {
+        ending: "Dudas un instante, sabiendo que es más que un simple guiso, pero el cansancio te empuja a resolverlo rápido de todas formas. Vendes tu primogenitura por un plato de lentejas. Años después, cuando Isaac bendice a Jacob en tu lugar, lloras amargamente por lo que perdiste ese día.",
+        reflection: "Tu versión de Esaú sí notó que la decisión pesaba más de lo normal — y la tomó de todos modos. Saber que algo importa no basta si se actúa igual que si no importara.",
+      },
+    },
   },
   {
     id: "rebekah",
@@ -507,12 +597,22 @@ const EXPERIENCES_ES = [
     scenes: [{
       text: "Escuchas el plan de Isaac y decides ayudar a Jacob, tu hijo preferido, a recibir la bendición en su lugar, disfrazándolo para engañar a su padre.",
       choices: [
-        { label: "Actuar con determinación para asegurar la promesa que Dios dio sobre Jacob", feedback: "Recuerdas la palabra que Dios te dio antes de que nacieran: 'el mayor servirá al menor'. Decides tomar el asunto en tus manos." },
-        { label: "Sentir la tensión entre confiar en la promesa y tomar el atajo del engaño", feedback: "Sabes que Dios ya había hablado sobre esto, pero decides ayudar con tus propias manos en vez de esperar." },
+        { label: "Actuar con determinación para asegurar la promesa que Dios dio sobre Jacob", feedback: "Recuerdas la palabra que Dios te dio antes de que nacieran: 'el mayor servirá al menor'. Decides tomar el asunto en tus manos.", path: "confidence" },
+        { label: "Sentir la tensión entre confiar en la promesa y tomar el atajo del engaño", feedback: "Sabes que Dios ya había hablado sobre esto, pero decides ayudar con tus propias manos en vez de esperar.", path: "struggle" },
       ],
     }],
     ending: "El engaño funciona: Jacob recibe la bendición. Pero la familia queda fracturada por años, con Esaú jurando venganza y Jacob huyendo de su hogar.",
     reflection: "Rebeca creyó en una promesa verdadera de Dios, pero trató de forzarla por medios torcidos: el cómo importa tanto como el qué.",
+    endings: {
+      confidence: {
+        ending: "Recuerdas la palabra que Dios te dio antes de que nacieran —'el mayor servirá al menor'— y decides tomar el asunto en tus manos con determinación. El engaño funciona: Jacob recibe la bendición. Pero la familia queda fracturada por años, con Esaú jurando venganza y Jacob huyendo de su hogar.",
+        reflection: "Tu versión de Rebeca actuó con una convicción total de que tenía razón, porque Dios ya lo había dicho. Pero tener razón sobre el resultado no hace correcto el método para llegar a él.",
+      },
+      struggle: {
+        ending: "Sabes que Dios ya había hablado sobre esto, y sientes la tensión entre confiar en su promesa y tomar el atajo del engaño — pero decides ayudar con tus propias manos de todas formas. El engaño funciona: Jacob recibe la bendición. Pero la familia queda fracturada por años, con Esaú jurando venganza y Jacob huyendo de su hogar.",
+        reflection: "Tu versión de Rebeca sintió el conflicto moral con claridad y actuó igual. Reconocer la tensión no es lo mismo que resolverla bien.",
+      },
+    },
   },
   {
     id: "joseph-forgiveness",
@@ -525,12 +625,22 @@ const EXPERIENCES_ES = [
     scenes: [{
       text: "Tus hermanos, muertos de miedo, esperan tu decisión, sabiendo que tienes en tus manos el poder de vengarte de todo lo que te hicieron.",
       choices: [
-        { label: "Elegir el perdón, viendo un propósito de Dios incluso en el mal que te hicieron", feedback: "Les dices, llorando: 'Vosotros pensasteis mal contra mí, pero Dios lo encaminó a bien, para salvar la vida de mucho pueblo.'" },
-        { label: "Sentir la tentación de hacerlos pagar por lo que hicieron", feedback: "Tienes en tus manos el poder de vengarte por completo, pero decides que la reconciliación importa más que el desquite." },
+        { label: "Elegir el perdón, viendo un propósito de Dios incluso en el mal que te hicieron", feedback: "Les dices, llorando: 'Vosotros pensasteis mal contra mí, pero Dios lo encaminó a bien, para salvar la vida de mucho pueblo.'", path: "confidence" },
+        { label: "Sentir la tentación de hacerlos pagar por lo que hicieron", feedback: "Tienes en tus manos el poder de vengarte por completo, pero decides que la reconciliación importa más que el desquite.", path: "struggle" },
       ],
     }],
     ending: "Abrazas y besas a cada uno de tus hermanos, llorando de tal manera que todo Egipto lo escucha, e instalas a tu familia en la mejor tierra de Egipto.",
     reflection: "José tuvo el poder absoluto de vengarse y eligió ver el propósito de Dios incluso en la traición que sufrió.",
+    endings: {
+      confidence: {
+        ending: "Eliges el perdón de inmediato, viendo un propósito de Dios incluso en el mal que te hicieron: 'Vosotros pensasteis mal contra mí, pero Dios lo encaminó a bien, para salvar la vida de mucho pueblo.' Abrazas y besas a cada uno de tus hermanos, llorando de tal manera que todo Egipto lo escucha, e instalas a tu familia en la mejor tierra de Egipto.",
+        reflection: "Tu versión de José perdonó desde una convicción teológica clara, no desde la simple superación del dolor. Ver el propósito de Dios en lo que otros planearon para mal puede ser lo que hace posible perdonar sin minimizar el daño.",
+      },
+      struggle: {
+        ending: "Sientes con fuerza la tentación de hacerlos pagar por lo que hicieron, teniendo en tus manos el poder absoluto para vengarte — y aun así decides que la reconciliación importa más que el desquite. Abrazas y besas a cada uno de tus hermanos, llorando de tal manera que todo Egipto lo escucha, e instalas a tu familia en la mejor tierra de Egipto.",
+        reflection: "Tu versión de José sintió genuinamente el deseo de venganza, con el poder real para ejecutarla, y eligió otra cosa de todas formas. El perdón más significativo no es el que no cuesta nada, sino el que renuncia a algo que sí se podía cobrar.",
+      },
+    },
   },
   {
     id: "judah",
@@ -543,12 +653,22 @@ const EXPERIENCES_ES = [
     scenes: [{
       text: "Recuerdas el dolor que la pérdida de José le causó a tu padre Jacob, y ves que perder también a Benjamín podría matarlo de tristeza.",
       choices: [
-        { label: "Ofrecerte tú mismo como esclavo en lugar de Benjamín", feedback: "Te presentas ante el gobernador y ruegas: 'te ruego que quede yo como siervo, y que el joven vaya con sus hermanos.'" },
-        { label: "Sentir el peso de tu culpa pasada al decidir qué hacer ahora", feedback: "Recuerdas tu papel en la venta de José años atrás, y decides que esta vez actuarás distinto, cueste lo que cueste." },
+        { label: "Ofrecerte tú mismo como esclavo en lugar de Benjamín", feedback: "Te presentas ante el gobernador y ruegas: 'te ruego que quede yo como siervo, y que el joven vaya con sus hermanos.'", path: "confidence" },
+        { label: "Sentir el peso de tu culpa pasada al decidir qué hacer ahora", feedback: "Recuerdas tu papel en la venta de José años atrás, y decides que esta vez actuarás distinto, cueste lo que cueste.", path: "struggle" },
       ],
     }],
     ending: "Tu ofrecimiento conmueve tanto a José que ya no puede contenerse, y se da a conocer ante todos sus hermanos entre lágrimas.",
     reflection: "El mismo Judá que una vez propuso vender a un hermano fue quien, años después, se ofreció para salvar a otro: el cambio genuino de corazón es posible incluso después de un gran error.",
+    endings: {
+      confidence: {
+        ending: "Te ofreces tú mismo como esclavo en lugar de Benjamín, sin más vacilación: 'te ruego que quede yo como siervo, y que el joven vaya con sus hermanos.' Tu ofrecimiento conmueve tanto a José que ya no puede contenerse, y se da a conocer ante todos sus hermanos entre lágrimas.",
+        reflection: "Tu versión de Judá actuó con una resolución inmediata para proteger a su padre y a su hermano. El cambio de corazón, cuando es real, a veces se nota precisamente en la rapidez con la que elige lo correcto.",
+      },
+      struggle: {
+        ending: "Sientes el peso de tu culpa pasada por haber vendido a José años atrás, y decides que esta vez actuarás distinto, cueste lo que cueste. Tu ofrecimiento conmueve tanto a José que ya no puede contenerse, y se da a conocer ante todos sus hermanos entre lágrimas.",
+        reflection: "Tu versión de Judá cargó con el peso de un error pasado y dejó que ese peso lo moviera hacia la redención, no hacia la parálisis. Cargar con la culpa de forma correcta puede convertirse en el combustible de un cambio genuino.",
+      },
+    },
   },
   {
     id: "melchizedek",
@@ -561,12 +681,22 @@ const EXPERIENCES_ES = [
     scenes: [{
       text: "Sales a recibir a Abraham con pan y vino, y lo bendices en nombre del Dios Altísimo, creador de los cielos y la tierra.",
       choices: [
-        { label: "Bendecir a Abraham reconociendo que la victoria vino de Dios", feedback: "Declaras: 'Bendito sea el Dios Altísimo, que entregó tus enemigos en tu mano', dirigiendo el crédito hacia Dios." },
-        { label: "Ofrecer pan y vino como gesto de paz antes de hablar", feedback: "El gesto sencillo de compartir pan y vino antecede tus palabras de bendición, en un encuentro de paz entre dos hombres que apenas se conocen." },
+        { label: "Bendecir a Abraham reconociendo que la victoria vino de Dios", feedback: "Declaras: 'Bendito sea el Dios Altísimo, que entregó tus enemigos en tu mano', dirigiendo el crédito hacia Dios.", path: "confidence" },
+        { label: "Ofrecer pan y vino como gesto de paz antes de hablar", feedback: "El gesto sencillo de compartir pan y vino antecede tus palabras de bendición, en un encuentro de paz entre dos hombres que apenas se conocen.", path: "struggle" },
       ],
     }],
     ending: "Abraham te entrega el diezmo de todo lo recuperado, reconociendo tu autoridad como sacerdote de Dios, un encuentro que siglos después el Nuevo Testamento usaría para describir el sacerdocio eterno de Jesús.",
     reflection: "Melquisedec aparece solo un instante en el relato de Abraham, pero ese instante bastó para convertirse en una de las figuras más significativas de la Biblia.",
+    endings: {
+      confidence: {
+        ending: "Declaras de inmediato: 'Bendito sea el Dios Altísimo, que entregó tus enemigos en tu mano', dirigiendo el crédito hacia Dios desde el primer momento. Abraham te entrega el diezmo de todo lo recuperado, reconociendo tu autoridad como sacerdote de Dios, un encuentro que siglos después el Nuevo Testamento usaría para describir el sacerdocio eterno de Jesús.",
+        reflection: "Tu versión de Melquisedec puso en palabras, de inmediato, a quién pertenecía la victoria. A veces bendecir empieza por nombrar en voz alta lo que otros podrían atribuirse a sí mismos.",
+      },
+      struggle: {
+        ending: "Ofreces pan y vino como gesto de paz antes de decir una sola palabra, dejando que la hospitalidad hable primero. Abraham te entrega el diezmo de todo lo recuperado, reconociendo tu autoridad como sacerdote de Dios, un encuentro que siglos después el Nuevo Testamento usaría para describir el sacerdocio eterno de Jesús.",
+        reflection: "Tu versión de Melquisedec bendijo primero con un gesto concreto y después con palabras. No toda bendición necesita empezar hablando: a veces empieza sirviendo.",
+      },
+    },
   },
 
   // ---- Era: Éxodo y el desierto (nuevos) ----
@@ -1839,12 +1969,22 @@ const EXPERIENCES_EN = [
     scenes: [{
       text: "God warns you: you may eat from every tree in the garden except one, the tree of the knowledge of good and evil. 'The day you eat of it, you will surely die,' he tells you.",
       choices: [
-        { label: "Take that instruction very seriously", feedback: "You understand it's the only restriction amid total abundance, and decide to guard it carefully." },
-        { label: "Wonder why that tree exists if you're not to eat from it", feedback: "The question lingers, but you trust that God, who gave you everything else, has a good reason for that limit." },
+        { label: "Take that instruction very seriously", feedback: "You understand it's the only restriction amid total abundance, and decide to guard it carefully.", path: "confidence" },
+        { label: "Wonder why that tree exists if you're not to eat from it", feedback: "The question lingers, but you trust that God, who gave you everything else, has a good reason for that limit.", path: "struggle" },
       ],
     }],
     ending: "When Eve offers you the fruit of that tree, you eat too. God confronts them and both are cast out of Eden, but he already promises that the woman's offspring will crush the serpent's head.",
     reflection: "The one rule amid such abundance turned out to be the hardest to keep: trust is tested, above all, in the small things.",
+    endings: {
+      confidence: {
+        ending: "You took God's instruction very seriously, and yet, when the moment came, you ate the fruit Eve offered you too. God confronts them and both are cast out of Eden, but he already promises that the woman's offspring will crush the serpent's head.",
+        reflection: "Your version of Adam knew the instruction inside and out — and still gave in at the decisive moment. Knowing the rule has never been the same as resisting the temptation when it comes.",
+      },
+      struggle: {
+        ending: "You were left wondering why that tree even existed, and that doubt opened a crack: when Eve offers you the fruit, you eat too. God confronts them and both are cast out of Eden, but he already promises that the woman's offspring will crush the serpent's head.",
+        reflection: "Your version of Adam started questioning the goodness of the limit even before the direct temptation arrived. Questioning why God sets a boundary is often the first step toward breaking it.",
+      },
+    },
   },
   {
     id: "eve",
@@ -1857,12 +1997,22 @@ const EXPERIENCES_EN = [
     scenes: [{
       text: "The serpent asks you, 'Did God really say you must not eat from any tree in the garden?' and assures you that you won't die, but that your eyes will be opened.",
       choices: [
-        { label: "Answer by repeating what God had said", feedback: "You recall God's instruction with precision, though the fruit already starts to look desirable to your eyes." },
-        { label: "Let your curiosity about 'being like God' grow", feedback: "The serpent's promise echoes in you: wisdom, opened eyes, being like God. Curiosity starts to outweigh the warning." },
+        { label: "Answer by repeating what God had said", feedback: "You recall God's instruction with precision, though the fruit already starts to look desirable to your eyes.", path: "confidence" },
+        { label: "Let your curiosity about 'being like God' grow", feedback: "The serpent's promise echoes in you: wisdom, opened eyes, being like God. Curiosity starts to outweigh the warning.", path: "struggle" },
       ],
     }],
     ending: "You eat from the fruit and give some to Adam too, who eats with you. At once they recognize their nakedness and feel shame for the first time. That evening, God comes looking for them in the garden, as always.",
     reflection: "The temptation didn't arrive as a threat, but as an appealing, half-true promise — a pattern that repeats long after Eve.",
+    endings: {
+      confidence: {
+        ending: "You recalled God's instruction with precision, but you still eat from the fruit and give some to Adam too. At once they recognize their nakedness and feel shame for the first time. That evening, God comes looking for them in the garden, as always.",
+        reflection: "Your version of Eve knew the right answer by heart. Knowing exactly what God said wasn't enough to resist once the fruit started to look desirable.",
+      },
+      struggle: {
+        ending: "You let your curiosity about 'being like God' grow, and it ends up outweighing the warning: you eat from the fruit and give some to Adam too. At once they recognize their nakedness and feel shame for the first time. That evening, God comes looking for them in the garden, as always.",
+        reflection: "Your version of Eve was honest about her own growing curiosity instead of denying it — and still it wasn't enough to stop her in time. Recognizing a desire isn't the same as resisting it.",
+      },
+    },
   },
   {
     id: "cain",
@@ -1875,12 +2025,22 @@ const EXPERIENCES_EN = [
     scenes: [{
       text: "God looks with favor on Abel's offering, but not on yours. You feel your face burn with anger and disappointment.",
       choices: [
-        { label: "Listen to God's warning: 'sin is crouching at the door; master it'", feedback: "God himself gives you a chance to stop before acting, pointing out that self-control is still within your reach." },
-        { label: "Let the resentment build quietly", feedback: "Instead of processing the anger, you let it ferment, and invite your brother out to the field." },
+        { label: "Listen to God's warning: 'sin is crouching at the door; master it'", feedback: "God himself gives you a chance to stop before acting, pointing out that self-control is still within your reach.", path: "confidence" },
+        { label: "Let the resentment build quietly", feedback: "Instead of processing the anger, you let it ferment, and invite your brother out to the field.", path: "struggle" },
       ],
     }],
     ending: "In the field you rise up against Abel and kill him. God asks you, 'Where is your brother?' You are condemned to wander the earth, but God places a mark of protection on you.",
     reflection: "God warned Cain before he acted: sin isn't resisted by good will alone, but by concrete decisions made in time.",
+    endings: {
+      confidence: {
+        ending: "You listened to God's warning to master the sin crouching at the door — and still, in the field, you rise up against Abel and kill him. God asks you, 'Where is your brother?' You are condemned to wander the earth, but God places a mark of protection on you.",
+        reflection: "Your version of Cain heard as clear a warning as anyone could ask for, straight from God, and still didn't obey it. Knowing what to do has never been enough without the decision to do it.",
+      },
+      struggle: {
+        ending: "You let the resentment build quietly, without working through it, until in the field you rise up against Abel and kill him. God asks you, 'Where is your brother?' You are condemned to wander the earth, but God places a mark of protection on you.",
+        reflection: "Your version of Cain let unresolved disappointment fester until it became violence. What isn't named or processed in time doesn't disappear — it builds up.",
+      },
+    },
   },
   {
     id: "enoch",
@@ -1893,12 +2053,22 @@ const EXPERIENCES_EN = [
     scenes: [{
       text: "Year after year you decide to live differently from your contemporaries: walking in constant communion with God, in the midst of a generation that doesn't.",
       choices: [
-        { label: "Keep that closeness with God as your daily priority", feedback: "It isn't an isolated moment of faith, but a sustained way of living for 300 years, while you father sons and daughters." },
-        { label: "Notice how that way of living sets you apart from everyone else", feedback: "You live differently from your generation, not by isolating yourself, but by keeping that constant communion in the middle of ordinary life." },
+        { label: "Keep that closeness with God as your daily priority", feedback: "It isn't an isolated moment of faith, but a sustained way of living for 300 years, while you father sons and daughters.", path: "confidence" },
+        { label: "Notice how that way of living sets you apart from everyone else", feedback: "You live differently from your generation, not by isolating yourself, but by keeping that constant communion in the middle of ordinary life.", path: "struggle" },
       ],
     }],
     ending: "One day, simply, 'he was no more, because God took him away.' Enoch doesn't experience death like everyone else.",
     reflection: "Enoch isn't remembered for one heroic act, but for a consistency sustained over a whole lifetime: the daily faithfulness no one sees is often the most significant.",
+    endings: {
+      confidence: {
+        ending: "You kept that closeness with God as your daily priority for 300 years, while you fathered sons and daughters. One day, simply, 'he was no more, because God took him away.' Enoch doesn't experience death like everyone else.",
+        reflection: "Your version of Enoch lived that communion with God as a private, daily discipline, sustained without anyone else seeing it. Sometimes the most real faithfulness is the kind no one applauds.",
+      },
+      struggle: {
+        ending: "You noticed how that way of living set you apart from everyone else, without isolating yourself from them, and kept that constant communion in the middle of ordinary life. One day, simply, 'he was no more, because God took him away.' Enoch doesn't experience death like everyone else.",
+        reflection: "Your version of Enoch lived his faith visibly to those around him, without seeking attention for it. Sometimes walking with God also means standing out noticeably, even when that isn't the intent.",
+      },
+    },
   },
 
   // ---- Era: The Patriarchs (new) ----
@@ -1913,12 +2083,22 @@ const EXPERIENCES_EN = [
     scenes: [{
       text: "The angels take you by the hand at dawn, urging you to flee without looking back, toward the mountains, while fire falls on Sodom and Gomorrah.",
       choices: [
-        { label: "Obey without looking back, even leaving your whole known world behind", feedback: "You run forward, leaving the burning city behind, trusting the angel's instruction more than nostalgia." },
-        { label: "Feel the temptation to look at what you're leaving behind", feedback: "The urge to look back is strong — your whole life was there — but you keep moving toward the mountains." },
+        { label: "Obey without looking back, even leaving your whole known world behind", feedback: "You run forward, leaving the burning city behind, trusting the angel's instruction more than nostalgia.", path: "confidence" },
+        { label: "Feel the temptation to look at what you're leaving behind", feedback: "The urge to look back is strong — your whole life was there — but you keep moving toward the mountains.", path: "struggle" },
       ],
     }],
     ending: "You escape alive, but your wife looks back and turns into a pillar of salt. The city is reduced to ashes, exactly as God had warned.",
     reflection: "Sometimes salvation requires not clinging to what you leave behind, however painful it is to let go.",
+    endings: {
+      confidence: {
+        ending: "You obey without looking back, leaving your whole life in Sodom completely behind. You escape alive, but your wife looks back and turns into a pillar of salt. The city is reduced to ashes, exactly as God had warned.",
+        reflection: "Your version of Lot didn't allow himself a single moment of nostalgia for what he was leaving. Sometimes obeying fully, with no conditions, is what separates rescue from loss.",
+      },
+      struggle: {
+        ending: "You feel the strong pull to look at what you're leaving behind, but keep moving toward the mountains without stopping. You escape alive, but your wife looks back and turns into a pillar of salt. The city is reduced to ashes, exactly as God had warned.",
+        reflection: "Your version of Lot felt the tug of what he was leaving behind and kept walking anyway. You don't need to feel no attachment to let go of it — you need to keep moving regardless.",
+      },
+    },
   },
   {
     id: "sarah",
@@ -1931,12 +2111,22 @@ const EXPERIENCES_EN = [
     scenes: [{
       text: "You listen to the conversation from the tent entrance and laugh to yourself: 'After I am worn out, and my lord is old, shall I have this pleasure?'",
       choices: [
-        { label: "Admit your laughter when God asks you about it", feedback: "When God asks, 'Why did Sarah laugh?', you're afraid and deny it at first, but his question — 'Is anything too hard for the Lord?' — stays with you." },
-        { label: "Let disbelief compete with a hope you'd almost given up on", feedback: "Years of waiting taught you not to expect too much, but something in the promise refuses to fully die out." },
+        { label: "Admit your laughter when God asks you about it", feedback: "When God asks, 'Why did Sarah laugh?', you're afraid and deny it at first, but his question — 'Is anything too hard for the Lord?' — stays with you.", path: "confidence" },
+        { label: "Let disbelief compete with a hope you'd almost given up on", feedback: "Years of waiting taught you not to expect too much, but something in the promise refuses to fully die out.", path: "struggle" },
       ],
     }],
     ending: "The following year, just as promised, you give birth to Isaac, whose name means 'he laughs.' The laughter of disbelief becomes laughter of joy.",
     reflection: "God's promise didn't depend on Sarah's ability to fully believe it, but on the faithfulness of the one who made it.",
+    endings: {
+      confidence: {
+        ending: "When God asks about your laughter, you're afraid and deny it at first, but his question — 'Is anything too hard for the Lord?' — stays with you. The following year, just as promised, you give birth to Isaac, whose name means 'he laughs.' The laughter of disbelief becomes laughter of joy.",
+        reflection: "Your version of Sarah was confronted with her own doubt and couldn't escape God's question. Faith sometimes begins exactly there — the moment we can no longer keep denying what we doubt.",
+      },
+      struggle: {
+        ending: "You let disbelief compete with a hope you'd almost given up on, without fully resolving that inner struggle. The following year, just as promised, you give birth to Isaac, whose name means 'he laughs.' The laughter of disbelief becomes laughter of joy.",
+        reflection: "Your version of Sarah carried, for years, a hope that refused to fully die, even without knowing if it was worth holding onto. God kept the promise without requiring her to believe it perfectly first.",
+      },
+    },
   },
   {
     id: "hagar",
@@ -1949,12 +2139,22 @@ const EXPERIENCES_EN = [
     scenes: [{
       text: "You put your son under a bush, walk away so you won't see him die, and cry out loud, feeling completely invisible and abandoned.",
       choices: [
-        { label: "Cry out to God in the middle of total desperation", feedback: "An angel calls you by name from heaven: 'Hagar, what's wrong? God has heard the boy crying.'" },
-        { label: "Feel that no one could see you in that place", feedback: "In your deepest pain you discover you weren't as alone as you thought: God opens your eyes and you see a well of water you hadn't noticed." },
+        { label: "Cry out to God in the middle of total desperation", feedback: "An angel calls you by name from heaven: 'Hagar, what's wrong? God has heard the boy crying.'", path: "confidence" },
+        { label: "Feel that no one could see you in that place", feedback: "In your deepest pain you discover you weren't as alone as you thought: God opens your eyes and you see a well of water you hadn't noticed.", path: "struggle" },
       ],
     }],
     ending: "God provides water and promises to make Ishmael into a great nation too. You give God a new name: 'The God who sees me.'",
     reflection: "Hagar was perhaps the first person in the Bible to call God by a name of her own — and she did it in her moment of greatest invisibility.",
+    endings: {
+      confidence: {
+        ending: "You cry out to God in the middle of total desperation, and an angel calls you by name from heaven: 'Hagar, what's wrong? God has heard the boy crying.' God provides water and promises to make Ishmael into a great nation too. You give God a new name: 'The God who sees me.'",
+        reflection: "Your version of Hagar shouted her pain directly to God instead of keeping it silent. Sometimes the most desperate cry is also the most honest — and the one God answers.",
+      },
+      struggle: {
+        ending: "You feel that no one could see you in that place, completely invisible and abandoned — and it's in that very feeling that God opens your eyes and you see a well of water you hadn't noticed. God provides water and promises to make Ishmael into a great nation too. You give God a new name: 'The God who sees me.'",
+        reflection: "Your version of Hagar felt invisible right up to the end, and that's exactly where she discovered she wasn't. Feeling abandoned doesn't always mean you are.",
+      },
+    },
   },
   {
     id: "jacob-wrestling",
@@ -1967,12 +2167,22 @@ const EXPERIENCES_EN = [
     scenes: [{
       text: "A man wrestles with you until daybreak. Seeing he cannot overpower you, he touches your hip and puts it out of joint, but you keep holding on.",
       choices: [
-        { label: "Hold on with everything you have: 'I will not let you go unless you bless me'", feedback: "Despite the pain and exhaustion, you decide not to let go, even injured, because you need that blessing more than your own comfort." },
-        { label: "Feel the urge to give up before someone clearly more than a man", feedback: "You realize this is bigger than a physical fight, and even limping, you decide to keep holding on until dawn." },
+        { label: "Hold on with everything you have: 'I will not let you go unless you bless me'", feedback: "Despite the pain and exhaustion, you decide not to let go, even injured, because you need that blessing more than your own comfort.", path: "confidence" },
+        { label: "Feel the urge to give up before someone clearly more than a man", feedback: "You realize this is bigger than a physical fight, and even limping, you decide to keep holding on until dawn.", path: "struggle" },
       ],
     }],
     ending: "The man blesses you and changes your name to Israel, 'he who struggles with God.' At daybreak you meet Esau, who runs to embrace you instead of attacking you.",
     reflection: "Jacob left that night limping, but also transformed — sometimes the deepest blessing comes after the most honest struggle.",
+    endings: {
+      confidence: {
+        ending: "You hold on with everything you have, determined not to let go until you're blessed, despite the pain and exhaustion. The man blesses you and changes your name to Israel, 'he who struggles with God.' At daybreak you meet Esau, who runs to embrace you instead of attacking you.",
+        reflection: "Your version of Jacob didn't hesitate to hold on with full strength. Sometimes unqualified persistence is exactly what the blessing requires.",
+      },
+      struggle: {
+        ending: "You feel the urge to give up before someone you recognize as more than a man, and even limping, you decide to keep holding on until dawn. The man blesses you and changes your name to Israel, 'he who struggles with God.' At daybreak you meet Esau, who runs to embrace you instead of attacking you.",
+        reflection: "Your version of Jacob felt the urge to let go, to give up, and still didn't. The most honest struggle isn't the one that doesn't hurt — it's the one that holds on despite wanting to stop.",
+      },
+    },
   },
   {
     id: "esau",
@@ -1985,12 +2195,22 @@ const EXPERIENCES_EN = [
     scenes: [{
       text: "Jacob tells you, 'Sell me your birthright today.' The hunger of the moment feels more urgent than a right you can't yet see or touch.",
       choices: [
-        { label: "Think, 'What good is the birthright to me if I'm dying of hunger?'", feedback: "Immediate hunger weighs more in your mind than a future, abstract benefit, and you accept the deal without thinking it through." },
-        { label: "Hesitate for a moment, knowing it's more than just a simple stew", feedback: "You know it's an important decision, but exhaustion and hunger push you to settle it quickly, without pausing to think it through." },
+        { label: "Think, 'What good is the birthright to me if I'm dying of hunger?'", feedback: "Immediate hunger weighs more in your mind than a future, abstract benefit, and you accept the deal without thinking it through.", path: "confidence" },
+        { label: "Hesitate for a moment, knowing it's more than just a simple stew", feedback: "You know it's an important decision, but exhaustion and hunger push you to settle it quickly, without pausing to think it through.", path: "struggle" },
       ],
     }],
     ending: "You sell your birthright for a bowl of stew. Years later, when Isaac, now old, blesses Jacob in your place, you weep bitterly over what you lost that day.",
     reflection: "Esau despised something valuable for immediate satisfaction — a small decision in the moment that cost him far more than he imagined.",
+    endings: {
+      confidence: {
+        ending: "You think, 'What good is this to me if I'm dying of hunger?' and accept the deal without thinking it through. You sell your birthright for a bowl of stew. Years later, when Isaac blesses Jacob in your place, you weep bitterly over what you lost that day.",
+        reflection: "Your version of Esau didn't even hesitate before selling something invaluable. When the hunger of the moment rules unchecked, the biggest decisions get made with the weight of the smallest ones.",
+      },
+      struggle: {
+        ending: "You hesitate for a moment, knowing it's more than just a simple stew, but exhaustion pushes you to settle it quickly anyway. You sell your birthright for a bowl of stew. Years later, when Isaac blesses Jacob in your place, you weep bitterly over what you lost that day.",
+        reflection: "Your version of Esau did notice the decision carried more weight than usual — and made it anyway. Knowing something matters isn't enough if you act as though it doesn't.",
+      },
+    },
   },
   {
     id: "rebekah",
@@ -2003,12 +2223,22 @@ const EXPERIENCES_EN = [
     scenes: [{
       text: "You hear Isaac's plan and decide to help Jacob, your favorite son, receive the blessing instead, disguising him to deceive his father.",
       choices: [
-        { label: "Act with determination to secure the promise God gave about Jacob", feedback: "You remember the word God gave you before they were born: 'the older will serve the younger.' You decide to take matters into your own hands to fulfill it." },
-        { label: "Feel the tension between trusting the promise and taking the shortcut of deceit", feedback: "You know God had already spoken about this, but you decide to help the plan along with your own hands instead of waiting for it to happen on its own." },
+        { label: "Act with determination to secure the promise God gave about Jacob", feedback: "You remember the word God gave you before they were born: 'the older will serve the younger.' You decide to take matters into your own hands to fulfill it.", path: "confidence" },
+        { label: "Feel the tension between trusting the promise and taking the shortcut of deceit", feedback: "You know God had already spoken about this, but you decide to help the plan along with your own hands instead of waiting for it to happen on its own.", path: "struggle" },
       ],
     }],
     ending: "The deception works: Jacob receives the blessing. But the family is fractured for years, with Esau vowing revenge and Jacob fleeing his home for a long time.",
     reflection: "Rebekah believed a true promise from God, but tried to force it through crooked means — a reminder that how matters as much as what.",
+    endings: {
+      confidence: {
+        ending: "You remember the word God gave you before they were born — 'the older will serve the younger' — and decide to take matters into your own hands with full determination. The deception works: Jacob receives the blessing. But the family is fractured for years, with Esau vowing revenge and Jacob fleeing his home for a long time.",
+        reflection: "Your version of Rebekah acted with total conviction that she was right, because God had already said so. But being right about the outcome doesn't make the method of getting there right too.",
+      },
+      struggle: {
+        ending: "You know God had already spoken about this, and you feel the tension between trusting his promise and taking the shortcut of deceit — but you decide to help it along with your own hands anyway. The deception works: Jacob receives the blessing. But the family is fractured for years, with Esau vowing revenge and Jacob fleeing his home for a long time.",
+        reflection: "Your version of Rebekah felt the moral conflict clearly and acted the same way regardless. Recognizing the tension isn't the same as resolving it well.",
+      },
+    },
   },
   {
     id: "joseph-forgiveness",
@@ -2021,12 +2251,22 @@ const EXPERIENCES_EN = [
     scenes: [{
       text: "Your brothers, terrified, await your decision, knowing you hold in your hands the power to take revenge for everything they did to you.",
       choices: [
-        { label: "Choose forgiveness, seeing God's purpose even in the harm they caused you", feedback: "You tell them, weeping: 'You intended to harm me, but God intended it for good, to save many lives.'" },
-        { label: "Feel the temptation to make them pay for what they did", feedback: "You hold in your hands the power for complete revenge, but decide reconciliation matters more than getting even." },
+        { label: "Choose forgiveness, seeing God's purpose even in the harm they caused you", feedback: "You tell them, weeping: 'You intended to harm me, but God intended it for good, to save many lives.'", path: "confidence" },
+        { label: "Feel the temptation to make them pay for what they did", feedback: "You hold in your hands the power for complete revenge, but decide reconciliation matters more than getting even.", path: "struggle" },
       ],
     }],
     ending: "You embrace and kiss each of your brothers, weeping so loudly that all of Egypt hears it, and you settle your whole family in the best land of Egypt.",
     reflection: "Joseph had absolute power to take revenge and chose instead to see God's purpose even in the betrayal he suffered.",
+    endings: {
+      confidence: {
+        ending: "You choose forgiveness right away, seeing God's purpose even in the harm they caused you: 'You intended to harm me, but God intended it for good, to save many lives.' You embrace and kiss each of your brothers, weeping so loudly that all of Egypt hears it, and you settle your whole family in the best land of Egypt.",
+        reflection: "Your version of Joseph forgave out of a clear theological conviction, not just from moving past the pain. Seeing God's purpose in what others planned for evil can be what makes forgiveness possible without minimizing the harm.",
+      },
+      struggle: {
+        ending: "You strongly feel the temptation to make them pay for what they did, holding in your hands the absolute power to take revenge — and still decide reconciliation matters more than getting even. You embrace and kiss each of your brothers, weeping so loudly that all of Egypt hears it, and you settle your whole family in the best land of Egypt.",
+        reflection: "Your version of Joseph genuinely felt the desire for revenge, with the real power to carry it out, and chose something else anyway. The forgiveness that matters most isn't the kind that costs nothing — it's the kind that gives up something it really could have collected.",
+      },
+    },
   },
   {
     id: "judah",
@@ -2039,12 +2279,22 @@ const EXPERIENCES_EN = [
     scenes: [{
       text: "You remember the pain that losing Joseph caused your father Jacob, and now you see that losing Benjamin too could break his heart completely.",
       choices: [
-        { label: "Offer yourself as a slave in Benjamin's place", feedback: "You come before the governor and plead, 'please let me remain as a slave... and let the boy go back with his brothers.'" },
-        { label: "Feel the weight of your own past guilt as you decide what to do now", feedback: "You remember your role in selling Joseph years ago, and decide that this time you will act differently, whatever it costs." },
+        { label: "Offer yourself as a slave in Benjamin's place", feedback: "You come before the governor and plead, 'please let me remain as a slave... and let the boy go back with his brothers.'", path: "confidence" },
+        { label: "Feel the weight of your own past guilt as you decide what to do now", feedback: "You remember your role in selling Joseph years ago, and decide that this time you will act differently, whatever it costs.", path: "struggle" },
       ],
     }],
     ending: "Your offer moves Joseph so deeply that he can no longer contain himself, and he reveals himself to all his brothers in tears.",
     reflection: "The same Judah who once proposed selling a brother was the one who, years later, offered himself to save another — genuine change of heart is possible even after a great failure.",
+    endings: {
+      confidence: {
+        ending: "You offer yourself as a slave in Benjamin's place without further hesitation: 'please let me remain as a slave... and let the boy go back with his brothers.' Your offer moves Joseph so deeply that he can no longer contain himself, and he reveals himself to all his brothers in tears.",
+        reflection: "Your version of Judah acted with immediate resolve to protect his father and his brother. Real change of heart sometimes shows precisely in how quickly it chooses what's right.",
+      },
+      struggle: {
+        ending: "You feel the weight of your past guilt over selling Joseph years ago, and decide that this time you'll act differently, whatever it costs. Your offer moves Joseph so deeply that he can no longer contain himself, and he reveals himself to all his brothers in tears.",
+        reflection: "Your version of Judah carried the weight of a past failure and let that weight push him toward redemption instead of paralysis. Carrying guilt the right way can become the fuel for real change.",
+      },
+    },
   },
   {
     id: "melchizedek",
@@ -2057,12 +2307,22 @@ const EXPERIENCES_EN = [
     scenes: [{
       text: "You go out to meet Abraham with bread and wine, and bless him in the name of God Most High, creator of heaven and earth.",
       choices: [
-        { label: "Bless Abraham, recognizing the victory came from God, not just his army", feedback: "You declare, 'Blessed be God Most High, who delivered your enemies into your hand,' directing the credit for the victory toward God." },
-        { label: "Offer bread and wine as a gesture of peace before speaking", feedback: "The simple gesture of sharing bread and wine precedes your words of blessing, establishing a peaceful encounter between two men who barely know each other." },
+        { label: "Bless Abraham, recognizing the victory came from God, not just his army", feedback: "You declare, 'Blessed be God Most High, who delivered your enemies into your hand,' directing the credit for the victory toward God.", path: "confidence" },
+        { label: "Offer bread and wine as a gesture of peace before speaking", feedback: "The simple gesture of sharing bread and wine precedes your words of blessing, establishing a peaceful encounter between two men who barely know each other.", path: "struggle" },
       ],
     }],
     ending: "Abraham gives you a tenth of everything he recovered, recognizing your authority as a priest of God — a brief encounter that centuries later New Testament writers would use to describe Jesus' eternal priesthood.",
     reflection: "Melchizedek appears only for an instant in Abraham's story, but that instant was enough to make him one of the most significant figures in the whole Bible.",
+    endings: {
+      confidence: {
+        ending: "You immediately declare, 'Blessed be God Most High, who delivered your enemies into your hand,' directing the credit for the victory toward God from the very first moment. Abraham gives you a tenth of everything he recovered, recognizing your authority as a priest of God — a brief encounter that centuries later New Testament writers would use to describe Jesus' eternal priesthood.",
+        reflection: "Your version of Melchizedek put into words, right away, whom the victory belonged to. Sometimes blessing begins by naming out loud what others might claim for themselves.",
+      },
+      struggle: {
+        ending: "You offer bread and wine as a gesture of peace before saying a single word, letting hospitality speak first. Abraham gives you a tenth of everything he recovered, recognizing your authority as a priest of God — a brief encounter that centuries later New Testament writers would use to describe Jesus' eternal priesthood.",
+        reflection: "Your version of Melchizedek blessed first with a concrete gesture and only then with words. Not every blessing needs to start with speech — sometimes it starts by serving.",
+      },
+    },
   },
 
   // ---- Era: Exodus and the wilderness (new) ----
