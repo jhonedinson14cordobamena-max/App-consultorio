@@ -1389,12 +1389,22 @@ const EXPERIENCES_ES = [
     scenes: [{
       text: "Propones una prueba: cada bando prepara un altar con un sacrificio, sin encender el fuego, y el Dios que responda con fuego del cielo será reconocido como el verdadero.",
       choices: [
-        { label: "Burlarte con humor de los profetas de Baal mientras gritan sin respuesta", feedback: "Les dices que griten más fuerte, que tal vez su dios está meditando, o de viaje, o dormido — mientras ellos claman en vano toda la mañana." },
-        { label: "Empapar tu propio altar con agua tres veces antes de orar, para que no haya duda del milagro", feedback: "Haces que llenen de agua las zanjas alrededor de tu altar, eliminando cualquier posibilidad de trampa antes de clamar a Dios." },
+        { label: "Burlarte con humor de los profetas de Baal mientras gritan sin respuesta", feedback: "Les dices que griten más fuerte, que tal vez su dios está meditando, o de viaje, o dormido — mientras ellos claman en vano toda la mañana.", path: "confidence" },
+        { label: "Empapar tu propio altar con agua tres veces antes de orar, para que no haya duda del milagro", feedback: "Haces que llenen de agua las zanjas alrededor de tu altar, eliminando cualquier posibilidad de trampa antes de clamar a Dios.", path: "struggle" },
       ],
     }],
     ending: "Oras una sola vez, con calma, y el fuego de Dios cae del cielo, consumiendo el sacrificio, la leña, las piedras y hasta el agua. Todo el pueblo cae rostro en tierra, exclamando: '¡el Señor es Dios!'",
     reflection: "Elías no ganó ese día por gritar más fuerte, sino por la certeza tranquila de a quién servía.",
+    endings: {
+      confidence: {
+        ending: "Te burlas con humor de los profetas de Baal mientras gritan sin respuesta, sin dudar un segundo de cuál es el verdadero Dios. Oras una sola vez, con calma, y el fuego de Dios cae del cielo, consumiendo el sacrificio, la leña, las piedras y hasta el agua. Todo el pueblo cae rostro en tierra, exclamando: '¡el Señor es Dios!'",
+        reflection: "Tu versión de Elías se burló sin miedo de los falsos dioses, con una seguridad que no necesitaba fingir. La fe verdadera a veces se atreve incluso a reírse de lo que otros temen.",
+      },
+      struggle: {
+        ending: "Empapas tu propio altar con agua tres veces antes de orar, eliminando toda duda posible sobre el milagro, incluso a costa de hacer la prueba más difícil para ti mismo. Oras una sola vez, con calma, y el fuego de Dios cae del cielo, consumiendo el sacrificio, la leña, las piedras y hasta el agua. Todo el pueblo cae rostro en tierra, exclamando: '¡el Señor es Dios!'",
+        reflection: "Tu versión de Elías quiso que no quedara ni la más mínima sombra de duda, dificultándose la prueba a propósito. A veces la fe más fuerte no teme hacer el desafío más difícil para sí misma.",
+      },
+    },
   },
   {
     id: "elijah-juniper",
@@ -1407,12 +1417,22 @@ const EXPERIENCES_ES = [
     scenes: [{
       text: "Te sientas bajo un enebro y le pides a Dios que te quite la vida: 'basta ya, Señor, quítame la vida.' Un ángel te toca y te da de comer, y luego caminas 40 días hasta el monte Horeb.",
       choices: [
-        { label: "Descansar y comer lo que el ángel provee, sin exigirte seguir de inmediato", feedback: "Aceptas el descanso y la comida que Dios provee antes de exigirte a ti mismo continuar, reconociendo tu propio agotamiento." },
-        { label: "Esperar la presencia de Dios, no en el viento fuerte ni en el terremoto, sino en otra parte", feedback: "En la cueva del monte, sientes pasar un viento huracanado, un terremoto y un fuego, pero Dios no está en ninguno de ellos, sino en un silbo apacible y delicado." },
+        { label: "Descansar y comer lo que el ángel provee, sin exigirte seguir de inmediato", feedback: "Aceptas el descanso y la comida que Dios provee antes de exigirte a ti mismo continuar, reconociendo tu propio agotamiento.", path: "confidence" },
+        { label: "Esperar la presencia de Dios, no en el viento fuerte ni en el terremoto, sino en otra parte", feedback: "En la cueva del monte, sientes pasar un viento huracanado, un terremoto y un fuego, pero Dios no está en ninguno de ellos, sino en un silbo apacible y delicado.", path: "struggle" },
       ],
     }],
     ending: "En ese silencio, Dios te pregunta: '¿qué haces aquí, Elías?', y te da una nueva misión, además de asegurarte que no estás tan solo como creías: hay siete mil que no han doblado la rodilla ante Baal.",
     reflection: "Incluso después de una gran victoria espiritual, el agotamiento y el desánimo pueden llegar — y Dios respondió primero con descanso, y luego con un susurro, no con más espectáculo.",
+    endings: {
+      confidence: {
+        ending: "Aceptas el descanso y la comida que el ángel provee, sin exigirte seguir de inmediato, reconociendo tu propio agotamiento sin culpa. En ese silencio, Dios te pregunta: '¿qué haces aquí, Elías?', y te da una nueva misión, además de asegurarte que no estás tan solo como creías: hay siete mil que no han doblado la rodilla ante Baal.",
+        reflection: "Tu versión de Elías se permitió descansar sin sentir que eso era una falla espiritual. A veces la obediencia empieza por aceptar lo que el cuerpo necesita antes de seguir caminando.",
+      },
+      struggle: {
+        ending: "Esperas la presencia de Dios con atención, notando que no está en el viento huracanado, ni en el terremoto, ni en el fuego, sino en un silbo apacible y delicado. En ese silencio, Dios te pregunta: '¿qué haces aquí, Elías?', y te da una nueva misión, además de asegurarte que no estás tan solo como creías: hay siete mil que no han doblado la rodilla ante Baal.",
+        reflection: "Tu versión de Elías aprendió a reconocer a Dios no en lo espectacular, sino en lo silencioso. A veces buscamos una señal grande cuando la respuesta llega en un susurro.",
+      },
+    },
   },
   {
     id: "widow-zarephath",
@@ -1425,12 +1445,22 @@ const EXPERIENCES_ES = [
     scenes: [{
       text: "Un extraño profeta israelita, Elías, te pide que primero le prepares un pan a él, antes de cocinar para ti y tu hijo, prometiendo que la harina y el aceite no se acabarán.",
       choices: [
-        { label: "Confiar en la palabra de un extranjero y compartir lo último que tienes", feedback: "Decides darle a Elías lo poco que te queda, confiando en una promesa que no tenías ninguna razón lógica para creer." },
-        { label: "Sentir el temor de quedarte sin nada si la promesa no se cumple", feedback: "El miedo de arriesgar la última comida de tu hijo es real, pero algo en las palabras del profeta te convence de intentarlo." },
+        { label: "Confiar en la palabra de un extranjero y compartir lo último que tienes", feedback: "Decides darle a Elías lo poco que te queda, confiando en una promesa que no tenías ninguna razón lógica para creer.", path: "confidence" },
+        { label: "Sentir el temor de quedarte sin nada si la promesa no se cumple", feedback: "El miedo de arriesgar la última comida de tu hijo es real, pero algo en las palabras del profeta te convence de intentarlo.", path: "struggle" },
       ],
     }],
     ending: "La harina y el aceite no se acaban durante toda la sequía, tal como se prometió. Más tarde, cuando tu hijo muere, Elías ora y Dios lo resucita, confirmando aún más que este es un verdadero profeta de Dios.",
     reflection: "La viuda dio lo último que tenía antes de asegurarse de tener más, y descubrió que la provisión de Dios no se acaba cuando se comparte con fe.",
+    endings: {
+      confidence: {
+        ending: "Confías en la palabra de un extranjero y compartes lo último que tienes sin más vacilación, creyendo una promesa que no tenías ninguna razón lógica para creer. La harina y el aceite no se acaban durante toda la sequía, tal como se prometió. Más tarde, cuando tu hijo muere, Elías ora y Dios lo resucita, confirmando aún más que este es un verdadero profeta de Dios.",
+        reflection: "Tu versión de la viuda de Sarepta confió de inmediato en una promesa imposible de comprobar. A veces la fe más radical no tiene tiempo de dudar antes de actuar.",
+      },
+      struggle: {
+        ending: "Sientes el miedo real de quedarte sin nada si la promesa no se cumple, pero algo en las palabras del profeta te convence de intentarlo de todas formas. La harina y el aceite no se acaban durante toda la sequía, tal como se prometió. Más tarde, cuando tu hijo muere, Elías ora y Dios lo resucita, confirmando aún más que este es un verdadero profeta de Dios.",
+        reflection: "Tu versión de la viuda de Sarepta sintió el miedo real de arriesgar lo último que tenía, y confió de todas formas. La fe no siempre llega sin miedo: a veces llega con el miedo intacto y un paso adelante de todos modos.",
+      },
+    },
   },
   {
     id: "elisha-double",
@@ -1443,12 +1473,22 @@ const EXPERIENCES_ES = [
     scenes: [{
       text: "Tienes la oportunidad de pedir cualquier cosa a tu maestro antes de que desaparezca para siempre de tu vista.",
       choices: [
-        { label: "Pedir una doble porción de su espíritu, como corresponde al heredero principal", feedback: "Le dices: 'una doble porción de tu espíritu sea sobre mí', pidiendo no comodidad ni riqueza, sino la capacidad de continuar su misión." },
-        { label: "Negarte a dejar a tu maestro, siguiéndolo de ciudad en ciudad hasta el final", feedback: "Te niegas a separarte de Elías en cada etapa del camino, decidido a estar presente hasta el último momento posible." },
+        { label: "Pedir una doble porción de su espíritu, como corresponde al heredero principal", feedback: "Le dices: 'una doble porción de tu espíritu sea sobre mí', pidiendo no comodidad ni riqueza, sino la capacidad de continuar su misión.", path: "confidence" },
+        { label: "Negarte a dejar a tu maestro, siguiéndolo de ciudad en ciudad hasta el final", feedback: "Te niegas a separarte de Elías en cada etapa del camino, decidido a estar presente hasta el último momento posible.", path: "struggle" },
       ],
     }],
     ending: "Ves a Elías subir al cielo en un carro y caballos de fuego, y su manto cae sobre ti. Tomas el manto y golpeas las aguas del Jordán, que se dividen, confirmando que la doble porción te fue concedida.",
     reflection: "Eliseo pidió no comodidad, sino la capacidad de continuar un llamado más grande que él mismo.",
+    endings: {
+      confidence: {
+        ending: "Le pides directamente una doble porción de su espíritu, como corresponde al heredero principal, sin rodeos sobre lo que realmente necesitas. Ves a Elías subir al cielo en un carro y caballos de fuego, y su manto cae sobre ti. Tomas el manto y golpeas las aguas del Jordán, que se dividen, confirmando que la doble porción te fue concedida.",
+        reflection: "Tu versión de Eliseo supo pedir exactamente lo que necesitaba para continuar el llamado, sin conformarse con menos. A veces la claridad en lo que se pide revela la seriedad de lo que se busca.",
+      },
+      struggle: {
+        ending: "Te niegas a dejar a tu maestro, siguiéndolo de ciudad en ciudad hasta el final, decidido a estar presente pase lo que pase. Ves a Elías subir al cielo en un carro y caballos de fuego, y su manto cae sobre ti. Tomas el manto y golpeas las aguas del Jordán, que se dividen, confirmando que la doble porción te fue concedida.",
+        reflection: "Tu versión de Eliseo mostró su compromiso quedándose presente hasta el último instante posible. A veces la fidelidad se demuestra simplemente por no irse cuando sería más fácil hacerlo.",
+      },
+    },
   },
   {
     id: "naaman",
@@ -1461,12 +1501,22 @@ const EXPERIENCES_ES = [
     scenes: [{
       text: "Llegas hasta la casa de Eliseo esperando un ritual impresionante, pero el profeta ni siquiera sale a recibirte: solo te manda un mensaje para que te sumerjas siete veces en el río Jordán.",
       choices: [
-        { label: "Enfurecerte al principio por lo poco impresionante de la instrucción", feedback: "Te sientes insultado: '¿no son mejores los ríos de Damasco?', y estás a punto de irte furioso sin obedecer." },
-        { label: "Escuchar a tus siervos, que te convencen de intentarlo de todas formas", feedback: "Tus propios sirvientes te razonan: 'si el profeta te mandara alguna gran cosa... ¿no lo harías?' y decides intentarlo, aunque parezca demasiado simple." },
+        { label: "Enfurecerte al principio por lo poco impresionante de la instrucción", feedback: "Te sientes insultado: '¿no son mejores los ríos de Damasco?', y estás a punto de irte furioso sin obedecer.", path: "confidence" },
+        { label: "Escuchar a tus siervos, que te convencen de intentarlo de todas formas", feedback: "Tus propios sirvientes te razonan: 'si el profeta te mandara alguna gran cosa... ¿no lo harías?' y decides intentarlo, aunque parezca demasiado simple.", path: "struggle" },
       ],
     }],
     ending: "Te sumerges siete veces en el Jordán, y tu piel queda limpia 'como la de un niño'. Regresas a agradecer a Eliseo, declarando: 'no hay Dios en toda la tierra, sino en Israel.'",
     reflection: "Naamán casi pierde su sanidad por esperar algo más impresionante que una instrucción simple y humilde.",
+    endings: {
+      confidence: {
+        ending: "Te enfureces al principio por lo poco impresionante de la instrucción, a punto de irte furioso sin obedecer — pero terminas sumergiéndote las siete veces de todos modos. Te sumerges siete veces en el Jordán, y tu piel queda limpia 'como la de un niño'. Regresas a agradecer a Eliseo, declarando: 'no hay Dios en toda la tierra, sino en Israel.'",
+        reflection: "Tu versión de Naamán casi dejó que el orgullo le costara la sanidad. La instrucción más simple a veces es la más difícil de aceptar para quien está acostumbrado a lo impresionante.",
+      },
+      struggle: {
+        ending: "Escuchas a tus siervos, que te convencen de intentarlo de todas formas aunque la instrucción te pareciera demasiado simple. Te sumerges siete veces en el Jordán, y tu piel queda limpia 'como la de un niño'. Regresas a agradecer a Eliseo, declarando: 'no hay Dios en toda la tierra, sino en Israel.'",
+        reflection: "Tu versión de Naamán tuvo la humildad de escuchar a quienes tenían menos poder que él. A veces la sabiduría que más necesitamos viene de alguien que no esperábamos que nos corrigiera.",
+      },
+    },
   },
   {
     id: "gehazi",
@@ -1479,12 +1529,22 @@ const EXPERIENCES_ES = [
     scenes: [{
       text: "Piensas que Eliseo fue demasiado generoso al no aceptar nada de Naamán, y decides correr tras él en secreto para pedir algo para ti mismo, sin que tu maestro se entere.",
       choices: [
-        { label: "Correr tras Naamán e inventar una mentira para conseguir plata y ropa", feedback: "Le mientes a Naamán, diciendo que Eliseo cambió de opinión y necesita recursos para unos jóvenes profetas, y guardas todo en secreto." },
-        { label: "Sentir que esto podría no estar bien, pero seguir adelante de todas formas", feedback: "Una parte de ti sabe que actuar a espaldas de tu maestro no es correcto, pero la codicia por lo que rechazaste ver desperdiciado pesa más." },
+        { label: "Correr tras Naamán e inventar una mentira para conseguir plata y ropa", feedback: "Le mientes a Naamán, diciendo que Eliseo cambió de opinión y necesita recursos para unos jóvenes profetas, y guardas todo en secreto.", path: "confidence" },
+        { label: "Sentir que esto podría no estar bien, pero seguir adelante de todas formas", feedback: "Una parte de ti sabe que actuar a espaldas de tu maestro no es correcto, pero la codicia por lo que rechazaste ver desperdiciado pesa más.", path: "struggle" },
       ],
     }],
     ending: "Eliseo, que conoce lo sucedido incluso sin haber estado presente, te confronta. Por tu codicia y tu engaño, la lepra que dejó a Naamán se pega a ti y a tu descendencia para siempre.",
     reflection: "Giezi quiso quedarse en secreto con lo que su maestro había rechazado por principio, descubriendo que nada permanece verdaderamente oculto.",
+    endings: {
+      confidence: {
+        ending: "Corres tras Naamán e inventas una mentira sin dudarlo, diciendo que Eliseo cambió de opinión y necesita recursos, guardando todo en secreto. Eliseo, que conoce lo sucedido incluso sin haber estado presente, te confronta. Por tu codicia y tu engaño, la lepra que dejó a Naamán se pega a ti y a tu descendencia para siempre.",
+        reflection: "Tu versión de Giezi mintió sin que la conciencia lo detuviera un instante. Cuando la codicia actúa sin resistencia, no deja espacio para la reflexión que podría haberla detenido.",
+      },
+      struggle: {
+        ending: "Sientes que esto podría no estar bien, pero sigues adelante de todas formas, dejando que la codicia por lo que viste rechazar pese más que la duda. Eliseo, que conoce lo sucedido incluso sin haber estado presente, te confronta. Por tu codicia y tu engaño, la lepra que dejó a Naamán se pega a ti y a tu descendencia para siempre.",
+        reflection: "Tu versión de Giezi sí sintió que algo estaba mal, y lo hizo de todas formas. La conciencia que advierte y es ignorada dos veces no hace el pecado, pero sí lo hace más consciente.",
+      },
+    },
   },
   {
     id: "naboth",
@@ -1497,12 +1557,22 @@ const EXPERIENCES_ES = [
     scenes: [{
       text: "El rey Acab te ofrece comprarla o cambiarla por otra mejor, pero para ti esa tierra no es solo un negocio: es la heredad de tus padres, algo que la ley de Israel protege de generación en generación.",
       choices: [
-        { label: "Negarte con firmeza: 'guárdeme el Señor de darte a ti la heredad de mis padres'", feedback: "Rechazas la oferta del rey, sabiendo que aceptar significaría renunciar a algo que no te corresponde vender, aunque el rey mismo lo pida." },
-        { label: "Sentir la presión de negarle algo directamente al rey de Israel", feedback: "Sabes que negarle algo al rey conlleva riesgo, pero tu convicción sobre la heredad familiar pesa más que el temor a su reacción." },
+        { label: "Negarte con firmeza: 'guárdeme el Señor de darte a ti la heredad de mis padres'", feedback: "Rechazas la oferta del rey, sabiendo que aceptar significaría renunciar a algo que no te corresponde vender, aunque el rey mismo lo pida.", path: "confidence" },
+        { label: "Sentir la presión de negarle algo directamente al rey de Israel", feedback: "Sabes que negarle algo al rey conlleva riesgo, pero tu convicción sobre la heredad familiar pesa más que el temor a su reacción.", path: "struggle" },
       ],
     }],
     ending: "La reina Jezabel, al ver a su esposo Acab deprimido por la negativa, orquesta falsos testigos que te acusan injustamente, y terminas siendo ejecutado. Dios, sin embargo, envía a Elías a confrontar a Acab por esta gran injusticia.",
     reflection: "Nabot pagó con su vida por sostener un principio sobre la herencia que la ley de Dios protegía, y esa injusticia no pasó inadvertida para Dios.",
+    endings: {
+      confidence: {
+        ending: "Te niegas con total firmeza: 'guárdeme el Señor de darte a ti la heredad de mis padres', sin que la autoridad del rey te haga titubear. La reina Jezabel, al ver a su esposo Acab deprimido por la negativa, orquesta falsos testigos que te acusan injustamente, y terminas siendo ejecutado. Dios, sin embargo, envía a Elías a confrontar a Acab por esta gran injusticia.",
+        reflection: "Tu versión de Nabot no tembló ante la autoridad real al defender lo que era justo. A veces la convicción más firme es también la más costosa.",
+      },
+      struggle: {
+        ending: "Sientes la presión real de negarle algo directamente al rey de Israel, sabiendo el riesgo que conlleva, pero tu convicción sobre la heredad familiar pesa más que el temor. La reina Jezabel, al ver a su esposo Acab deprimido por la negativa, orquesta falsos testigos que te acusan injustamente, y terminas siendo ejecutado. Dios, sin embargo, envía a Elías a confrontar a Acab por esta gran injusticia.",
+        reflection: "Tu versión de Nabot sintió el peso real del riesgo y sostuvo su convicción de todas formas. El coraje de principios no siempre llega sin miedo — a veces llega con el miedo plenamente sentido.",
+      },
+    },
   },
   {
     id: "hezekiah",
@@ -1515,12 +1585,22 @@ const EXPERIENCES_ES = [
     scenes: [{
       text: "Tienes la carta de amenaza en tus manos, con la ciudad completamente rodeada y sin ayuda humana visible en el horizonte.",
       choices: [
-        { label: "Subir al templo y extender la carta literalmente delante de Dios en oración", feedback: "Llevas la carta al templo, la extiendes ante el Señor, y oras: 'inclina, Señor, tu oído, y oye; abre, Señor, tus ojos, y mira.'" },
-        { label: "Consultar al profeta Isaías antes de tomar cualquier decisión militar", feedback: "Envías mensajeros a Isaías, buscando una palabra profética antes de actuar solo con tu propio juicio ante la amenaza." },
+        { label: "Subir al templo y extender la carta literalmente delante de Dios en oración", feedback: "Llevas la carta al templo, la extiendes ante el Señor, y oras: 'inclina, Señor, tu oído, y oye; abre, Señor, tus ojos, y mira.'", path: "confidence" },
+        { label: "Consultar al profeta Isaías antes de tomar cualquier decisión militar", feedback: "Envías mensajeros a Isaías, buscando una palabra profética antes de actuar solo con tu propio juicio ante la amenaza.", path: "struggle" },
       ],
     }],
     ending: "Esa misma noche, un ángel del Señor hiere al ejército asirio, y Senaquerib se retira derrotado sin haber tocado Jerusalén. La oración de un rey asustado se convirtió en una liberación histórica.",
     reflection: "Ezequías llevó su problema más grande literalmente ante Dios, en lugar de enfrentarlo solo con sus propios recursos.",
+    endings: {
+      confidence: {
+        ending: "Subes al templo y extiendes la carta literalmente delante de Dios en oración, llevando tu problema más grande directamente a él sin intermediarios. Esa misma noche, un ángel del Señor hiere al ejército asirio, y Senaquerib se retira derrotado sin haber tocado Jerusalén. La oración de un rey asustado se convirtió en una liberación histórica.",
+        reflection: "Tu versión de Ezequías fue directo a Dios con el problema exacto que lo amenazaba. A veces la oración más efectiva es la más literal y concreta.",
+      },
+      struggle: {
+        ending: "Consultas al profeta Isaías antes de tomar cualquier decisión militar, buscando una palabra profética antes de confiar solo en tu propio juicio. Esa misma noche, un ángel del Señor hiere al ejército asirio, y Senaquerib se retira derrotado sin haber tocado Jerusalén. La oración de un rey asustado se convirtió en una liberación histórica.",
+        reflection: "Tu versión de Ezequías buscó confirmación profética antes de actuar en medio de la crisis. Pedir una palabra de alguien más sabio no es debilidad de liderazgo: es prudencia.",
+      },
+    },
   },
   {
     id: "josiah",
@@ -1533,12 +1613,22 @@ const EXPERIENCES_ES = [
     scenes: [{
       text: "Te leen el contenido del rollo, el libro de la Ley, y descubres cuánto se ha alejado tu pueblo de lo que Dios había mandado generaciones atrás. Rasgas tus vestidos en angustia.",
       choices: [
-        { label: "Actuar de inmediato para reformar la adoración de todo el reino según lo que leíste", feedback: "Ordenas destruir los altares idólatras, restaurar la celebración de la Pascua, y renovar el pacto del pueblo con Dios frente a todos." },
-        { label: "Buscar primero una palabra profética antes de actuar sobre lo que encontraste", feedback: "Envías a consultar a la profetisa Hulda antes de actuar, buscando confirmación de que este hallazgo realmente viene de Dios." },
+        { label: "Actuar de inmediato para reformar la adoración de todo el reino según lo que leíste", feedback: "Ordenas destruir los altares idólatras, restaurar la celebración de la Pascua, y renovar el pacto del pueblo con Dios frente a todos.", path: "confidence" },
+        { label: "Buscar primero una palabra profética antes de actuar sobre lo que encontraste", feedback: "Envías a consultar a la profetisa Hulda antes de actuar, buscando confirmación de que este hallazgo realmente viene de Dios.", path: "struggle" },
       ],
     }],
     ending: "Josías lidera la mayor reforma religiosa en la historia de Judá, restaurando la adoración a Dios que se había perdido durante generaciones, aunque el reino ya estaba encaminado hacia el exilio por los pecados de reyes anteriores.",
     reflection: "Un libro olvidado y redescubierto llevó a un rey joven a liderar el mayor regreso a Dios que su nación había visto en años.",
+    endings: {
+      confidence: {
+        ending: "Actúas de inmediato para reformar la adoración de todo el reino según lo que leíste, ordenando destruir los altares idólatras sin esperar más confirmación. Josías lidera la mayor reforma religiosa en la historia de Judá, restaurando la adoración a Dios que se había perdido durante generaciones, aunque el reino ya estaba encaminado hacia el exilio por los pecados de reyes anteriores.",
+        reflection: "Tu versión de Josías actuó con urgencia inmediata frente a lo que descubrió. A veces la respuesta correcta a la verdad recién descubierta es actuar ya, sin esperar más.",
+      },
+      struggle: {
+        ending: "Buscas primero una palabra profética antes de actuar sobre lo que encontraste, enviando a consultar a la profetisa Hulda para confirmar que el hallazgo venía de Dios. Josías lidera la mayor reforma religiosa en la historia de Judá, restaurando la adoración a Dios que se había perdido durante generaciones, aunque el reino ya estaba encaminado hacia el exilio por los pecados de reyes anteriores.",
+        reflection: "Tu versión de Josías quiso confirmación antes de actuar sobre algo tan grande. Buscar consejo antes de una reforma masiva no retrasa la obediencia: la hace más firme.",
+      },
+    },
   },
   {
     id: "jehoshaphat",
@@ -1551,12 +1641,22 @@ const EXPERIENCES_ES = [
     scenes: [{
       text: "Sientes miedo genuino ante la noticia, y decides convocar a todo el pueblo de Judá a ayunar y buscar a Dios juntos, en lugar de reaccionar solo con estrategia militar.",
       choices: [
-        { label: "Orar públicamente: 'no sabemos qué hacer, pero a ti volvemos nuestros ojos'", feedback: "Delante de todo el pueblo reunido, admites tu propia falta de respuestas y diriges la mirada de todos hacia Dios." },
-        { label: "Poner cantores al frente del ejército para alabar antes de la batalla", feedback: "Sigues la extraña instrucción profética de poner adoradores al frente, cantando alabanzas, en lugar de soldados armados al frente." },
+        { label: "Orar públicamente: 'no sabemos qué hacer, pero a ti volvemos nuestros ojos'", feedback: "Delante de todo el pueblo reunido, admites tu propia falta de respuestas y diriges la mirada de todos hacia Dios.", path: "confidence" },
+        { label: "Poner cantores al frente del ejército para alabar antes de la batalla", feedback: "Sigues la extraña instrucción profética de poner adoradores al frente, cantando alabanzas, en lugar de soldados armados al frente.", path: "struggle" },
       ],
     }],
     ending: "Mientras el pueblo canta y alaba, Dios provoca confusión entre los ejércitos enemigos, que terminan luchando entre sí mismos. Judá ni siquiera tiene que pelear: solo recoger el botín.",
     reflection: "Josafat enfrentó un peligro real admitiendo abiertamente que no tenía la respuesta, y encontró la victoria en la adoración antes que en la estrategia.",
+    endings: {
+      confidence: {
+        ending: "Oras públicamente delante de todo el pueblo: 'no sabemos qué hacer, pero a ti volvemos nuestros ojos', admitiendo tu propia falta de respuestas sin avergonzarte. Mientras el pueblo canta y alaba, Dios provoca confusión entre los ejércitos enemigos, que terminan luchando entre sí mismos. Judá ni siquiera tiene que pelear: solo recoger el botín.",
+        reflection: "Tu versión de Josafat admitió en público que no tenía la respuesta, y esa honestidad dirigió a todo un pueblo hacia Dios. A veces liderar bien significa reconocer en voz alta los propios límites.",
+      },
+      struggle: {
+        ending: "Pones cantores al frente del ejército para alabar antes de la batalla, siguiendo una instrucción profética que no tiene ninguna lógica militar convencional. Mientras el pueblo canta y alaba, Dios provoca confusión entre los ejércitos enemigos, que terminan luchando entre sí mismos. Judá ni siquiera tiene que pelear: solo recoger el botín.",
+        reflection: "Tu versión de Josafat obedeció una estrategia que no tenía sentido humano, confiando más en la adoración que en la táctica. A veces la obediencia más extraña es la que Dios más usa.",
+      },
+    },
   },
   {
     id: "athaliah",
@@ -1569,12 +1669,22 @@ const EXPERIENCES_ES = [
     scenes: [{
       text: "El sacerdote Joiada ha decidido que es momento de revelarte como el legítimo rey de Judá, organizando en secreto a los guardias del Templo para tu protección.",
       choices: [
-        { label: "Confiar en el plan de Joiada, aunque signifique un riesgo enorme para tu vida", feedback: "A los siete años, confías en los adultos que te han protegido en secreto todo este tiempo, y te presentas ante el pueblo como rey." },
-        { label: "Sentir el peso de una historia que no elegiste, pero que ahora es tuya", feedback: "No pediste nacer en medio de esta lucha por el poder, pero aceptas el papel que te corresponde en el momento en que se te presenta." },
+        { label: "Confiar en el plan de Joiada, aunque signifique un riesgo enorme para tu vida", feedback: "A los siete años, confías en los adultos que te han protegido en secreto todo este tiempo, y te presentas ante el pueblo como rey.", path: "confidence" },
+        { label: "Sentir el peso de una historia que no elegiste, pero que ahora es tuya", feedback: "No pediste nacer en medio de esta lucha por el poder, pero aceptas el papel que te corresponde en el momento en que se te presenta.", path: "struggle" },
       ],
     }],
     ending: "Coronan a Joás como rey, Atalía es depuesta y ejecutada, y el pueblo renueva su pacto con Dios. Joás, guiado por Joiada durante su juventud, restaura el Templo que había caído en abandono.",
     reflection: "Joás sobrevivió y llegó al trono no por su propia fuerza, sino porque otros arriesgaron todo para protegerlo hasta que fue su momento.",
+    endings: {
+      confidence: {
+        ending: "Confías en el plan de Joiada sin que el riesgo enorme para tu vida te haga dudar, presentándote ante el pueblo como rey a los siete años. Coronan a Joás como rey, Atalía es depuesta y ejecutada, y el pueblo renueva su pacto con Dios. Joás, guiado por Joiada durante su juventud, restaura el Templo que había caído en abandono.",
+        reflection: "Tu versión de Joás confió en quienes lo habían protegido sin cuestionar el plan en ese momento decisivo. A veces la confianza construida en silencio durante años es la que sostiene el momento más expuesto.",
+      },
+      struggle: {
+        ending: "Sientes el peso real de una historia que no elegiste, pero aceptas el papel que te corresponde en el momento en que se te presenta, sin haberlo pedido. Coronan a Joás como rey, Atalía es depuesta y ejecutada, y el pueblo renueva su pacto con Dios. Joás, guiado por Joiada durante su juventud, restaura el Templo que había caído en abandono.",
+        reflection: "Tu versión de Joás no eligió nacer en medio de esa lucha por el poder, pero aceptó el papel de todas formas cuando llegó el momento. No siempre elegimos la historia que nos toca vivir — pero sí podemos elegir cómo la habitamos.",
+      },
+    },
   },
 
   // ---- Era: Exilio y regreso (nuevos) ----
@@ -3255,12 +3365,22 @@ const EXPERIENCES_EN = [
     scenes: [{
       text: "You propose a test: each side prepares an altar with a sacrifice, without lighting the fire, and whichever God answers with fire from heaven will be recognized as the true one.",
       choices: [
-        { label: "Mock the prophets of Baal with humor as they shout with no response", feedback: "You tell them to shout louder, that maybe their god is meditating, or traveling, or asleep — while they cry out in vain all morning." },
-        { label: "Soak your own altar with water three times before praying, so there's no doubt about the miracle", feedback: "You have them fill the trenches around your altar with water, removing any possibility of trickery before crying out to God." },
+        { label: "Mock the prophets of Baal with humor as they shout with no response", feedback: "You tell them to shout louder, that maybe their god is meditating, or traveling, or asleep — while they cry out in vain all morning.", path: "confidence" },
+        { label: "Soak your own altar with water three times before praying, so there's no doubt about the miracle", feedback: "You have them fill the trenches around your altar with water, removing any possibility of trickery before crying out to God.", path: "struggle" },
       ],
     }],
     ending: "You pray just once, calmly, and God's fire falls from heaven, consuming the sacrifice, the wood, the stones, and even the water. All the people fall face down, crying, 'The Lord, he is God!'",
     reflection: "Elijah didn't win that day by shouting louder, but by the quiet certainty of whom he served.",
+    endings: {
+      confidence: {
+        ending: "You mock the prophets of Baal with humor as they shout with no response, without doubting for a second who the true God is. You pray just once, calmly, and God's fire falls from heaven, consuming the sacrifice, the wood, the stones, and even the water. All the people fall face down, crying, 'The Lord, he is God!'",
+        reflection: "Your version of Elijah mocked the false gods without fear, with a confidence that didn't need to be faked. True faith sometimes dares even to laugh at what others fear.",
+      },
+      struggle: {
+        ending: "You soak your own altar with water three times before praying, removing every possible doubt about the miracle, even making the test harder on yourself. You pray just once, calmly, and God's fire falls from heaven, consuming the sacrifice, the wood, the stones, and even the water. All the people fall face down, crying, 'The Lord, he is God!'",
+        reflection: "Your version of Elijah wanted to leave not even the smallest shadow of doubt, making the test harder on purpose. Sometimes the strongest faith isn't afraid to make the challenge harder for itself.",
+      },
+    },
   },
   {
     id: "elijah-juniper",
@@ -3273,12 +3393,22 @@ const EXPERIENCES_EN = [
     scenes: [{
       text: "You sit under a juniper tree and ask God to take your life: 'I have had enough, Lord. Take my life.' An angel touches you and feeds you, and then you walk 40 days to Mount Horeb.",
       choices: [
-        { label: "Rest and eat what the angel provides, without demanding you keep going right away", feedback: "You accept the rest and food God provides before pushing yourself to continue, recognizing your own exhaustion." },
-        { label: "Wait for God's presence, not in the strong wind or the earthquake, but somewhere else", feedback: "In the cave on the mountain, you feel a powerful wind, an earthquake, and a fire pass by, but God isn't in any of them — instead, in a gentle whisper." },
+        { label: "Rest and eat what the angel provides, without demanding you keep going right away", feedback: "You accept the rest and food God provides before pushing yourself to continue, recognizing your own exhaustion.", path: "confidence" },
+        { label: "Wait for God's presence, not in the strong wind or the earthquake, but somewhere else", feedback: "In the cave on the mountain, you feel a powerful wind, an earthquake, and a fire pass by, but God isn't in any of them — instead, in a gentle whisper.", path: "struggle" },
       ],
     }],
     ending: "In that silence, God asks you, 'what are you doing here, Elijah?' and gives you a new mission, along with the assurance that you're not as alone as you thought: there are seven thousand who haven't bowed to Baal.",
     reflection: "Even after a great spiritual victory, exhaustion and discouragement can come — and God responded first with rest, and then with a whisper, not more spectacle.",
+    endings: {
+      confidence: {
+        ending: "You accept the rest and food the angel provides, without demanding you keep going right away, recognizing your own exhaustion without guilt. In that silence, God asks you, 'what are you doing here, Elijah?' and gives you a new mission, along with the assurance that you're not as alone as you thought: there are seven thousand who haven't bowed to Baal.",
+        reflection: "Your version of Elijah let himself rest without feeling it was a spiritual failure. Sometimes obedience begins by accepting what the body needs before continuing to walk.",
+      },
+      struggle: {
+        ending: "You wait attentively for God's presence, noticing he isn't in the powerful wind, the earthquake, or the fire, but in a gentle, quiet whisper. In that silence, God asks you, 'what are you doing here, Elijah?' and gives you a new mission, along with the assurance that you're not as alone as you thought: there are seven thousand who haven't bowed to Baal.",
+        reflection: "Your version of Elijah learned to recognize God not in the spectacular, but in the quiet. Sometimes we look for a big sign when the answer arrives in a whisper.",
+      },
+    },
   },
   {
     id: "widow-zarephath",
@@ -3291,12 +3421,22 @@ const EXPERIENCES_EN = [
     scenes: [{
       text: "A strange Israelite prophet, Elijah, asks you to first make him some bread, before cooking for yourself and your son, promising the flour and oil won't run out.",
       choices: [
-        { label: "Trust a stranger's word and share the last of what you have", feedback: "You decide to give Elijah the little you have left, trusting a promise you had no logical reason to believe." },
-        { label: "Feel the fear of being left with nothing if the promise doesn't come true", feedback: "The fear of risking your son's last meal is real, but something in the prophet's words convinces you to try." },
+        { label: "Trust a stranger's word and share the last of what you have", feedback: "You decide to give Elijah the little you have left, trusting a promise you had no logical reason to believe.", path: "confidence" },
+        { label: "Feel the fear of being left with nothing if the promise doesn't come true", feedback: "The fear of risking your son's last meal is real, but something in the prophet's words convinces you to try.", path: "struggle" },
       ],
     }],
     ending: "The flour and oil don't run out through the whole drought, just as promised. Later, when your son dies, Elijah prays and God raises him, confirming further that this is a true prophet of God.",
     reflection: "The widow gave the last of what she had before being sure she'd have more, and discovered God's provision doesn't run out when shared in faith.",
+    endings: {
+      confidence: {
+        ending: "You trust a stranger's word and share the last of what you have without further hesitation, believing a promise you had no logical reason to believe. The flour and oil don't run out through the whole drought, just as promised. Later, when your son dies, Elijah prays and God raises him, confirming further that this is a true prophet of God.",
+        reflection: "Your version of the widow of Zarephath trusted an impossible-to-verify promise right away. Sometimes the most radical faith doesn't have time to doubt before acting.",
+      },
+      struggle: {
+        ending: "You feel the real fear of being left with nothing if the promise doesn't come true, but something in the prophet's words convinces you to try anyway. The flour and oil don't run out through the whole drought, just as promised. Later, when your son dies, Elijah prays and God raises him, confirming further that this is a true prophet of God.",
+        reflection: "Your version of the widow of Zarephath felt the real fear of risking the last of what she had, and trusted anyway. Faith doesn't always arrive without fear — sometimes it arrives with the fear fully intact and one step forward regardless.",
+      },
+    },
   },
   {
     id: "elisha-double",
@@ -3309,12 +3449,22 @@ const EXPERIENCES_EN = [
     scenes: [{
       text: "You have the chance to ask your mentor for anything before he disappears from your sight forever.",
       choices: [
-        { label: "Ask for a double portion of his spirit, as befits the primary heir", feedback: "You tell him, 'let me inherit a double portion of your spirit,' asking not for comfort or wealth, but for the ability to continue his mission." },
-        { label: "Refuse to leave your mentor, following him from town to town until the end", feedback: "You refuse to part from Elijah at every stage of the journey, determined to be present until the last possible moment." },
+        { label: "Ask for a double portion of his spirit, as befits the primary heir", feedback: "You tell him, 'let me inherit a double portion of your spirit,' asking not for comfort or wealth, but for the ability to continue his mission.", path: "confidence" },
+        { label: "Refuse to leave your mentor, following him from town to town until the end", feedback: "You refuse to part from Elijah at every stage of the journey, determined to be present until the last possible moment.", path: "struggle" },
       ],
     }],
     ending: "You see Elijah taken up to heaven in a chariot and horses of fire, and his cloak falls on you. You pick up the cloak and strike the waters of the Jordan, which part, confirming the double portion was granted.",
     reflection: "Elisha asked not for comfort, but for the ability to continue a calling bigger than himself.",
+    endings: {
+      confidence: {
+        ending: "You directly ask for a double portion of his spirit, as befits the primary heir, without hedging about what you truly need. You see Elijah taken up to heaven in a chariot and horses of fire, and his cloak falls on you. You pick up the cloak and strike the waters of the Jordan, which part, confirming the double portion was granted.",
+        reflection: "Your version of Elisha knew how to ask for exactly what he needed to continue the calling, without settling for less. Sometimes clarity in what you ask for reveals how serious the pursuit is.",
+      },
+      struggle: {
+        ending: "You refuse to leave your mentor, following him from town to town until the end, determined to be present no matter what. You see Elijah taken up to heaven in a chariot and horses of fire, and his cloak falls on you. You pick up the cloak and strike the waters of the Jordan, which part, confirming the double portion was granted.",
+        reflection: "Your version of Elisha showed his commitment by staying present until the last possible moment. Sometimes faithfulness is shown simply by not leaving when it would be easier to.",
+      },
+    },
   },
   {
     id: "naaman",
@@ -3327,12 +3477,22 @@ const EXPERIENCES_EN = [
     scenes: [{
       text: "You arrive at Elisha's house expecting an impressive ritual, but the prophet doesn't even come out to meet you: he just sends a message for you to dip seven times in the Jordan River.",
       choices: [
-        { label: "Get furious at first over how unimpressive the instruction is", feedback: "You feel insulted: 'Aren't the rivers of Damascus better?' and you're about to leave furious without obeying." },
-        { label: "Listen to your servants, who convince you to try it anyway", feedback: "Your own servants reason with you: 'if the prophet had told you to do some great thing, would you not have done it?' and you decide to try, even though it seems too simple." },
+        { label: "Get furious at first over how unimpressive the instruction is", feedback: "You feel insulted: 'Aren't the rivers of Damascus better?' and you're about to leave furious without obeying.", path: "confidence" },
+        { label: "Listen to your servants, who convince you to try it anyway", feedback: "Your own servants reason with you: 'if the prophet had told you to do some great thing, would you not have done it?' and you decide to try, even though it seems too simple.", path: "struggle" },
       ],
     }],
     ending: "You dip seven times in the Jordan, and your skin becomes clean 'like that of a young boy.' You return to thank Elisha, declaring, 'now I know that there is no God in all the world except in Israel.'",
     reflection: "Naaman nearly lost his healing by waiting for something more impressive than a simple, humble instruction.",
+    endings: {
+      confidence: {
+        ending: "You get furious at first over how unimpressive the instruction is, about to leave in anger without obeying — but you end up dipping seven times anyway. You dip seven times in the Jordan, and your skin becomes clean 'like that of a young boy.' You return to thank Elisha, declaring, 'now I know that there is no God in all the world except in Israel.'",
+        reflection: "Your version of Naaman nearly let pride cost him his healing. The simplest instruction is sometimes the hardest for someone used to the impressive to accept.",
+      },
+      struggle: {
+        ending: "You listen to your servants, who convince you to try it anyway even though the instruction seemed too simple. You dip seven times in the Jordan, and your skin becomes clean 'like that of a young boy.' You return to thank Elisha, declaring, 'now I know that there is no God in all the world except in Israel.'",
+        reflection: "Your version of Naaman had the humility to listen to those with less power than him. Sometimes the wisdom we need most comes from someone we didn't expect to correct us.",
+      },
+    },
   },
   {
     id: "gehazi",
@@ -3345,12 +3505,22 @@ const EXPERIENCES_EN = [
     scenes: [{
       text: "You think Elisha was too generous in refusing anything from Naaman, and decide to run after him in secret to ask for something for yourself, without your master knowing.",
       choices: [
-        { label: "Run after Naaman and invent a lie to obtain silver and clothing", feedback: "You lie to Naaman, saying Elisha changed his mind and needs resources for some young prophets, and hide it all in secret." },
-        { label: "Feel this might not be right, but go through with it anyway", feedback: "Part of you knows acting behind your master's back isn't right, but greed for what you saw refused outweighs it." },
+        { label: "Run after Naaman and invent a lie to obtain silver and clothing", feedback: "You lie to Naaman, saying Elisha changed his mind and needs resources for some young prophets, and hide it all in secret.", path: "confidence" },
+        { label: "Feel this might not be right, but go through with it anyway", feedback: "Part of you knows acting behind your master's back isn't right, but greed for what you saw refused outweighs it.", path: "struggle" },
       ],
     }],
     ending: "Elisha, who knows what happened even without being present, confronts you. For your greed and deceit, the leprosy that left Naaman clean sticks to you and your descendants forever.",
     reflection: "Gehazi wanted to secretly keep what his master had refused on principle, discovering that nothing truly stays hidden.",
+    endings: {
+      confidence: {
+        ending: "You run after Naaman and invent a lie without hesitating, saying Elisha changed his mind and needs resources, hiding it all in secret. Elisha, who knows what happened even without being present, confronts you. For your greed and deceit, the leprosy that left Naaman clean sticks to you and your descendants forever.",
+        reflection: "Your version of Gehazi lied without conscience stopping him for even a moment. When greed acts without resistance, it leaves no room for the reflection that could have stopped it.",
+      },
+      struggle: {
+        ending: "You feel this might not be right, but go through with it anyway, letting the greed for what you saw refused outweigh the doubt. Elisha, who knows what happened even without being present, confronts you. For your greed and deceit, the leprosy that left Naaman clean sticks to you and your descendants forever.",
+        reflection: "Your version of Gehazi did feel something was wrong, and did it anyway. A conscience that warns and is ignored twice doesn't cause the sin, but it does make it more deliberate.",
+      },
+    },
   },
   {
     id: "naboth",
@@ -3363,12 +3533,22 @@ const EXPERIENCES_EN = [
     scenes: [{
       text: "King Ahab offers to buy it or trade it for a better one, but for you this land isn't just business: it's your ancestors' inheritance, something Israel's law protects across generations.",
       choices: [
-        { label: "Firmly refuse: 'the Lord forbid that I should give you the inheritance of my ancestors'", feedback: "You reject the king's offer, knowing that accepting would mean giving up something not yours to sell, even if the king himself asks." },
-        { label: "Feel the pressure of refusing something directly to the king of Israel", feedback: "You know refusing the king carries risk, but your conviction about the family inheritance outweighs the fear of his reaction." },
+        { label: "Firmly refuse: 'the Lord forbid that I should give you the inheritance of my ancestors'", feedback: "You reject the king's offer, knowing that accepting would mean giving up something not yours to sell, even if the king himself asks.", path: "confidence" },
+        { label: "Feel the pressure of refusing something directly to the king of Israel", feedback: "You know refusing the king carries risk, but your conviction about the family inheritance outweighs the fear of his reaction.", path: "struggle" },
       ],
     }],
     ending: "Queen Jezebel, seeing her husband Ahab depressed over the refusal, arranges false witnesses who accuse you unjustly, and you're executed. God, however, sends Elijah to confront Ahab over this great injustice.",
     reflection: "Naboth paid with his life for upholding a principle about inheritance that God's law protected, and that injustice didn't go unnoticed by God.",
+    endings: {
+      confidence: {
+        ending: "You firmly refuse: 'the Lord forbid that I should give you the inheritance of my ancestors,' without the king's authority making you waver. Queen Jezebel, seeing her husband Ahab depressed over the refusal, arranges false witnesses who accuse you unjustly, and you're executed. God, however, sends Elijah to confront Ahab over this great injustice.",
+        reflection: "Your version of Naboth didn't tremble before royal authority in defending what was right. Sometimes the firmest conviction is also the costliest.",
+      },
+      struggle: {
+        ending: "You feel the real pressure of refusing something directly to the king of Israel, knowing the risk involved, but your conviction about the family inheritance outweighs the fear. Queen Jezebel, seeing her husband Ahab depressed over the refusal, arranges false witnesses who accuse you unjustly, and you're executed. God, however, sends Elijah to confront Ahab over this great injustice.",
+        reflection: "Your version of Naboth felt the real weight of the risk and held his conviction anyway. Principled courage doesn't always arrive without fear — sometimes it arrives with the fear fully felt.",
+      },
+    },
   },
   {
     id: "hezekiah",
@@ -3381,12 +3561,22 @@ const EXPERIENCES_EN = [
     scenes: [{
       text: "You hold the threatening letter in your hands, with the city completely surrounded and no visible human help on the horizon.",
       choices: [
-        { label: "Go up to the temple and literally spread the letter before God in prayer", feedback: "You take the letter to the temple, spread it out before the Lord, and pray: 'give ear, Lord, and hear; open your eyes, Lord, and see.'" },
-        { label: "Consult the prophet Isaiah before making any military decision", feedback: "You send messengers to Isaiah, seeking a prophetic word before acting only on your own judgment in the face of the threat." },
+        { label: "Go up to the temple and literally spread the letter before God in prayer", feedback: "You take the letter to the temple, spread it out before the Lord, and pray: 'give ear, Lord, and hear; open your eyes, Lord, and see.'", path: "confidence" },
+        { label: "Consult the prophet Isaiah before making any military decision", feedback: "You send messengers to Isaiah, seeking a prophetic word before acting only on your own judgment in the face of the threat.", path: "struggle" },
       ],
     }],
     ending: "That very night, an angel of the Lord strikes the Assyrian army, and Sennacherib withdraws defeated without touching Jerusalem. A frightened king's prayer became a historic deliverance.",
     reflection: "Hezekiah brought his biggest problem literally before God, instead of facing it alone with his own resources.",
+    endings: {
+      confidence: {
+        ending: "You go up to the temple and literally spread the letter before God in prayer, taking your biggest problem directly to him with no intermediary. That very night, an angel of the Lord strikes the Assyrian army, and Sennacherib withdraws defeated without touching Jerusalem. A frightened king's prayer became a historic deliverance.",
+        reflection: "Your version of Hezekiah went straight to God with the exact problem threatening him. Sometimes the most effective prayer is the most literal and concrete.",
+      },
+      struggle: {
+        ending: "You consult the prophet Isaiah before making any military decision, seeking a prophetic word before trusting only your own judgment. That very night, an angel of the Lord strikes the Assyrian army, and Sennacherib withdraws defeated without touching Jerusalem. A frightened king's prayer became a historic deliverance.",
+        reflection: "Your version of Hezekiah sought prophetic confirmation before acting in the middle of the crisis. Asking someone wiser for a word isn't weak leadership — it's prudence.",
+      },
+    },
   },
   {
     id: "josiah",
@@ -3399,12 +3589,22 @@ const EXPERIENCES_EN = [
     scenes: [{
       text: "They read you the scroll's contents, the Book of the Law, and you discover how far your people had drifted from what God had commanded generations before. You tear your clothes in anguish.",
       choices: [
-        { label: "Act immediately to reform worship throughout the kingdom according to what you read", feedback: "You order the destruction of idolatrous altars, restore the celebration of Passover, and renew the people's covenant with God before everyone." },
-        { label: "First seek a prophetic word before acting on what you found", feedback: "You send to consult the prophetess Huldah before acting, seeking confirmation that this discovery truly comes from God." },
+        { label: "Act immediately to reform worship throughout the kingdom according to what you read", feedback: "You order the destruction of idolatrous altars, restore the celebration of Passover, and renew the people's covenant with God before everyone.", path: "confidence" },
+        { label: "First seek a prophetic word before acting on what you found", feedback: "You send to consult the prophetess Huldah before acting, seeking confirmation that this discovery truly comes from God.", path: "struggle" },
       ],
     }],
     ending: "Josiah leads the greatest religious reform in Judah's history, restoring worship to God that had been lost for generations, though the kingdom was already headed toward exile because of earlier kings' sins.",
     reflection: "A forgotten, rediscovered book led a young king to lead the greatest return to God his nation had seen in years.",
+    endings: {
+      confidence: {
+        ending: "You act immediately to reform worship throughout the kingdom according to what you read, ordering the idolatrous altars destroyed without waiting for further confirmation. Josiah leads the greatest religious reform in Judah's history, restoring worship to God that had been lost for generations, though the kingdom was already headed toward exile because of earlier kings' sins.",
+        reflection: "Your version of Josiah acted with immediate urgency over what he discovered. Sometimes the right response to newly found truth is to act now, without waiting further.",
+      },
+      struggle: {
+        ending: "You first seek a prophetic word before acting on what you found, sending to consult the prophetess Huldah to confirm the discovery truly came from God. Josiah leads the greatest religious reform in Judah's history, restoring worship to God that had been lost for generations, though the kingdom was already headed toward exile because of earlier kings' sins.",
+        reflection: "Your version of Josiah wanted confirmation before acting on something this big. Seeking counsel before a massive reform doesn't delay obedience — it makes it firmer.",
+      },
+    },
   },
   {
     id: "jehoshaphat",
@@ -3417,12 +3617,22 @@ const EXPERIENCES_EN = [
     scenes: [{
       text: "You feel genuine fear at the news, and decide to call all of Judah to fast and seek God together, instead of reacting only with military strategy.",
       choices: [
-        { label: "Pray publicly: 'we don't know what to do, but our eyes are on you'", feedback: "Before the whole assembled people, you admit your own lack of answers and turn everyone's gaze toward God." },
-        { label: "Put singers at the front of the army to praise before the battle", feedback: "You follow the strange prophetic instruction to put worshipers at the front, singing praises, instead of armed soldiers." },
+        { label: "Pray publicly: 'we don't know what to do, but our eyes are on you'", feedback: "Before the whole assembled people, you admit your own lack of answers and turn everyone's gaze toward God.", path: "confidence" },
+        { label: "Put singers at the front of the army to praise before the battle", feedback: "You follow the strange prophetic instruction to put worshipers at the front, singing praises, instead of armed soldiers.", path: "struggle" },
       ],
     }],
     ending: "While the people sing and praise, God causes confusion among the enemy armies, who end up fighting each other. Judah doesn't even have to fight: just gather the plunder.",
     reflection: "Jehoshaphat faced a real danger by openly admitting he had no answer, and found victory in worship before strategy.",
+    endings: {
+      confidence: {
+        ending: "You pray publicly before the whole assembled people: 'we don't know what to do, but our eyes are on you,' admitting your own lack of answers without shame. While the people sing and praise, God causes confusion among the enemy armies, who end up fighting each other. Judah doesn't even have to fight: just gather the plunder.",
+        reflection: "Your version of Jehoshaphat admitted publicly that he had no answer, and that honesty turned an entire people toward God. Sometimes leading well means naming your own limits out loud.",
+      },
+      struggle: {
+        ending: "You put singers at the front of the army to praise before the battle, following a prophetic instruction that makes no conventional military sense. While the people sing and praise, God causes confusion among the enemy armies, who end up fighting each other. Judah doesn't even have to fight: just gather the plunder.",
+        reflection: "Your version of Jehoshaphat obeyed a strategy that made no human sense, trusting worship more than tactics. Sometimes the strangest obedience is the one God uses most.",
+      },
+    },
   },
   {
     id: "athaliah",
@@ -3435,12 +3645,22 @@ const EXPERIENCES_EN = [
     scenes: [{
       text: "The priest Jehoiada has decided it's time to reveal you as the rightful king of Judah, secretly organizing the Temple guards for your protection.",
       choices: [
-        { label: "Trust Jehoiada's plan, even though it means enormous risk to your life", feedback: "At seven years old, you trust the adults who have protected you in secret this whole time, and present yourself to the people as king." },
-        { label: "Feel the weight of a story you didn't choose, but that is now yours", feedback: "You didn't ask to be born into this power struggle, but you accept the role given to you at the moment it's presented." },
+        { label: "Trust Jehoiada's plan, even though it means enormous risk to your life", feedback: "At seven years old, you trust the adults who have protected you in secret this whole time, and present yourself to the people as king.", path: "confidence" },
+        { label: "Feel the weight of a story you didn't choose, but that is now yours", feedback: "You didn't ask to be born into this power struggle, but you accept the role given to you at the moment it's presented.", path: "struggle" },
       ],
     }],
     ending: "Joash is crowned king, Athaliah is deposed and executed, and the people renew their covenant with God. Joash, guided by Jehoiada through his youth, restores the Temple that had fallen into neglect.",
     reflection: "Joash survived and reached the throne not by his own strength, but because others risked everything to protect him until it was his time.",
+    endings: {
+      confidence: {
+        ending: "You trust Jehoiada's plan without the enormous risk to your life making you hesitate, presenting yourself to the people as king at age seven. Joash is crowned king, Athaliah is deposed and executed, and the people renew their covenant with God. Joash, guided by Jehoiada through his youth, restores the Temple that had fallen into neglect.",
+        reflection: "Your version of Joash trusted those who had protected him without questioning the plan at that decisive moment. Sometimes trust built quietly over years is what carries the most exposed moment.",
+      },
+      struggle: {
+        ending: "You feel the real weight of a story you didn't choose, but accept the role given to you at the moment it's presented, without having asked for it. Joash is crowned king, Athaliah is deposed and executed, and the people renew their covenant with God. Joash, guided by Jehoiada through his youth, restores the Temple that had fallen into neglect.",
+        reflection: "Your version of Joash didn't choose to be born into that power struggle, but accepted the role anyway when the moment came. We don't always choose the story we're born into — but we can choose how we live it.",
+      },
+    },
   },
 
   // ---- Era: Exile and return (new) ----
