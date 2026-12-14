@@ -1,6 +1,25 @@
 import { useState } from "react"
-import { api } from "../api.js"
+import { api, fecha } from "../api.js"
 import { useDatos } from "../hooks.js"
+
+function Controles() {
+  const { datos, recargar } = useDatos("/seguimientos")
+  const controles = (datos ?? []).filter((s) => s.tipo === "control" && s.estado === "pendiente")
+  const anular = async (id) => { await api(`/seguimientos/${id}`, { method: "DELETE" }); recargar() }
+  return (
+    <>
+      <h2>Controles programados ({controles.length})</h2>
+      <p className="ayuda">Se programan al marcar una cita como atendida. Llegado el día, el paciente recibe el enlace para reservar (si ya tiene cita, no se envía).</p>
+      {controles.map((s) => (
+        <div key={s.id} className="tarjeta cita">
+          <span className="quien">{s.paciente_nombre}<small> · {s.motivo || "control"}</small></span>
+          <span className="estado">{fecha(s.programado_para, { hour: undefined, minute: undefined })}</span>
+          <button className="peligro" onClick={() => anular(s.id)}>Anular</button>
+        </div>
+      ))}
+    </>
+  )
+}
 
 export default function Pacientes() {
   const { datos, recargar } = useDatos("/pacientes")
@@ -48,6 +67,7 @@ export default function Pacientes() {
           </span>
         </div>
       ))}
+      <Controles />
     </>
   )
 }

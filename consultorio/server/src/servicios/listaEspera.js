@@ -52,6 +52,7 @@ export async function ofrecerHueco(db, inicio, fin) {
     pacienteId: candidato.paciente_id,
     telefono: candidato.telefono,
     texto: textos(cfg).oferta({ nombre: candidato.nombre, consultorio: cfg.nombre_consultorio, cuando: fechaCfg(inicio, cfg), minutos: cfg.oferta_minutos, url: urlPublica(`/o/${token}`) }),
+    plantilla: { tipo: "oferta", parametros: [candidato.nombre.split(" ")[0], cfg.nombre_consultorio, fechaCfg(inicio, cfg), urlPublica(`/o/${token}`)] },
   })
   return db.prepare("SELECT * FROM ofertas WHERE id = ?").get(oferta.id)
 }

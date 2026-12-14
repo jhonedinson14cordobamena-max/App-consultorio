@@ -4,6 +4,11 @@ import { crearCita, cambiarEstado, obtenerCita, reprogramarCita, notificarNuevaC
 import { horariosLibres } from "../servicios/disponibilidad.js"
 import { zonaValida } from "../servicios/zona.js"
 import { urlPublica } from "../servicios/formato.js"
+import { copiarBase } from "../servicios/respaldo.js"
+import { resumenDelDia } from "../servicios/resumen.js"
+import { tmpdir } from "node:os"
+import { join } from "node:path"
+import { rmSync } from "node:fs"
 import { ofrecerHueco } from "../servicios/listaEspera.js"
 import { canalActivo } from "../servicios/mensajeria.js"
 import { soloDigitos } from "../servicios/formato.js"
@@ -36,6 +41,9 @@ export function rutasApi(db) {
         return f.total ? Math.round((100 * f.no) / f.total) : null
       })(),
       enlace_reserva: urlPublica("/reservar"),
+      bandeja_pendiente: uno("SELECT COUNT(*) FROM entrantes WHERE atendido = 0"),
+      controles_pendientes: uno("SELECT COUNT(*) FROM seguimientos WHERE tipo = 'control' AND estado = 'pendiente'"),
+      webhook: urlPublica("/webhook/whatsapp"),
     })
   }))
 
@@ -108,14 +116,14 @@ export function rutasApi(db) {
   }))
 
   r.patch("/citas/:id", h(async (req, res) => {
-    const { estado, inicio } = req.body ?? {}
+    const { estado, inicio, control_meses } = req.body ?? {}
     if (inicio) {
       const nueva = await reprogramarCita(db, Number(req.params.id), inicio)
       await notificarNuevaCita(db, nueva)
       return res.json(nueva)
     }
     if (!ESTADOS.includes(estado)) throw new ErrorNegocio("Estado inválido")
-    res.json(await cambiarEstado(db, Number(req.params.id), estado))
+    res.json(await cambiarEstado(db, Number(req.params.id), estado, { controlMeses: control_meses }))
   }))
 
   r.get("/citas/:id", h((req, res) => {
@@ -201,6 +209,41 @@ export function rutasApi(db) {
 
   r.get("/disponibles", h((req, res) => res.json(horariosLibres(db, { dias: Number(req.query.dias) || 14, desdeMs: Date.now(), duracionMin: req.query.duracion_min }))))
 
+  // ── Bandeja: lo que escriben los pacientes ──
+  r.get("/entrantes", h((req, res) => {
+    res.json(db.prepare(
+      `SELECT e.*, p.nombre AS paciente_nombre FROM entrantes e
+       LEFT JOIN pacientes p ON p.id = e.paciente_id ORDER BY e.atendido, e.id DESC LIMIT 100`
+    ).all())
+  }))
+  r.patch("/entrantes/:id", h((req, res) => {
+    db.prepare("UPDATE entrantes SET atendido = ? WHERE id = ?").run(req.body?.atendido === false ? 0 : 1, req.params.id)
+    res.json({ ok: true })
+  }))
+
+  // ── Seguimientos (reseñas y controles) ──
+  r.get("/seguimientos", h((req, res) => {
+    res.json(db.prepare(
+      `SELECT s.*, p.nombre AS paciente_nombre, p.telefono AS paciente_telefono FROM seguimientos s
+       JOIN pacientes p ON p.id = s.paciente_id
+       WHERE s.estado = 'pendiente' OR s.enviado_en >= ? ORDER BY s.estado = 'pendiente' DESC, s.programado_para LIMIT 200`
+    ).all(new Date(Date.now() - 30 * 86400_000).toISOString()))
+  }))
+  r.delete("/seguimientos/:id", h((req, res) => {
+    db.prepare("UPDATE seguimientos SET estado = 'anulado' WHERE id = ? AND estado = 'pendiente'").run(req.params.id)
+    res.json({ ok: true })
+  }))
+
+  r.get("/resumen-dia", h((req, res) => res.json({ texto: resumenDelDia(db, Number(req.query.dias) || 0) })))
+
+  /** Descarga una copia completa de la base de datos (respaldo manual). */
+  r.get("/respaldo", h((req, res) => {
+    if (!db.ruta || db.ruta === ":memory:") throw new ErrorNegocio("Sin base en disco")
+    const tmp = join(tmpdir(), `consultorio-${Date.now()}.db`)
+    copiarBase(db, tmp)
+    res.download(tmp, `consultorio-${new Date().toISOString().slice(0, 10)}.db`, () => rmSync(tmp, { force: true }))
+  }))
+
   // ── Mensajes y configuración ──
   r.get("/mensajes", h((req, res) => {
     res.json(db.prepare(
@@ -214,6 +257,9 @@ export function rutasApi(db) {
   r.put("/configuracion", h((req, res) => {
     if (req.body?.zona_horaria && !zonaValida(req.body.zona_horaria)) throw new ErrorNegocio("Zona horaria no válida (ej. America/Bogota, Europe/Madrid, America/New_York)")
     if (req.body?.idioma) try { new Intl.DateTimeFormat(req.body.idioma) } catch { throw new ErrorNegocio("Idioma no válido (ej. es-CO, es-ES, en-US)") }
+    const hr = req.body?.resumen_diario_hora
+    if (hr !== undefined && hr !== "" && !/^([01]\d|2[0-3]):[0-5]\d$/.test(hr)) throw new ErrorNegocio("Hora del resumen inválida (HH:MM)")
+    if (req.body?.resena_url && !/^https:\/\//.test(req.body.resena_url)) throw new ErrorNegocio("El enlace de reseñas debe empezar por https://")
     const up = db.prepare("UPDATE configuracion SET valor = ? WHERE clave = ?")
     for (const k of Object.keys(CONFIG_DEFECTO)) if (req.body?.[k] !== undefined) up.run(String(req.body[k]), k)
     res.json(leerConfig(db))

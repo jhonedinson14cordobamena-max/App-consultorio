@@ -4,10 +4,12 @@ import { fileURLToPath } from "node:url"
 import { rutasApi } from "./rutas/api.js"
 import { rutasPublicas } from "./rutas/publico.js"
 import { login, requiereSesion } from "./auth.js"
+import { rutasWebhook } from "./rutas/webhook.js"
 
 export function crearApp(db) {
   const app = express()
   app.disable("x-powered-by")
+  app.use(rutasWebhook(db)) // antes de express.json: necesita el cuerpo crudo para validar la firma
   app.use(express.json())
   app.use(express.urlencoded({ extended: false }))
 

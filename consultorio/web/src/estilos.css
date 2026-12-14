@@ -47,3 +47,9 @@ button.peligro { color: var(--peligro); } button.salir { margin-left: auto; }
 .fila label { display: flex; flex-direction: column; font-size: .8rem; color: var(--suave); }
 .interruptor { flex-direction: row !important; align-items: center; gap: 8px; color: var(--texto) !important; font-size: 1rem !important; }
 a.boton { color: inherit; text-decoration: none; border: 1px solid var(--borde); border-radius: 8px; padding: 8px 12px; flex: 0 0 auto !important; }
+.kpis .alerta { border-color: var(--alerta); } .kpis .alerta b { color: var(--alerta); }
+.insignia { background: var(--peligro); color: #fff; border-radius: 99px; padding: 1px 9px; font-size: .8rem; }
+.mensaje.pendiente { border-left: 4px solid var(--alerta); }
+.texto-mensaje { white-space: pre-line; }
+code { background: var(--fondo); padding: 2px 6px; border-radius: 6px; word-break: break-all; }
+section > h2:first-child { margin-top: 24px; }

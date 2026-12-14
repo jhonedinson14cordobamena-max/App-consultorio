@@ -100,3 +100,30 @@ CREATE TABLE IF NOT EXISTS bloqueos (
   hasta   TEXT NOT NULL,
   motivo  TEXT
 );
+
+-- Mensajes que escriben los pacientes por WhatsApp (webhook) y qué hizo el sistema con ellos.
+CREATE TABLE IF NOT EXISTS entrantes (
+  id          INTEGER PRIMARY KEY,
+  wa_id       TEXT UNIQUE,                    -- id de Meta: evita procesar dos veces
+  paciente_id INTEGER REFERENCES pacientes(id) ON DELETE CASCADE,
+  telefono    TEXT NOT NULL,
+  texto       TEXT NOT NULL,
+  accion      TEXT,                           -- confirmar | cancelar | cambiar | oferta_si | oferta_no | baja | ayuda | atender…
+  atendido    INTEGER NOT NULL DEFAULT 0,     -- el médico ya lo revisó
+  creado_en   TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now'))
+);
+CREATE INDEX IF NOT EXISTS idx_entrantes_tel ON entrantes(telefono, creado_en);
+
+-- Mensajes posteriores a la consulta: pedir reseña y recordar el control.
+CREATE TABLE IF NOT EXISTS seguimientos (
+  id              INTEGER PRIMARY KEY,
+  tipo            TEXT NOT NULL CHECK (tipo IN ('resena','control')),
+  paciente_id     INTEGER NOT NULL REFERENCES pacientes(id) ON DELETE CASCADE,
+  cita_id         INTEGER REFERENCES citas(id) ON DELETE CASCADE,
+  programado_para TEXT NOT NULL,
+  motivo          TEXT,
+  estado          TEXT NOT NULL DEFAULT 'pendiente' CHECK (estado IN ('pendiente','enviado','omitido','fallido','anulado')),
+  enviado_en      TEXT,
+  UNIQUE (cita_id, tipo)
+);
+CREATE INDEX IF NOT EXISTS idx_seguimientos_pendientes ON seguimientos(estado, programado_para);

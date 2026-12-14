@@ -62,7 +62,7 @@ export function obtenerCita(db, id) {
 }
 
 /** Cambia el estado. Si se cancela una cita futura, el hueco se ofrece a la lista de espera. */
-export async function cambiarEstado(db, id, estado) {
+export async function cambiarEstado(db, id, estado, { controlMeses } = {}) {
   const cita = obtenerCita(db, id)
   if (!cita) throw new ErrorNegocio("Cita no encontrada", 404)
   if (cita.estado === estado) return cita
@@ -73,6 +73,7 @@ export async function cambiarEstado(db, id, estado) {
     db.prepare("UPDATE recordatorios SET estado = 'omitido' WHERE cita_id = ? AND estado = 'pendiente'").run(id)
     if (new Date(cita.inicio).getTime() > Date.now()) await ofrecerHueco(db, cita.inicio, cita.fin)
   }
+  if (estado === "completada") programarSeguimientos(db, cita, Number(controlMeses) || 0)
   return obtenerCita(db, id)
 }
 
@@ -84,6 +85,7 @@ export async function notificarNuevaCita(db, cita) {
   await enviarMensaje(db, {
     pacienteId: p.id, telefono: p.telefono,
     texto: textos(cfg).nuevaCita({ nombre: p.nombre, consultorio: cfg.nombre_consultorio, cuando: fechaCfg(cita.inicio, cfg), url: urlPublica(`/c/${cita.token}`) }),
+    plantilla: { tipo: "nueva_cita", parametros: [p.nombre.split(" ")[0], cfg.nombre_consultorio, fechaCfg(cita.inicio, cfg), urlPublica(`/c/${cita.token}`)] },
   })
 }
 
@@ -99,4 +101,19 @@ export async function reprogramarCita(db, id, nuevoInicio) {
   const nueva = crearCita(db, { pacienteId: vieja.paciente_id, inicio: nuevoInicio, duracionMin: duracion, motivo: vieja.motivo, origen: vieja.origen, excluirId: vieja.id })
   await cambiarEstado(db, vieja.id, "cancelada")
   return nueva
+}
+
+/** Tras la consulta: pedir reseña (si hay enlace configurado) y recordar el control en N meses. */
+export function programarSeguimientos(db, cita, controlMeses = 0) {
+  const cfg = leerConfig(db)
+  const ins = db.prepare("INSERT OR IGNORE INTO seguimientos (tipo, paciente_id, cita_id, programado_para, motivo) VALUES (?, ?, ?, ?, ?)")
+  if (cfg.resena_url) {
+    const base = Math.max(Date.parse(cita.fin), Date.now())
+    ins.run("resena", cita.paciente_id, cita.id, new Date(base + Number(cfg.resena_horas || 0) * 3600_000).toISOString(), null)
+  }
+  if (controlMeses > 0) {
+    const d = new Date(cita.inicio)
+    d.setUTCMonth(d.getUTCMonth() + controlMeses)
+    ins.run("control", cita.paciente_id, cita.id, d.toISOString(), cita.motivo)
+  }
 }

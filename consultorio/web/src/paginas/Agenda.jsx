@@ -16,6 +16,7 @@ function Resumen() {
       <div><b>{r.huecos_recuperados}</b><span>huecos recuperados</span></div>
       <div><b>{r.reservas_online_30_dias}</b><span>reservas en línea (30 días)</span></div>
       <div><b>{r.tasa_inasistencia === null ? "—" : `${r.tasa_inasistencia}%`}</b><span>inasistencia (90 días)</span></div>
+      {r.bandeja_pendiente > 0 && <div className="alerta"><b>{r.bandeja_pendiente}</b><span>mensajes de pacientes por revisar (pestaña Mensajes)</span></div>}
       {r.canal === "simulado" && <p className="aviso">Modo simulado: los mensajes se registran pero no se envían. Configura WhatsApp en el servidor.</p>}
     </div>
   )
@@ -36,6 +37,26 @@ function Reprogramar({ cita, alTerminar }) {
         {(datos ?? []).slice(0, 120).map((h) => <option key={h.inicio} value={h.inicio}>{fecha(h.inicio)}</option>)}
       </select>
       <button className="primario" disabled={!inicio} onClick={guardar}>Mover</button>
+      <button onClick={alTerminar}>✕</button>
+    </span>
+  )
+}
+
+/** Marcar atendida y, si aplica, programar el recordatorio de control. */
+function Atendida({ cita, alTerminar }) {
+  const [meses, setMeses] = useState(0)
+  const guardar = async () => {
+    try { await api(`/citas/${cita.id}`, { method: "PATCH", body: { estado: "completada", control_meses: Number(meses) } }); alTerminar() }
+    catch (e) { alert(e.message) }
+  }
+  return (
+    <span className="acciones reprogramar">
+      <span className="ayuda">Recordarle control en:</span>
+      <select value={meses} onChange={(e) => setMeses(e.target.value)}>
+        <option value={0}>No hace falta</option>
+        {[1, 2, 3, 6, 12].map((m) => <option key={m} value={m}>{m} {m === 1 ? "mes" : "meses"}</option>)}
+      </select>
+      <button className="primario" onClick={guardar}>Guardar</button>
       <button onClick={alTerminar}>✕</button>
     </span>
   )
@@ -70,6 +91,7 @@ export default function Agenda() {
   const { datos: citas, recargar } = useDatos("/citas")
   const [clave, setClave] = useState(0) // refresca el resumen
   const [moviendo, setMoviendo] = useState(null)
+  const [atendiendo, setAtendiendo] = useState(null)
   const refrescar = () => { recargar(); setClave((k) => k + 1) }
 
   const cambiar = async (c, estado) => {
@@ -101,12 +123,13 @@ export default function Agenda() {
               <span className="acciones">
                 {futura(c) && c.estado === "programada" && <button onClick={() => cambiar(c, "confirmada")}>Confirmar</button>}
                 {["programada", "confirmada"].includes(c.estado) && !futura(c) && <>
-                  <button onClick={() => cambiar(c, "completada")}>Atendida</button>
+                  <button onClick={() => setAtendiendo(c.id)}>Atendida</button>
                   <button onClick={() => cambiar(c, "no_asistio")}>No vino</button></>}
                 {futura(c) && ["programada", "confirmada"].includes(c.estado) && <>
                   <button onClick={() => setMoviendo(c.id)}>Cambiar fecha</button>
                   <button className="peligro" onClick={() => cambiar(c, "cancelada")}>Cancelar</button></>}
               </span>
+              {atendiendo === c.id && <Atendida cita={c} alTerminar={() => { setAtendiendo(null); refrescar() }} />}
               {moviendo === c.id && <Reprogramar cita={c} alTerminar={() => { setMoviendo(null); refrescar() }} />}
             </div>
           ))}

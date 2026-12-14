@@ -13,6 +13,15 @@ App web para un **médico independiente**:
   (Madrid, Londres, Nueva York, Los Ángeles…) y teléfonos con indicativo de cualquier país.
 - **Privacidad (RGPD / buenas prácticas HIPAA)**: consentimiento explícito al reservar, exportar los datos de un paciente
   y borrarlo definitivamente (derecho al olvido).
+- **WhatsApp de doble vía**: el paciente responde **1** (confirmar), **2** (cancelar) o **3** (cambiar fecha), o **SI** para
+  tomar un espacio liberado, y el sistema actúa solo. Lo que no entiende queda en una **bandeja** para el médico.
+  **BAJA/STOP** desactiva los mensajes automáticos.
+- **Resumen diario al médico** por WhatsApp (agenda del día, sin confirmar, mensajes por revisar). Escribiendo
+  «hoy» o «mañana» desde su número recibe la agenda al instante.
+- **Después de la consulta**: pide una **reseña de Google** y programa el **recordatorio de control** (1–12 meses);
+  si el paciente ya tiene cita, no se envía.
+- **Plantillas aprobadas de WhatsApp**: se usan solas cuando el paciente no ha escrito en las últimas 24 h.
+- **Respaldo automático diario** de la base (se conservan 14) y descarga manual desde Ajustes.
 - **Métricas**: tasa de inasistencia (no-show), reservas en línea y huecos recuperados.
 - Panel en React: agenda, lista de espera, pacientes, horario, mensajes y ajustes.
 
@@ -27,10 +36,14 @@ Parte de la serie de automatizaciones para pequeñas empresas de este repositori
 │   ├─ /reservar     reserva en línea 24/7            │
 │   ├─ /c/:token     mi cita: confirmar/cambiar/.ics  │──► WhatsApp Cloud API
 │   ├─ /o/:token     página: tomar espacio liberado   │    (o modo "simulado")
+│   ├─ /webhook/whatsapp  respuestas de pacientes     │◄── Meta (firma verificada)
 │   └─ /*            panel React compilado (web/dist) │
 │  Planificador (setInterval, cada minuto)            │
 │   ├─ envía recordatorios vencidos                   │
-│   └─ vence ofertas y pasa el hueco al siguiente     │
+│   ├─ vence ofertas y pasa el hueco al siguiente     │
+│   ├─ reseñas y controles programados                │
+│   ├─ resumen diario al médico                       │
+│   └─ respaldo diario de la base (VACUUM INTO)       │
 │  SQLite (node:sqlite, sin dependencias nativas)     │
 └─────────────────────────────────────────────────────┘
 ```
@@ -52,7 +65,8 @@ consultorio/
 │   │   ├── esquema.sql      tablas (se aplica sola al iniciar)
 │   │   ├── rutas/
 │   │   │   ├── api.js       pacientes, citas, lista de espera, mensajes, ajustes
-│   │   │   └── publico.js   páginas del paciente (/reservar, /c, /o) en es/en
+│   │   │   ├── publico.js   páginas del paciente (/reservar, /c, /o) en es/en
+│   │   │   └── webhook.js   entrada de WhatsApp (verificación + firma HMAC)
 │   │   └── servicios/
 │   │       ├── agenda.js        crear cita, cruces de horario, cancelar → lista de espera
 │   │       ├── listaEspera.js   ofrecer hueco, aceptar / rechazar / vencer
@@ -60,9 +74,12 @@ consultorio/
 │   │       ├── disponibilidad.js horarios libres = horario − citas − bloqueos − ofertas
 │   │       ├── zona.js          zonas horarias con horario de verano, sin librerías
 │   │       ├── textos.js        textos del paciente en español e inglés
-│   │       ├── mensajeria.js    WhatsApp Cloud API o simulado
+│   │       ├── mensajeria.js    WhatsApp Cloud API (texto o plantilla según ventana 24 h) o simulado
+│   │       ├── respuestas.js    interpreta 1/2/3/SI/NO/BAJA y actúa
+│   │       ├── resumen.js       agenda del día para el médico
+│   │       ├── respaldo.js      copias diarias con rotación
 │   │       └── formato.js
-│   └── test/                pruebas: flujos, reserva en línea, horario de verano, inglés, RGPD
+│   └── test/                pruebas: flujos, reserva, horario de verano, inglés, RGPD, WhatsApp, seguimientos
 ├── web/                     React + Vite
 │   └── src/ (App.jsx, api.js, paginas/*.jsx, estilos.css)
 ├── Dockerfile · render.yaml · .env.example
@@ -79,8 +96,10 @@ consultorio/
 | `recordatorios` | uno por cita y `horas_antes`; `programado_para` y `estado` (pendiente / enviado / fallido / omitido) |
 | `lista_espera` | paciente, motivo, preferencia, ventana `desde`/`hasta`, `prioridad`, `estado` (esperando / ofrecido / asignado / retirado) |
 | `ofertas` | hueco ofrecido a una persona de la lista: `token`, `expira_en`, `estado`, `cita_id` resultante |
-| `mensajes` | registro de cada mensaje enviado o fallido |
-| `configuracion` | nombre, horas de recordatorio, minutos de oferta, duración, zona horaria, idioma, opciones de reserva en línea |
+| `mensajes` | registro de cada mensaje enviado o fallido (y si fue texto libre o plantilla) |
+| `entrantes` | lo que escriben los pacientes: `texto`, `accion` tomada, `atendido` (bandeja del médico) |
+| `seguimientos` | `tipo` (resena / control), `programado_para`, `estado`; uno por cita y tipo |
+| `configuracion` | ajustes del panel (nombre, recordatorios, zona, idioma, reserva, WhatsApp del médico, reseñas, plantillas) y estado interno (claves `_…`) |
 
 Reglas que garantiza el código:
 - No se pueden crear dos citas que se crucen (validado en transacción).
@@ -120,7 +139,7 @@ Para desarrollar con recarga en caliente: `npm run dev` (panel en http://localho
 ## Despliegue rápido
 
 **Render (recomendado):** New → Blueprint → elige este repositorio. Usa `consultorio/render.yaml`,
-crea un disco persistente para la base y te pide `ADMIN_PASSWORD`, `PUBLIC_URL`, `WA_TOKEN` y `WA_PHONE_ID`.
+crea un disco persistente para la base y te pide `ADMIN_PASSWORD`, `PUBLIC_URL` y las variables de WhatsApp.
 
 **Cualquier servidor con Docker:**
 ```bash
@@ -132,19 +151,36 @@ docker run -d -p 3000:3000 -v consultorio-datos:/data \
 > La base es un archivo: necesita un **disco persistente** (Render Disk, volumen Docker, VPS).
 > Plataformas sin disco (Netlify, Vercel) no sirven para esta versión.
 
-## WhatsApp
+## WhatsApp (paso a paso)
 
-1. En Meta for Developers crea una app con **WhatsApp Cloud API** (la misma cuenta que usa `daat-whatsapp` sirve).
-2. Copia el *Phone number ID* → `WA_PHONE_ID` y un token permanente → `WA_TOKEN`.
-3. Importante: WhatsApp solo permite texto libre si el paciente escribió en las últimas 24 h.
-   Para recordatorios a pacientes que no han escrito, aprueba una **plantilla** en Meta
-   (ej. "Hola {{1}}, te recordamos tu cita el {{2}}. Confirma aquí: {{3}}") y adapta `enviarWhatsApp`
-   en `server/src/servicios/mensajeria.js` para usarla. Es el siguiente paso natural.
+1. En Meta for Developers crea una app con **WhatsApp Cloud API**. Usa un número **dedicado** al consultorio
+   (no el mismo de `daat-whatsapp`: cada número tiene un solo webhook).
+2. Variables del servidor: *Phone number ID* → `WA_PHONE_ID`, token permanente → `WA_TOKEN`,
+   *App secret* → `WA_APP_SECRET` (valida que los mensajes vengan de Meta) y una palabra cualquiera → `WA_VERIFY_TOKEN`.
+3. **Webhook**: en Meta → WhatsApp → Configuración, URL `https://TU-DOMINIO/webhook/whatsapp`, el mismo
+   `WA_VERIFY_TOKEN`, y suscríbete al campo **messages**.
+4. **Plantillas** (categoría *Utility*), una por tipo. Créalas en Meta con estas variables y escribe su nombre en Ajustes:
+
+   | Ajuste | Variables | Ejemplo de texto |
+   |---|---|---|
+   | `plantilla_recordatorio` | {{1}} nombre, {{2}} consultorio, {{3}} fecha, {{4}} enlace | Hola {{1}}, te recordamos tu cita en {{2}} el {{3}}. Responde 1 para confirmar, 2 para cancelar o 3 para cambiar la fecha: {{4}} |
+   | `plantilla_nueva_cita` | igual | Hola {{1}}, tu cita en {{2}} quedó agendada para el {{3}}. Gestiónala aquí: {{4}} |
+   | `plantilla_oferta` | igual | Hola {{1}}, se liberó un espacio en {{2}}: {{3}}. Responde SI para tomarlo o entra aquí: {{4}} |
+   | `plantilla_control` | {{1}} nombre, {{2}} consultorio, {{3}} enlace | Hola {{1}}, ya es momento de tu control en {{2}}. Reserva aquí: {{3}} |
+   | `plantilla_resena` | igual | Hola {{1}}, gracias por visitarnos en {{2}}. ¿Nos dejas una reseña? {{3}} |
+
+   El sistema usa texto libre si el paciente escribió en las últimas 24 h y la plantilla en caso contrario.
+   Idioma de la plantilla: `es` o `en_US`/`en_GB`, según el idioma configurado.
+5. En Ajustes → *Tu WhatsApp* pon tu número personal para recibir el **resumen diario** y poder escribir «hoy» / «mañana».
+
+## Respaldos
+
+Cada día se guarda `respaldos/consultorio-AAAA-MM-DD.db` junto a la base (o en `RESPALDOS_DIR`) y se conservan
+los últimos 14 (`RESPALDOS_CONSERVAR`). Están en el mismo disco: descarga una copia desde **Ajustes → Respaldo**
+de vez en cuando o sincroniza esa carpeta a otro lugar. Para restaurar, detén la app y reemplaza el archivo de la base.
 
 ## Próximos pasos sugeridos
 
 - SMS (Twilio) como canal alternativo, muy usado en EE. UU.
 - Formularios de ingreso previos a la cita y pago de depósito para reducir inasistencias.
-- Plantillas de WhatsApp aprobadas (ver arriba).
-- Respuesta por WhatsApp ("SI" / "NO") además del enlace, reutilizando el webhook de `daat-whatsapp`.
-- Respaldo diario del archivo SQLite (ej. `sqlite3 .backup` a un bucket).
+- Varios profesionales / consultorios en la misma instalación.
