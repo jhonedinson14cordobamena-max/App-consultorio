@@ -1191,12 +1191,22 @@ const EXPERIENCES_ES = [
     scenes: [{
       text: "En el santuario de Silo, oras con tanta intensidad, moviendo los labios sin emitir sonido, que el sacerdote Elí piensa que estás ebria.",
       choices: [
-        { label: "Explicarle a Elí con honestidad tu angustia y tu voto a Dios", feedback: "Le dices: 'no he bebido vino ni sidra, sino que he derramado mi alma delante del Señor.' Prometes dedicar a tu hijo al servicio de Dios si te lo concede." },
-        { label: "Sentir vergüenza por ser malinterpretada en tu momento de mayor vulnerabilidad", feedback: "El malentendido duele, pero decides explicar tu corazón de todas formas, en lugar de guardar silencio por orgullo." },
+        { label: "Explicarle a Elí con honestidad tu angustia y tu voto a Dios", feedback: "Le dices: 'no he bebido vino ni sidra, sino que he derramado mi alma delante del Señor.' Prometes dedicar a tu hijo al servicio de Dios si te lo concede.", path: "confidence" },
+        { label: "Sentir vergüenza por ser malinterpretada en tu momento de mayor vulnerabilidad", feedback: "El malentendido duele, pero decides explicar tu corazón de todas formas, en lugar de guardar silencio por orgullo.", path: "struggle" },
       ],
     }],
     ending: "Dios te concede un hijo, Samuel, a quien llevas al templo siendo apenas un niño para cumplir tu voto. Samuel se convierte en uno de los profetas y jueces más importantes de la historia de Israel.",
     reflection: "La oración más silenciosa y desesperada de Ana terminó dándole a Israel a uno de sus líderes más significativos.",
+    endings: {
+      confidence: {
+        ending: "Le explicas a Elí con total honestidad tu angustia y tu voto a Dios, sin dejar que el malentendido te detenga: 'no he bebido vino ni sidra, sino que he derramado mi alma delante del Señor.' Dios te concede un hijo, Samuel, a quien llevas al templo siendo apenas un niño para cumplir tu voto. Samuel se convierte en uno de los profetas y jueces más importantes de la historia de Israel.",
+        reflection: "Tu versión de Ana no dejó que el malentendido de Elí la silenciara. A veces hace falta explicar el propio dolor en voz alta, incluso ante quien nos malinterpretó primero.",
+      },
+      struggle: {
+        ending: "Sientes vergüenza real por ser malinterpretada en tu momento de mayor vulnerabilidad, pero decides explicar tu corazón de todas formas, en lugar de guardar silencio por orgullo. Dios te concede un hijo, Samuel, a quien llevas al templo siendo apenas un niño para cumplir tu voto. Samuel se convierte en uno de los profetas y jueces más importantes de la historia de Israel.",
+        reflection: "Tu versión de Ana sintió la vergüenza del malentendido y habló de todas formas. La vulnerabilidad honesta, aunque incómoda, suele abrir puertas que el silencio orgulloso mantiene cerradas.",
+      },
+    },
   },
   {
     id: "samuel-call",
@@ -1209,12 +1219,22 @@ const EXPERIENCES_ES = [
     scenes: [{
       text: "Corres hacia Elí pensando que te ha llamado, pero él te dice que no fue él, y te manda a dormir. Esto se repite dos veces más.",
       choices: [
-        { label: "Seguir respondiendo cada vez que escuchas la voz, aunque no entiendas qué pasa", feedback: "Vuelves a levantarte una tercera vez, dispuesto a obedecer incluso sin comprender del todo la situación." },
-        { label: "Confiar en el consejo de Elí de responder 'habla, Señor, que tu siervo oye'", feedback: "Cuando la voz te llama una cuarta vez, respondes exactamente como Elí te aconsejó, abriendo la puerta a un mensaje que no esperabas." },
+        { label: "Seguir respondiendo cada vez que escuchas la voz, aunque no entiendas qué pasa", feedback: "Vuelves a levantarte una tercera vez, dispuesto a obedecer incluso sin comprender del todo la situación.", path: "confidence" },
+        { label: "Confiar en el consejo de Elí de responder 'habla, Señor, que tu siervo oye'", feedback: "Cuando la voz te llama una cuarta vez, respondes exactamente como Elí te aconsejó, abriendo la puerta a un mensaje que no esperabas.", path: "struggle" },
       ],
     }],
     ending: "Dios te da un mensaje difícil sobre la casa de Elí, y con el tiempo te conviertes en profeta y juez de Israel, la voz de Dios para toda una nación durante décadas.",
     reflection: "El llamado de Dios a Samuel llegó de noche, en susurros repetidos, y requirió que un niño aprendiera a reconocer una voz que aún no conocía.",
+    endings: {
+      confidence: {
+        ending: "Sigues respondiendo cada vez que escuchas la voz, dispuesto a obedecer incluso sin entender del todo lo que está pasando. Dios te da un mensaje difícil sobre la casa de Elí, y con el tiempo te conviertes en profeta y juez de Israel, la voz de Dios para toda una nación durante décadas.",
+        reflection: "Tu versión de Samuel no esperó a entenderlo todo antes de seguir respondiendo. A veces la obediencia llega antes que la comprensión completa, y eso está bien.",
+      },
+      struggle: {
+        ending: "Confías en el consejo de Elí de responder 'habla, Señor, que tu siervo oye', apoyándote en la sabiduría de alguien con más experiencia que tú. Dios te da un mensaje difícil sobre la casa de Elí, y con el tiempo te conviertes en profeta y juez de Israel, la voz de Dios para toda una nación durante décadas.",
+        reflection: "Tu versión de Samuel supo apoyarse en el consejo de otro cuando no sabía bien qué hacer. Reconocer que no tenemos todas las respuestas, y pedir ayuda, también es una forma de sabiduría temprana.",
+      },
+    },
   },
   {
     id: "saul-disobedience",
@@ -1227,12 +1247,22 @@ const EXPERIENCES_ES = [
     scenes: [{
       text: "Después de la batalla, decides perdonar al rey Agag y quedarte con lo mejor del ganado, diciéndote a ti mismo que es para ofrecer sacrificios a Dios.",
       choices: [
-        { label: "Justificar tu decisión como una forma aceptable de adorar a Dios", feedback: "Te convences de que guardar lo mejor del ganado 'para sacrificarlo al Señor' es una excusa razonable para desviarte de la orden exacta." },
-        { label: "Sentir una punzada de duda sobre si esto realmente cumple lo que Dios pidió", feedback: "Una parte de ti sabe que esto no es exactamente lo que se te ordenó, pero decides seguir adelante de todas formas." },
+        { label: "Justificar tu decisión como una forma aceptable de adorar a Dios", feedback: "Te convences de que guardar lo mejor del ganado 'para sacrificarlo al Señor' es una excusa razonable para desviarte de la orden exacta.", path: "confidence" },
+        { label: "Sentir una punzada de duda sobre si esto realmente cumple lo que Dios pidió", feedback: "Una parte de ti sabe que esto no es exactamente lo que se te ordenó, pero decides seguir adelante de todas formas.", path: "struggle" },
       ],
     }],
     ending: "Samuel te confronta: 'el obedecer es mejor que los sacrificios.' Por esta desobediencia parcial, Dios rechaza tu reinado, y el trono pasará a otra familia.",
     reflection: "Saúl no desobedeció por completo; desobedeció solo en parte, y descubrió que la obediencia a medias sigue siendo desobediencia.",
+    endings: {
+      confidence: {
+        ending: "Te convences por completo de que guardar lo mejor del ganado 'para sacrificarlo al Señor' es una excusa razonable, sin que te quede ninguna duda al respecto. Samuel te confronta: 'el obedecer es mejor que los sacrificios.' Por esta desobediencia parcial, Dios rechaza tu reinado, y el trono pasará a otra familia.",
+        reflection: "Tu versión de Saúl se convenció tan bien a sí mismo que ni siquiera sintió el conflicto de estar desviándose de la orden. La justificación que no deja espacio para la duda es, a veces, la más peligrosa.",
+      },
+      struggle: {
+        ending: "Sientes una punzada de duda real sobre si esto cumple lo que Dios pidió, sabiendo en el fondo que no es exactamente lo que se te ordenó — pero decides seguir adelante de todas formas. Samuel te confronta: 'el obedecer es mejor que los sacrificios.' Por esta desobediencia parcial, Dios rechaza tu reinado, y el trono pasará a otra familia.",
+        reflection: "Tu versión de Saúl sí sintió la duda antes de desobedecer, y la ignoró igual. Sentir que algo no está del todo bien y actuar de todas formas no es inocencia: es una elección.",
+      },
+    },
   },
   {
     id: "jonathan",
@@ -1245,12 +1275,22 @@ const EXPERIENCES_ES = [
     scenes: [{
       text: "Tu padre te ordena directamente que hagan matar a David. Tienes que elegir entre la lealtad a tu padre el rey, o la lealtad a tu amigo, quien sabes que Dios ha escogido para ser el próximo rey en tu lugar.",
       choices: [
-        { label: "Advertir a David del peligro y ayudarlo a escapar, arriesgando la ira de tu padre", feedback: "Le avisas a David en secreto, en el campo, con un pacto de amistad que pones por encima de tu propio derecho al trono." },
-        { label: "Sentir el conflicto entre la lealtad familiar y hacer lo correcto", feedback: "Amas a tu padre, pero reconoces que lo que está haciendo es injusto, y decides actuar según lo que sabes que es correcto." },
+        { label: "Advertir a David del peligro y ayudarlo a escapar, arriesgando la ira de tu padre", feedback: "Le avisas a David en secreto, en el campo, con un pacto de amistad que pones por encima de tu propio derecho al trono.", path: "confidence" },
+        { label: "Sentir el conflicto entre la lealtad familiar y hacer lo correcto", feedback: "Amas a tu padre, pero reconoces que lo que está haciendo es injusto, y decides actuar según lo que sabes que es correcto.", path: "struggle" },
       ],
     }],
     ending: "Jonatán protege a David en más de una ocasión, renunciando en el proceso a su propio reclamo al trono, con las palabras: 'tú reinarás sobre Israel, y yo seré segundo después de ti.'",
     reflection: "Jonatán renunció voluntariamente a lo que por derecho le correspondía, por amistad genuina y por reconocer el propósito de Dios en otra persona.",
+    endings: {
+      confidence: {
+        ending: "Adviertes a David del peligro y lo ayudas a escapar sin dudarlo, arriesgando abiertamente la ira de tu padre. Jonatán protege a David en más de una ocasión, renunciando en el proceso a su propio reclamo al trono, con las palabras: 'tú reinarás sobre Israel, y yo seré segundo después de ti.'",
+        reflection: "Tu versión de Jonatán actuó con una claridad inmediata sobre qué era lo correcto, sin dejar que el conflicto lo paralizara. A veces la lealtad más genuina se nota en la rapidez con la que elige lo justo.",
+      },
+      struggle: {
+        ending: "Sientes con fuerza el conflicto entre la lealtad familiar y hacer lo correcto, amando a tu padre pero reconociendo que lo que hace es injusto — y decides actuar según lo que sabes correcto de todas formas. Jonatán protege a David en más de una ocasión, renunciando en el proceso a su propio reclamo al trono, con las palabras: 'tú reinarás sobre Israel, y yo seré segundo después de ti.'",
+        reflection: "Tu versión de Jonatán no dejó de amar a su padre para hacer lo correcto — sintió el conflicto con toda su fuerza y aun así actuó con integridad.",
+      },
+    },
   },
   {
     id: "nathan-confronts",
@@ -1263,12 +1303,22 @@ const EXPERIENCES_ES = [
     scenes: [{
       text: "Te presentas ante David y le cuentas una historia: un hombre rico con muchas ovejas le roba la única ovejita a un hombre pobre para servírsela a un invitado. David se enfurece contra ese hombre imaginario.",
       choices: [
-        { label: "Decirle directamente al rey: 'tú eres aquel hombre'", feedback: "Miras al rey más poderoso del reino a los ojos y le dices la verdad sin rodeos, arriesgando tu propia seguridad." },
-        { label: "Elegir la parábola para que el propio David reconozca su pecado", feedback: "Usas una historia para que sea el mismo rey quien, sin darse cuenta, pronuncie su propia sentencia antes de que le reveles la verdad." },
+        { label: "Decirle directamente al rey: 'tú eres aquel hombre'", feedback: "Miras al rey más poderoso del reino a los ojos y le dices la verdad sin rodeos, arriesgando tu propia seguridad.", path: "confidence" },
+        { label: "Elegir la parábola para que el propio David reconozca su pecado", feedback: "Usas una historia para que sea el mismo rey quien, sin darse cuenta, pronuncie su propia sentencia antes de que le reveles la verdad.", path: "struggle" },
       ],
     }],
     ending: "David reconoce su pecado y se arrepiente profundamente, escribiendo después el Salmo 51. La confrontación de Natán, aunque dolorosa, lleva a una restauración genuina.",
     reflection: "Natán arriesgó su posición para decirle la verdad al hombre más poderoso del reino, mostrando que la fidelidad a Dios a veces exige valentía frente a la autoridad.",
+    endings: {
+      confidence: {
+        ending: "Le dices directamente al rey: 'tú eres aquel hombre', mirándolo a los ojos sin rodeos desde el principio. David reconoce su pecado y se arrepiente profundamente, escribiendo después el Salmo 51. La confrontación de Natán, aunque dolorosa, lleva a una restauración genuina.",
+        reflection: "Tu versión de Natán fue directo desde el primer momento, confiando en que la verdad dicha sin rodeos podía alcanzar incluso al rey más poderoso.",
+      },
+      struggle: {
+        ending: "Eliges contar una parábola para que sea el propio David quien, sin darse cuenta, reconozca su pecado antes de revelarle la verdad de frente. David reconoce su pecado y se arrepiente profundamente, escribiendo después el Salmo 51. La confrontación de Natán, aunque dolorosa, lleva a una restauración genuina.",
+        reflection: "Tu versión de Natán usó la estrategia y la paciencia para llegar al mismo lugar que la confrontación directa. A veces decir la verdad con sabiduría requiere un camino más largo, pero igual de valiente.",
+      },
+    },
   },
   {
     id: "solomon-wisdom",
@@ -1281,12 +1331,22 @@ const EXPERIENCES_ES = [
     scenes: [{
       text: "Tienes ante ti la oportunidad de pedir cualquier cosa: riqueza ilimitada, larga vida, la muerte de tus enemigos, o algo completamente distinto.",
       choices: [
-        { label: "Pedir un corazón entendido para gobernar y discernir entre el bien y el mal", feedback: "Le dices a Dios: 'da a tu siervo corazón entendido para juzgar a tu pueblo, y para discernir entre lo bueno y lo malo.'" },
-        { label: "Reconocer primero tu propia inexperiencia antes de pedir algo", feedback: "Admites ante Dios: 'yo soy joven, y no sé cómo entrar ni salir', una honestidad que precede a tu petición." },
+        { label: "Pedir un corazón entendido para gobernar y discernir entre el bien y el mal", feedback: "Le dices a Dios: 'da a tu siervo corazón entendido para juzgar a tu pueblo, y para discernir entre lo bueno y lo malo.'", path: "confidence" },
+        { label: "Reconocer primero tu propia inexperiencia antes de pedir algo", feedback: "Admites ante Dios: 'yo soy joven, y no sé cómo entrar ni salir', una honestidad que precede a tu petición.", path: "struggle" },
       ],
     }],
     ending: "Dios se agrada tanto de tu petición que te concede no solo sabiduría, sino también riquezas y honra como ningún otro rey ha tenido ni tendrá.",
     reflection: "Salomón pidió lo que necesitaba para servir bien a otros, no lo que quería para sí mismo, y eso marcó la diferencia.",
+    endings: {
+      confidence: {
+        ending: "Le pides a Dios directamente un corazón entendido para gobernar y discernir entre el bien y el mal, sin rodeos: 'da a tu siervo corazón entendido para juzgar a tu pueblo.' Dios se agrada tanto de tu petición que te concede no solo sabiduría, sino también riquezas y honra como ningún otro rey ha tenido ni tendrá.",
+        reflection: "Tu versión de Salomón supo exactamente qué pedir y lo pidió sin rodeos. A veces la madurez se nota en saber con claridad qué es lo que realmente se necesita.",
+      },
+      struggle: {
+        ending: "Reconoces primero tu propia inexperiencia ante Dios —'yo soy joven, y no sé cómo entrar ni salir'— antes de hacer tu petición. Dios se agrada tanto de tu petición que te concede no solo sabiduría, sino también riquezas y honra como ningún otro rey ha tenido ni tendrá.",
+        reflection: "Tu versión de Salomón empezó por admitir lo que no sabía, y esa honestidad precedió a una petición sabia. Reconocer la propia limitación no es debilidad: a veces es el primer paso hacia pedir lo correcto.",
+      },
+    },
   },
   {
     id: "queen-of-sheba",
@@ -1299,12 +1359,22 @@ const EXPERIENCES_ES = [
     scenes: [{
       text: "Decides emprender un largo y costoso viaje para comprobar con tus propios ojos si los rumores sobre Salomón son ciertos, llevando contigo preguntas difíciles para probarlo.",
       choices: [
-        { label: "Hacerle a Salomón todas las preguntas difíciles que traías preparadas", feedback: "Le planteas cada pregunta y acertijo que se te ocurrió, y descubres que no hay ni una sola cosa que él no pueda explicarte." },
-        { label: "Observar con atención todo lo que lo rodea, no solo escuchar sus palabras", feedback: "Te fijas en su casa, su mesa, sus sirvientes y sus ofrendas, y todo confirma lo que las palabras por sí solas no podían probar del todo." },
+        { label: "Hacerle a Salomón todas las preguntas difíciles que traías preparadas", feedback: "Le planteas cada pregunta y acertijo que se te ocurrió, y descubres que no hay ni una sola cosa que él no pueda explicarte.", path: "confidence" },
+        { label: "Observar con atención todo lo que lo rodea, no solo escuchar sus palabras", feedback: "Te fijas en su casa, su mesa, sus sirvientes y sus ofrendas, y todo confirma lo que las palabras por sí solas no podían probar del todo.", path: "struggle" },
       ],
     }],
     ending: "Quedas sin aliento y declaras: 'ni aun se me dijo la mitad; tu sabiduría y bienes son mayores que la fama que yo había oído.' Le entregas regalos generosos antes de regresar a tu tierra.",
     reflection: "La reina de Sabá no se conformó con el rumor: viajó para comprobarlo ella misma, y descubrió que la realidad superaba lo que le habían contado.",
+    endings: {
+      confidence: {
+        ending: "Le haces a Salomón todas las preguntas difíciles que traías preparadas, poniéndolo a prueba sin rodeos. Quedas sin aliento y declaras: 'ni aun se me dijo la mitad; tu sabiduría y bienes son mayores que la fama que yo había oído.' Le entregas regalos generosos antes de regresar a tu tierra.",
+        reflection: "Tu versión de la reina de Sabá puso a prueba directamente lo que había escuchado, sin conformarse con la reputación. A veces comprobar la verdad exige hacer las preguntas incómodas en voz alta.",
+      },
+      struggle: {
+        ending: "Observas con atención todo lo que rodea a Salomón, no solo sus palabras, fijándote en su casa, su mesa, sus sirvientes y sus ofrendas. Quedas sin aliento y declaras: 'ni aun se me dijo la mitad; tu sabiduría y bienes son mayores que la fama que yo había oído.' Le entregas regalos generosos antes de regresar a tu tierra.",
+        reflection: "Tu versión de la reina de Sabá prestó atención a los detalles que las palabras por sí solas no podían probar. A veces la evidencia más convincente no está en lo que se dice, sino en cómo se vive.",
+      },
+    },
   },
 
   // ---- Era: Reinos divididos (nuevos) ----
@@ -2987,12 +3057,22 @@ const EXPERIENCES_EN = [
     scenes: [{
       text: "At the shrine in Shiloh, you pray so intensely, moving your lips without making a sound, that the priest Eli thinks you're drunk.",
       choices: [
-        { label: "Honestly explain your anguish and your vow to God to Eli", feedback: "You tell him, 'I have not been drinking wine or beer; I was pouring out my soul to the Lord.' You promise to dedicate your son to God's service if he grants him." },
-        { label: "Feel shame at being misunderstood in your most vulnerable moment", feedback: "The misunderstanding hurts, but you decide to explain your heart anyway, instead of staying silent out of pride." },
+        { label: "Honestly explain your anguish and your vow to God to Eli", feedback: "You tell him, 'I have not been drinking wine or beer; I was pouring out my soul to the Lord.' You promise to dedicate your son to God's service if he grants him.", path: "confidence" },
+        { label: "Feel shame at being misunderstood in your most vulnerable moment", feedback: "The misunderstanding hurts, but you decide to explain your heart anyway, instead of staying silent out of pride.", path: "struggle" },
       ],
     }],
     ending: "God grants you a son, Samuel, whom you bring to the temple as just a small boy to fulfill your vow. Samuel becomes one of the most important prophets and judges in Israel's history.",
     reflection: "Hannah's most silent, desperate prayer ended up giving Israel one of its most significant leaders.",
+    endings: {
+      confidence: {
+        ending: "You honestly explain your anguish and your vow to God to Eli, without letting the misunderstanding silence you: 'I have not been drinking wine or beer; I was pouring out my soul to the Lord.' God grants you a son, Samuel, whom you bring to the temple as just a small boy to fulfill your vow. Samuel becomes one of the most important prophets and judges in Israel's history.",
+        reflection: "Your version of Hannah didn't let Eli's misunderstanding silence her. Sometimes you need to explain your own pain out loud, even to the person who misread it first.",
+      },
+      struggle: {
+        ending: "You feel real shame at being misunderstood in your most vulnerable moment, but decide to explain your heart anyway, instead of staying silent out of pride. God grants you a son, Samuel, whom you bring to the temple as just a small boy to fulfill your vow. Samuel becomes one of the most important prophets and judges in Israel's history.",
+        reflection: "Your version of Hannah felt the shame of the misunderstanding and spoke up anyway. Honest vulnerability, uncomfortable as it is, often opens doors that proud silence keeps shut.",
+      },
+    },
   },
   {
     id: "samuel-call",
@@ -3005,12 +3085,22 @@ const EXPERIENCES_EN = [
     scenes: [{
       text: "You run to Eli thinking he called you, but he says he didn't, and sends you back to sleep. This happens two more times.",
       choices: [
-        { label: "Keep responding each time you hear the voice, even without understanding what's happening", feedback: "You get up a third time, willing to obey even without fully understanding the situation." },
-        { label: "Trust Eli's advice to answer, 'speak, Lord, for your servant is listening'", feedback: "When the voice calls you a fourth time, you answer exactly as Eli advised, opening the door to a message you weren't expecting." },
+        { label: "Keep responding each time you hear the voice, even without understanding what's happening", feedback: "You get up a third time, willing to obey even without fully understanding the situation.", path: "confidence" },
+        { label: "Trust Eli's advice to answer, 'speak, Lord, for your servant is listening'", feedback: "When the voice calls you a fourth time, you answer exactly as Eli advised, opening the door to a message you weren't expecting.", path: "struggle" },
       ],
     }],
     ending: "God gives you a hard message about Eli's household, and over time you become a prophet and judge of Israel, God's voice for an entire nation for decades.",
     reflection: "Samuel's calling came at night, in repeated whispers, and required a boy to learn to recognize a voice he didn't yet know.",
+    endings: {
+      confidence: {
+        ending: "You keep responding each time you hear the voice, willing to obey even without fully understanding what's happening. God gives you a hard message about Eli's household, and over time you become a prophet and judge of Israel, God's voice for an entire nation for decades.",
+        reflection: "Your version of Samuel didn't wait to understand everything before continuing to respond. Sometimes obedience arrives before full understanding does, and that's fine.",
+      },
+      struggle: {
+        ending: "You trust Eli's advice to answer, 'speak, Lord, for your servant is listening,' leaning on the wisdom of someone with more experience than you. God gives you a hard message about Eli's household, and over time you become a prophet and judge of Israel, God's voice for an entire nation for decades.",
+        reflection: "Your version of Samuel knew how to lean on someone else's counsel when he wasn't sure what to do. Recognizing we don't have all the answers, and asking for help, is also a form of early wisdom.",
+      },
+    },
   },
   {
     id: "saul-disobedience",
@@ -3023,12 +3113,22 @@ const EXPERIENCES_EN = [
     scenes: [{
       text: "After the battle, you decide to spare King Agag and keep the best of the livestock, telling yourself it's to offer sacrifices to God.",
       choices: [
-        { label: "Justify your decision as an acceptable way to worship God", feedback: "You convince yourself that keeping the best livestock 'to sacrifice to the Lord' is a reasonable excuse to deviate from the exact order." },
-        { label: "Feel a pang of doubt about whether this really fulfills what God asked", feedback: "Part of you knows this isn't exactly what was commanded, but you go ahead anyway." },
+        { label: "Justify your decision as an acceptable way to worship God", feedback: "You convince yourself that keeping the best livestock 'to sacrifice to the Lord' is a reasonable excuse to deviate from the exact order.", path: "confidence" },
+        { label: "Feel a pang of doubt about whether this really fulfills what God asked", feedback: "Part of you knows this isn't exactly what was commanded, but you go ahead anyway.", path: "struggle" },
       ],
     }],
     ending: "Samuel confronts you: 'to obey is better than sacrifice.' Because of this partial disobedience, God rejects your reign, and the throne will pass to another family.",
     reflection: "Saul didn't disobey completely; he disobeyed only in part, and discovered that half-obedience is still disobedience.",
+    endings: {
+      confidence: {
+        ending: "You fully convince yourself that keeping the best livestock 'to sacrifice to the Lord' is a reasonable excuse, without any doubt left in your mind. Samuel confronts you: 'to obey is better than sacrifice.' Because of this partial disobedience, God rejects your reign, and the throne will pass to another family.",
+        reflection: "Your version of Saul convinced himself so thoroughly that he didn't even feel the conflict of straying from the order. Justification that leaves no room for doubt is sometimes the most dangerous kind.",
+      },
+      struggle: {
+        ending: "You feel a real pang of doubt about whether this fulfills what God asked, knowing deep down it isn't exactly what was commanded — but you go ahead anyway. Samuel confronts you: 'to obey is better than sacrifice.' Because of this partial disobedience, God rejects your reign, and the throne will pass to another family.",
+        reflection: "Your version of Saul did feel the doubt before disobeying, and ignored it just the same. Sensing that something isn't quite right and acting anyway isn't innocence — it's a choice.",
+      },
+    },
   },
   {
     id: "jonathan",
@@ -3041,12 +3141,22 @@ const EXPERIENCES_EN = [
     scenes: [{
       text: "Your father directly orders that David be killed. You have to choose between loyalty to your father the king, or loyalty to your friend, whom you know God has chosen to be the next king in your place.",
       choices: [
-        { label: "Warn David of the danger and help him escape, risking your father's fury", feedback: "You warn David in secret, in the field, with a covenant of friendship you place above your own claim to the throne." },
-        { label: "Feel the conflict between family loyalty and doing what's right", feedback: "You love your father, but recognize what he's doing is unjust, and decide to act on what you know is right." },
+        { label: "Warn David of the danger and help him escape, risking your father's fury", feedback: "You warn David in secret, in the field, with a covenant of friendship you place above your own claim to the throne.", path: "confidence" },
+        { label: "Feel the conflict between family loyalty and doing what's right", feedback: "You love your father, but recognize what he's doing is unjust, and decide to act on what you know is right.", path: "struggle" },
       ],
     }],
     ending: "Jonathan protects David more than once, giving up his own claim to the throne in the process, with the words: 'you will be king over Israel, and I will be second to you.'",
     reflection: "Jonathan willingly gave up what was rightfully his, out of genuine friendship and recognizing God's purpose in someone else.",
+    endings: {
+      confidence: {
+        ending: "You warn David of the danger and help him escape without hesitation, openly risking your father's fury. Jonathan protects David more than once, giving up his own claim to the throne in the process, with the words: 'you will be king over Israel, and I will be second to you.'",
+        reflection: "Your version of Jonathan acted with immediate clarity about what was right, without letting the conflict paralyze him. Sometimes the most genuine loyalty shows in how quickly it chooses what's just.",
+      },
+      struggle: {
+        ending: "You strongly feel the conflict between family loyalty and doing what's right, loving your father but recognizing what he's doing is unjust — and decide to act on what you know is right anyway. Jonathan protects David more than once, giving up his own claim to the throne in the process, with the words: 'you will be king over Israel, and I will be second to you.'",
+        reflection: "Your version of Jonathan didn't stop loving his father in order to do what was right — he felt the conflict fully and still acted with integrity.",
+      },
+    },
   },
   {
     id: "nathan-confronts",
@@ -3059,12 +3169,22 @@ const EXPERIENCES_EN = [
     scenes: [{
       text: "You come before David and tell him a story: a rich man with many sheep steals the only little lamb from a poor man to serve a guest. David becomes furious at that imaginary man.",
       choices: [
-        { label: "Tell the king directly: 'you are that man'", feedback: "You look the most powerful king in the land in the eyes and tell him the truth without holding back, risking your own safety." },
-        { label: "Choose the parable so David himself recognizes his sin", feedback: "You use a story so the king himself, without realizing it, pronounces his own sentence before you reveal the truth." },
+        { label: "Tell the king directly: 'you are that man'", feedback: "You look the most powerful king in the land in the eyes and tell him the truth without holding back, risking your own safety.", path: "confidence" },
+        { label: "Choose the parable so David himself recognizes his sin", feedback: "You use a story so the king himself, without realizing it, pronounces his own sentence before you reveal the truth.", path: "struggle" },
       ],
     }],
     ending: "David recognizes his sin and repents deeply, later writing Psalm 51. Nathan's confrontation, though painful, leads to genuine restoration.",
     reflection: "Nathan risked his position to tell the truth to the most powerful man in the kingdom, showing that faithfulness to God sometimes demands courage before authority.",
+    endings: {
+      confidence: {
+        ending: "You tell the king directly: 'you are that man,' looking him in the eyes without holding back from the start. David recognizes his sin and repents deeply, later writing Psalm 51. Nathan's confrontation, though painful, leads to genuine restoration.",
+        reflection: "Your version of Nathan was direct from the very first moment, trusting that truth spoken plainly could reach even the most powerful king.",
+      },
+      struggle: {
+        ending: "You choose to tell a parable so David himself, without realizing it, recognizes his sin before you reveal the truth head-on. David recognizes his sin and repents deeply, later writing Psalm 51. Nathan's confrontation, though painful, leads to genuine restoration.",
+        reflection: "Your version of Nathan used strategy and patience to reach the same place direct confrontation would. Sometimes speaking truth wisely takes a longer road, but one that's just as courageous.",
+      },
+    },
   },
   {
     id: "solomon-wisdom",
@@ -3077,12 +3197,22 @@ const EXPERIENCES_EN = [
     scenes: [{
       text: "You have the chance to ask for anything: unlimited wealth, a long life, the death of your enemies, or something else entirely.",
       choices: [
-        { label: "Ask for a discerning heart to govern and tell right from wrong", feedback: "You tell God, 'give your servant a discerning heart to govern your people and to distinguish between right and wrong.'" },
-        { label: "First acknowledge your own inexperience before asking for anything", feedback: "You admit before God, 'I am but a young man and do not know how to carry out my duties,' an honesty that precedes your request." },
+        { label: "Ask for a discerning heart to govern and tell right from wrong", feedback: "You tell God, 'give your servant a discerning heart to govern your people and to distinguish between right and wrong.'", path: "confidence" },
+        { label: "First acknowledge your own inexperience before asking for anything", feedback: "You admit before God, 'I am but a young man and do not know how to carry out my duties,' an honesty that precedes your request.", path: "struggle" },
       ],
     }],
     ending: "God is so pleased with your request that he grants you not only wisdom, but also riches and honor like no other king has had or will have.",
     reflection: "Solomon asked for what he needed to serve others well, not what he wanted for himself, and that made all the difference.",
+    endings: {
+      confidence: {
+        ending: "You ask God directly for a discerning heart to govern and tell right from wrong, without hesitation: 'give your servant a discerning heart to govern your people.' God is so pleased with your request that he grants you not only wisdom, but also riches and honor like no other king has had or will have.",
+        reflection: "Your version of Solomon knew exactly what to ask for and asked without hesitation. Sometimes maturity shows in knowing clearly what's actually needed.",
+      },
+      struggle: {
+        ending: "You first acknowledge your own inexperience before God — 'I am but a young man and do not know how to carry out my duties' — before making your request. God is so pleased with your request that he grants you not only wisdom, but also riches and honor like no other king has had or will have.",
+        reflection: "Your version of Solomon started by admitting what he didn't know, and that honesty preceded a wise request. Recognizing your own limits isn't weakness — sometimes it's the first step toward asking for the right thing.",
+      },
+    },
   },
   {
     id: "queen-of-sheba",
@@ -3095,12 +3225,22 @@ const EXPERIENCES_EN = [
     scenes: [{
       text: "You decide to undertake a long, costly journey to see with your own eyes whether the rumors about Solomon are true, bringing hard questions to test him.",
       choices: [
-        { label: "Ask Solomon every hard question and riddle you had prepared", feedback: "You put every question and riddle you could think of to him, and discover there's not a single thing he can't explain to you." },
-        { label: "Pay close attention to everything around him, not just his words", feedback: "You notice his house, his table, his servants, and his offerings, and it all confirms what words alone couldn't fully prove." },
+        { label: "Ask Solomon every hard question and riddle you had prepared", feedback: "You put every question and riddle you could think of to him, and discover there's not a single thing he can't explain to you.", path: "confidence" },
+        { label: "Pay close attention to everything around him, not just his words", feedback: "You notice his house, his table, his servants, and his offerings, and it all confirms what words alone couldn't fully prove.", path: "struggle" },
       ],
     }],
     ending: "You're left breathless and declare, 'not even half was told me; your wisdom and wealth are far greater than the report I heard.' You give him generous gifts before returning to your land.",
     reflection: "The Queen of Sheba didn't settle for rumor: she traveled to see for herself, and discovered reality surpassed what she'd been told.",
+    endings: {
+      confidence: {
+        ending: "You ask Solomon every hard question and riddle you had prepared, testing him without holding back. You're left breathless and declare, 'not even half was told me; your wisdom and wealth are far greater than the report I heard.' You give him generous gifts before returning to your land.",
+        reflection: "Your version of the Queen of Sheba directly tested what she had heard, instead of settling for reputation. Sometimes verifying the truth means asking the uncomfortable questions out loud.",
+      },
+      struggle: {
+        ending: "You pay close attention to everything around Solomon, not just his words, noticing his house, his table, his servants, and his offerings. You're left breathless and declare, 'not even half was told me; your wisdom and wealth are far greater than the report I heard.' You give him generous gifts before returning to your land.",
+        reflection: "Your version of the Queen of Sheba paid attention to details that words alone couldn't fully prove. Sometimes the most convincing evidence isn't in what's said, but in how it's lived.",
+      },
+    },
   },
 
   // ---- Era: The divided kingdoms (new) ----
