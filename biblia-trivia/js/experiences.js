@@ -767,12 +767,22 @@ const EXPERIENCES_ES = [
     scenes: [{
       text: "Dios te ordena marchar alrededor de la ciudad una vez al día durante seis días, y siete veces el séptimo día, y luego tocar las trompetas y gritar.",
       choices: [
-        { label: "Obedecer la instrucción exactamente, aunque no parezca una táctica de guerra real", feedback: "Ordenas al ejército marchar en silencio, día tras día, confiando en que la victoria vendrá de Dios y no de un ataque convencional." },
-        { label: "Sentir la presión de tus soldados, que esperan una batalla de verdad", feedback: "Algunos soldados dudan de esta extraña estrategia, pero decides mantener el curso que Dios estableció." },
+        { label: "Obedecer la instrucción exactamente, aunque no parezca una táctica de guerra real", feedback: "Ordenas al ejército marchar en silencio, día tras día, confiando en que la victoria vendrá de Dios y no de un ataque convencional.", path: "confidence" },
+        { label: "Sentir la presión de tus soldados, que esperan una batalla de verdad", feedback: "Algunos soldados dudan de esta extraña estrategia, pero decides mantener el curso que Dios estableció.", path: "struggle" },
       ],
     }],
     ending: "El séptimo día, al séptimo giro, el pueblo grita y las murallas de Jericó se derrumban por completo. Israel toma la ciudad sin necesidad de asalto convencional.",
     reflection: "La victoria de Jericó no vino de la fuerza militar de Israel, sino de la obediencia exacta a una instrucción que no tenía sentido humano hasta que funcionó.",
+    endings: {
+      confidence: {
+        ending: "Obedeces la instrucción exactamente, sin que te importe que no parezca una táctica de guerra real. El séptimo día, al séptimo giro, el pueblo grita y las murallas de Jericó se derrumban por completo. Israel toma la ciudad sin necesidad de asalto convencional.",
+        reflection: "Tu versión de Josué no necesitó que la estrategia tuviera sentido militar para obedecerla al pie de la letra. A veces la fe consiste exactamente en eso: hacer lo que no tiene lógica humana, solo porque Dios lo pidió.",
+      },
+      struggle: {
+        ending: "Sientes la presión de tus soldados, que esperan una batalla de verdad y dudan de esta extraña estrategia, pero decides mantener el curso que Dios estableció de todas formas. El séptimo día, al séptimo giro, el pueblo grita y las murallas de Jericó se derrumban por completo. Israel toma la ciudad sin necesidad de asalto convencional.",
+        reflection: "Tu versión de Josué sintió la presión de los que dudaban a su alrededor y sostuvo el rumbo de todos modos. Liderar a veces significa no necesitar el acuerdo unánime del grupo para seguir obedeciendo lo que se sabe correcto.",
+      },
+    },
   },
   {
     id: "balaam",
@@ -927,12 +937,22 @@ const EXPERIENCES_ES = [
     scenes: [{
       text: "Los soldados del rey llegan a tu puerta preguntando por los espías. Tienes que decidir en segundos qué hacer con los hombres que escondiste en tu techo.",
       choices: [
-        { label: "Mentir a los soldados y proteger a los espías, confiando en el Dios de Israel", feedback: "Les dices a los soldados que los hombres ya se fueron, y los envías en la dirección equivocada, mientras los espías siguen escondidos bajo manojos de lino." },
-        { label: "Sentir el riesgo enorme de traicionar a tu propia ciudad", feedback: "Sabes que esto podría costarte la vida si te descubren, pero decides que has visto suficiente del poder de ese Dios como para apostar por él." },
+        { label: "Mentir a los soldados y proteger a los espías, confiando en el Dios de Israel", feedback: "Les dices a los soldados que los hombres ya se fueron, y los envías en la dirección equivocada, mientras los espías siguen escondidos bajo manojos de lino.", path: "confidence" },
+        { label: "Sentir el riesgo enorme de traicionar a tu propia ciudad", feedback: "Sabes que esto podría costarte la vida si te descubren, pero decides que has visto suficiente del poder de ese Dios como para apostar por él.", path: "struggle" },
       ],
     }],
     ending: "Los espías prometen salvar tu vida y la de tu familia cuando Israel conquiste la ciudad, a cambio de un cordón rojo en tu ventana. Cuando Jericó cae, solo tu familia es salvada — y siglos después apareces en la genealogía de Jesús.",
     reflection: "Rahab arriesgó todo por una convicción recién descubierta, y esa decisión la conectó para siempre con la historia de la salvación.",
+    endings: {
+      confidence: {
+        ending: "Mientes a los soldados y proteges a los espías sin vacilar, confiando en el Dios de Israel del que ya has oído hablar. Los espías prometen salvar tu vida y la de tu familia cuando Israel conquiste la ciudad, a cambio de un cordón rojo en tu ventana. Cuando Jericó cae, solo tu familia es salvada — y siglos después apareces en la genealogía de Jesús.",
+        reflection: "Tu versión de Rahab actuó con una convicción inmediata sobre en quién confiar. A veces la fe recién descubierta se mueve más rápido que el miedo.",
+      },
+      struggle: {
+        ending: "Sientes el riesgo enorme de traicionar a tu propia ciudad, sabiendo que esto podría costarte la vida si te descubren, pero decides que has visto suficiente del poder de ese Dios como para apostar por él. Los espías prometen salvar tu vida y la de tu familia cuando Israel conquiste la ciudad, a cambio de un cordón rojo en tu ventana. Cuando Jericó cae, solo tu familia es salvada — y siglos después apareces en la genealogía de Jesús.",
+        reflection: "Tu versión de Rahab sintió el peso real del riesgo antes de apostar por él. La fe que calcula el costo y aun así avanza no es menos valiente que la que actúa sin pensarlo.",
+      },
+    },
   },
   {
     id: "achan",
@@ -945,12 +965,22 @@ const EXPERIENCES_ES = [
     scenes: [{
       text: "Entre las ruinas de Jericó, ves un manto babilónico hermoso, plata y una barra de oro. Nadie te está mirando en ese momento.",
       choices: [
-        { label: "Tomar los objetos y esconderlos bajo tu tienda, pensando que nadie lo notará", feedback: "Escondes el manto, la plata y el oro bajo tierra, dentro de tu propia tienda, convencido de que ese pecado en privado no tendrá consecuencias públicas." },
-        { label: "Dudar un instante, sabiendo que Dios había sido claro sobre ese botín", feedback: "Recuerdas la orden clara de no tomar nada para uso personal, pero la tentación de esos objetos termina pesando más que la advertencia." },
+        { label: "Tomar los objetos y esconderlos bajo tu tienda, pensando que nadie lo notará", feedback: "Escondes el manto, la plata y el oro bajo tierra, dentro de tu propia tienda, convencido de que ese pecado en privado no tendrá consecuencias públicas.", path: "confidence" },
+        { label: "Dudar un instante, sabiendo que Dios había sido claro sobre ese botín", feedback: "Recuerdas la orden clara de no tomar nada para uso personal, pero la tentación de esos objetos termina pesando más que la advertencia.", path: "struggle" },
       ],
     }],
     ending: "Israel es derrotado en la siguiente batalla, en Hai, por este pecado oculto. Cuando se descubre la verdad, Acán y su familia enfrentan las consecuencias más severas por lo que parecía un secreto bien guardado.",
     reflection: "Un pecado escondido por una sola persona afectó a toda una nación, un recordatorio de que nada permanece verdaderamente oculto para Dios.",
+    endings: {
+      confidence: {
+        ending: "Tomas los objetos y los escondes bajo tu tienda sin pensarlo dos veces, convencido de que nadie lo notará. Israel es derrotado en la siguiente batalla, en Hai, por este pecado oculto. Cuando se descubre la verdad, Acán y su familia enfrentan las consecuencias más severas por lo que parecía un secreto bien guardado.",
+        reflection: "Tu versión de Acán ni siquiera dudó antes de desobedecer una orden clara de Dios. La certeza de que 'nadie lo notará' es, muchas veces, la antesala del pecado más costoso.",
+      },
+      struggle: {
+        ending: "Dudas un instante, recordando la orden clara de Dios sobre ese botín, pero la tentación de esos objetos termina pesando más que la advertencia. Israel es derrotado en la siguiente batalla, en Hai, por este pecado oculto. Cuando se descubre la verdad, Acán y su familia enfrentan las consecuencias más severas por lo que parecía un secreto bien guardado.",
+        reflection: "Tu versión de Acán sí reconoció la advertencia antes de desobedecerla. Saber que algo está mal no detiene la tentación por sí solo: hace falta una decisión activa para resistirla.",
+      },
+    },
   },
   {
     id: "deborah",
@@ -963,12 +993,22 @@ const EXPERIENCES_ES = [
     scenes: [{
       text: "Llamas al general Barac y le dices que Dios le ha ordenado ir a la batalla. Barac responde: 'si tú fueres conmigo, iré; y si no fueres conmigo, no iré.'",
       choices: [
-        { label: "Aceptar ir con Barac a la batalla, sin dudarlo", feedback: "Le dices: 'iré contigo; mas no será tuya la gloria... porque en mano de mujer venderá el Señor a Sísara.' Vas al frente sin vacilar." },
-        { label: "Notar la falta de valentía de Barac antes de responder", feedback: "Percibes que Barac necesita tu presencia para tener el valor de actuar, y decides acompañarlo de todas formas por el bien de Israel." },
+        { label: "Aceptar ir con Barac a la batalla, sin dudarlo", feedback: "Le dices: 'iré contigo; mas no será tuya la gloria... porque en mano de mujer venderá el Señor a Sísara.' Vas al frente sin vacilar.", path: "confidence" },
+        { label: "Notar la falta de valentía de Barac antes de responder", feedback: "Percibes que Barac necesita tu presencia para tener el valor de actuar, y decides acompañarlo de todas formas por el bien de Israel.", path: "struggle" },
       ],
     }],
     ending: "Israel derrota al ejército de Sísara, y el general enemigo termina muerto en la tienda de otra mujer valiente, Jael. Débora y Barac cantan juntos un himno de victoria.",
     reflection: "Débora lideró en un momento donde nadie más se atrevía, mostrando que el liderazgo a veces significa simplemente estar dispuesto cuando otros dudan.",
+    endings: {
+      confidence: {
+        ending: "Aceptas ir con Barac a la batalla sin dudarlo: 'iré contigo; mas no será tuya la gloria... porque en mano de mujer venderá el Señor a Sísara.' Israel derrota al ejército de Sísara, y el general enemigo termina muerto en la tienda de otra mujer valiente, Jael. Débora y Barac cantan juntos un himno de victoria.",
+        reflection: "Tu versión de Débora no titubeó ni un instante ante el pedido de Barac. A veces liderar significa decir que sí de inmediato cuando otros todavía están decidiendo si atreverse.",
+      },
+      struggle: {
+        ending: "Notas la falta de valentía de Barac antes de responder, y decides acompañarlo de todas formas por el bien de Israel, sabiendo que necesita tu presencia para atreverse a actuar. Israel derrota al ejército de Sísara, y el general enemigo termina muerto en la tienda de otra mujer valiente, Jael. Débora y Barac cantan juntos un himno de victoria.",
+        reflection: "Tu versión de Débora vio con claridad la debilidad ajena y decidió suplirla con su propia presencia. Liderar a veces significa llenar el espacio que el miedo de otro deja vacío.",
+      },
+    },
   },
   {
     id: "gideon",
@@ -981,12 +1021,22 @@ const EXPERIENCES_ES = [
     scenes: [{
       text: "Dios reduce tu ejército de 32,000 a solo 300 hombres, para que quede claro que la victoria vendrá de él y no de la fuerza militar de Israel.",
       choices: [
-        { label: "Confiar en la extraña estrategia de Dios a pesar de la lógica militar", feedback: "Aceptas los 300 hombres, con antorchas escondidas en cántaros y trompetas, en lugar de espadas, confiando en el plan de Dios más que en los números." },
-        { label: "Pedir una señal más antes de avanzar con tan pocos hombres", feedback: "Bajas al campamento enemigo de noche y escuchas a un soldado madianita contar un sueño que predice tu victoria, lo cual fortalece tu confianza." },
+        { label: "Confiar en la extraña estrategia de Dios a pesar de la lógica militar", feedback: "Aceptas los 300 hombres, con antorchas escondidas en cántaros y trompetas, en lugar de espadas, confiando en el plan de Dios más que en los números.", path: "confidence" },
+        { label: "Pedir una señal más antes de avanzar con tan pocos hombres", feedback: "Bajas al campamento enemigo de noche y escuchas a un soldado madianita contar un sueño que predice tu victoria, lo cual fortalece tu confianza.", path: "struggle" },
       ],
     }],
     ending: "Con solo trompetas, cántaros rotos y antorchas, tus 300 hombres provocan pánico y confusión en todo el campamento madianita, que termina peleando entre sí mismo. Israel obtiene una victoria imposible de explicar sin Dios.",
     reflection: "Gedeón pasó de esconderse por miedo a liderar una victoria imposible, cuando decidió confiar en un plan que no dependía de su propia fuerza.",
+    endings: {
+      confidence: {
+        ending: "Confías en la extraña estrategia de Dios a pesar de la lógica militar, aceptando los 300 hombres sin pedir más confirmación. Con solo trompetas, cántaros rotos y antorchas, tus 300 hombres provocan pánico y confusión en todo el campamento madianita, que termina peleando entre sí mismo. Israel obtiene una victoria imposible de explicar sin Dios.",
+        reflection: "Tu versión de Gedeón confió en el plan de Dios sin necesitar una confirmación adicional. Hay un punto en la fe donde seguir pidiendo señales deja de ser prudencia y empieza a ser otra forma de duda.",
+      },
+      struggle: {
+        ending: "Pides una señal más antes de avanzar con tan pocos hombres, bajando de noche al campamento enemigo para escuchar un sueño que fortalece tu confianza. Con solo trompetas, cántaros rotos y antorchas, tus 300 hombres provocan pánico y confusión en todo el campamento madianita, que termina peleando entre sí mismo. Israel obtiene una victoria imposible de explicar sin Dios.",
+        reflection: "Tu versión de Gedeón necesitó una confirmación más antes de dar el paso final, y Dios se la dio sin reprocharle la duda. Pedir una señal honesta, en vez de fingir una confianza que no se tiene, también es una forma de fe.",
+      },
+    },
   },
   {
     id: "jephthah",
@@ -999,12 +1049,22 @@ const EXPERIENCES_ES = [
     scenes: [{
       text: "Antes de ir a la batalla, haces un voto apresurado a Dios: si te da la victoria, ofrecerás en sacrificio lo primero que salga de tu casa a recibirte.",
       choices: [
-        { label: "Hacer el voto con la esperanza de asegurar la victoria a cualquier precio", feedback: "Pronuncias el voto sin pensar en las consecuencias específicas, confiando en que Dios te dará la victoria que necesitas." },
-        { label: "Sentir, incluso mientras lo dices, que este voto es demasiado abierto y arriesgado", feedback: "Una parte de ti nota que prometer algo sin condiciones claras es peligroso, pero la urgencia de la batalla apaga esa duda." },
+        { label: "Hacer el voto con la esperanza de asegurar la victoria a cualquier precio", feedback: "Pronuncias el voto sin pensar en las consecuencias específicas, confiando en que Dios te dará la victoria que necesitas.", path: "confidence" },
+        { label: "Sentir, incluso mientras lo dices, que este voto es demasiado abierto y arriesgado", feedback: "Una parte de ti nota que prometer algo sin condiciones claras es peligroso, pero la urgencia de la batalla apaga esa duda.", path: "struggle" },
       ],
     }],
     ending: "Israel gana la batalla, pero quien sale primero a recibirte es tu propia hija, tu única hija. El voto precipitado te trae un dolor que pudo haberse evitado con más reflexión antes de hablar.",
     reflection: "Las palabras pronunciadas con apuro, incluso hacia Dios, pueden tener consecuencias que no imaginamos en el momento de decirlas.",
+    endings: {
+      confidence: {
+        ending: "Haces el voto con la esperanza de asegurar la victoria a cualquier precio, sin detenerte a pensar en sus consecuencias específicas. Israel gana la batalla, pero quien sale primero a recibirte es tu propia hija, tu única hija. El voto precipitado te trae un dolor que pudo haberse evitado con más reflexión antes de hablar.",
+        reflection: "Tu versión de Jefté prometió sin medir el alcance real de sus palabras. Las promesas hechas con urgencia, sin pensar en lo que realmente implican, pueden costar lo que más amamos.",
+      },
+      struggle: {
+        ending: "Sientes, incluso mientras lo dices, que este voto es demasiado abierto y arriesgado — pero la urgencia de la batalla apaga esa duda. Israel gana la batalla, pero quien sale primero a recibirte es tu propia hija, tu única hija. El voto precipitado te trae un dolor que pudo haberse evitado con más reflexión antes de hablar.",
+        reflection: "Tu versión de Jefté sí sintió la alarma interna antes de hablar, y la ignoró de todas formas. Notar el riesgo no sirve de nada si se calla esa voz en el momento en que más importa escucharla.",
+      },
+    },
   },
   {
     id: "samson",
@@ -1017,12 +1077,22 @@ const EXPERIENCES_ES = [
     scenes: [{
       text: "Después de resistir varias veces, finalmente le cuentas la verdad a Dalila. Mientras duermes en su regazo, alguien te corta el cabello, y los filisteos te capturan, te sacan los ojos y te ponen a moler grano encadenado.",
       choices: [
-        { label: "Reconocer que perdiste tu fuerza por ceder algo que debiste proteger", feedback: "En la oscuridad de la prisión, reflexionas sobre cómo revelaste, poco a poco, algo sagrado que no debía negociarse por presión ni por amor mal dirigido." },
-        { label: "Aferrarte a lo poco que queda de tu fe mientras tu cabello vuelve a crecer", feedback: "En cautiverio, algo en ti no se rinde del todo; sigues siendo, en el fondo, alguien apartado para un propósito." },
+        { label: "Reconocer que perdiste tu fuerza por ceder algo que debiste proteger", feedback: "En la oscuridad de la prisión, reflexionas sobre cómo revelaste, poco a poco, algo sagrado que no debía negociarse por presión ni por amor mal dirigido.", path: "confidence" },
+        { label: "Aferrarte a lo poco que queda de tu fe mientras tu cabello vuelve a crecer", feedback: "En cautiverio, algo en ti no se rinde del todo; sigues siendo, en el fondo, alguien apartado para un propósito.", path: "struggle" },
       ],
     }],
     ending: "En una celebración filistea, te llevan al templo de su dios para burlarse de ti. Pides a Dios fuerza una última vez, empujas las columnas centrales del templo, y este se derrumba, derrotando a más enemigos en tu muerte que en toda tu vida.",
     reflection: "La historia de Sansón muestra que un don extraordinario no protege de las malas decisiones, pero también que la gracia de Dios puede dar una última oportunidad incluso después de fallar repetidamente.",
+    endings: {
+      confidence: {
+        ending: "Reconoces con claridad cómo perdiste tu fuerza por ceder, poco a poco, algo que debiste proteger. En una celebración filistea, te llevan al templo de su dios para burlarse de ti. Pides a Dios fuerza una última vez, empujas las columnas centrales del templo, y este se derrumba, derrotando a más enemigos en tu muerte que en toda tu vida.",
+        reflection: "Tu versión de Sansón no se escondió de su propia responsabilidad en la caída. Reconocer con honestidad cómo llegamos a un lugar roto puede ser, paradójicamente, el primer paso hacia una última oportunidad.",
+      },
+      struggle: {
+        ending: "Te aferras a lo poco que queda de tu fe mientras tu cabello vuelve a crecer, sin rendirte del todo a pesar del cautiverio. En una celebración filistea, te llevan al templo de su dios para burlarse de ti. Pides a Dios fuerza una última vez, empujas las columnas centrales del templo, y este se derrumba, derrotando a más enemigos en tu muerte que en toda tu vida.",
+        reflection: "Tu versión de Sansón no dejó que la derrota total apagara el propósito para el que había sido apartado. A veces queda una brasa de fe incluso después de perderlo casi todo — y esa brasa puede bastar para un último acto significativo.",
+      },
+    },
   },
   {
     id: "ruth",
@@ -1035,12 +1105,22 @@ const EXPERIENCES_ES = [
     scenes: [{
       text: "Tu cuñada Orfa se despide con lágrimas y regresa a su hogar. Noemí te insiste: 'vuélvete tú también en pos de tu cuñada.'",
       choices: [
-        { label: "Declarar tu lealtad completa: 'a donde tú fueres, iré yo... tu pueblo será mi pueblo, y tu Dios mi Dios'", feedback: "Te aferras a Noemí y rechazas la opción más fácil de volver a tu tierra conocida, eligiendo un futuro incierto junto a ella." },
-        { label: "Sopesar la seguridad de tu tierra natal frente a lo desconocido de Belén", feedback: "Sabes que en tu tierra tendrías más seguridad, pero el vínculo con Noemí y lo que has llegado a creer sobre su Dios pesa más que la comodidad." },
+        { label: "Declarar tu lealtad completa: 'a donde tú fueres, iré yo... tu pueblo será mi pueblo, y tu Dios mi Dios'", feedback: "Te aferras a Noemí y rechazas la opción más fácil de volver a tu tierra conocida, eligiendo un futuro incierto junto a ella.", path: "confidence" },
+        { label: "Sopesar la seguridad de tu tierra natal frente a lo desconocido de Belén", feedback: "Sabes que en tu tierra tendrías más seguridad, pero el vínculo con Noemí y lo que has llegado a creer sobre su Dios pesa más que la comodidad.", path: "struggle" },
       ],
     }],
     ending: "Llegas a Belén con Noemí, trabajas espigando en los campos, y terminas casándote con Booz, un pariente redentor. De tu descendencia nacerá el rey David, y siglos después, Jesús mismo.",
     reflection: "Rut eligió la lealtad y lo incierto por sobre la comodidad de lo conocido, y esa decisión la conectó con la historia más grande de todas.",
+    endings: {
+      confidence: {
+        ending: "Declaras tu lealtad completa sin titubear: 'a donde tú fueres, iré yo... tu pueblo será mi pueblo, y tu Dios mi Dios', rechazando de inmediato la opción más fácil de volver a casa. Llegas a Belén con Noemí, trabajas espigando en los campos, y terminas casándote con Booz, un pariente redentor. De tu descendencia nacerá el rey David, y siglos después, Jesús mismo.",
+        reflection: "Tu versión de Rut no necesitó sopesar las opciones durante mucho tiempo: decidió de una vez y con todo. Algunas lealtades se declaran mejor de golpe que a medias.",
+      },
+      struggle: {
+        ending: "Sopesas la seguridad de tu tierra natal frente a lo desconocido de Belén, sabiendo que en tu tierra tendrías más seguridad — pero el vínculo con Noemí pesa más que la comodidad. Llegas a Belén con Noemí, trabajas espigando en los campos, y terminas casándote con Booz, un pariente redentor. De tu descendencia nacerá el rey David, y siglos después, Jesús mismo.",
+        reflection: "Tu versión de Rut consideró con honestidad lo que perdía antes de decidir quedarse. Una lealtad que ha sido sopesada y elegida a conciencia no es menos real que una declarada sin dudar.",
+      },
+    },
   },
   {
     id: "naomi",
@@ -1053,12 +1133,22 @@ const EXPERIENCES_ES = [
     scenes: [{
       text: "Al llegar a Belén, las mujeres del pueblo apenas te reconocen. Les dices: 'no me llaméis Noemí (que significa dulce), llamadme Mara (amarga), porque el Todopoderoso me ha llenado de amargura.'",
       choices: [
-        { label: "Permitir que Rut te acompañe y te ayude, aunque tu corazón esté quebrantado", feedback: "Dejas que Rut trabaje por ambas, sin apartarla, incluso en medio de tu propio dolor y desesperanza." },
-        { label: "Guiar a Rut con la sabiduría que aún te queda, a pesar de tu propia amargura", feedback: "Aunque te sientes vacía, aconsejas a Rut sobre cómo acercarse a Booz, usando lo que sabes de tu pueblo y sus costumbres." },
+        { label: "Permitir que Rut te acompañe y te ayude, aunque tu corazón esté quebrantado", feedback: "Dejas que Rut trabaje por ambas, sin apartarla, incluso en medio de tu propio dolor y desesperanza.", path: "confidence" },
+        { label: "Guiar a Rut con la sabiduría que aún te queda, a pesar de tu propia amargura", feedback: "Aunque te sientes vacía, aconsejas a Rut sobre cómo acercarse a Booz, usando lo que sabes de tu pueblo y sus costumbres.", path: "struggle" },
       ],
     }],
     ending: "Rut se casa con Booz y tienen un hijo, Obed. Las mujeres del pueblo te dicen: 'Noemí tiene un hijo', porque lo cuidas como propio. Tu historia de vacío termina en una familia restaurada — la que llevaría al linaje de David.",
     reflection: "La amargura de Noemí no fue el final de su historia: la lealtad de otra persona ayudó a convertir su vacío en una nueva plenitud.",
+    endings: {
+      confidence: {
+        ending: "Dejas que Rut te acompañe y trabaje por ambas, sin apartarla, incluso en medio de tu propio dolor y desesperanza. Rut se casa con Booz y tienen un hijo, Obed. Las mujeres del pueblo te dicen: 'Noemí tiene un hijo', porque lo cuidas como propio. Tu historia de vacío termina en una familia restaurada — la que llevaría al linaje de David.",
+        reflection: "Tu versión de Noemí permitió que otra persona la acompañara en el dolor, en vez de cerrarse por completo. A veces sanar empieza simplemente por dejarse ayudar.",
+      },
+      struggle: {
+        ending: "Aconsejas a Rut con la sabiduría que aún te queda sobre cómo acercarse a Booz, aun sintiéndote vacía por dentro. Rut se casa con Booz y tienen un hijo, Obed. Las mujeres del pueblo te dicen: 'Noemí tiene un hijo', porque lo cuidas como propio. Tu historia de vacío termina en una familia restaurada — la que llevaría al linaje de David.",
+        reflection: "Tu versión de Noemí siguió dando de lo poco que le quedaba, incluso en medio de su propia amargura. A veces servir a otro en medio del dolor propio es lo que abre la puerta a la sanidad.",
+      },
+    },
   },
   {
     id: "boaz",
@@ -1071,12 +1161,22 @@ const EXPERIENCES_ES = [
     scenes: [{
       text: "Preguntas por ella y descubres que es Rut, la que ha cuidado fielmente de Noemí. Tienes la oportunidad de tratarla como cualquier otra recolectora extranjera, o de algo más.",
       choices: [
-        { label: "Ordenar a tus trabajadores que dejen caso a propósito espigas extra para ella", feedback: "Le dices a Rut que puede quedarse en tus campos, y en secreto instruyes a tus segadores para que dejen más grano del habitual a su paso." },
-        { label: "Honrar públicamente su lealtad hacia Noemí frente a los demás trabajadores", feedback: "Le dices delante de todos: 'me ha sido dado a conocer todo lo que has hecho con tu suegra.' La honras abiertamente por su carácter." },
+        { label: "Ordenar a tus trabajadores que dejen caso a propósito espigas extra para ella", feedback: "Le dices a Rut que puede quedarse en tus campos, y en secreto instruyes a tus segadores para que dejen más grano del habitual a su paso.", path: "confidence" },
+        { label: "Honrar públicamente su lealtad hacia Noemí frente a los demás trabajadores", feedback: "Le dices delante de todos: 'me ha sido dado a conocer todo lo que has hecho con tu suegra.' La honras abiertamente por su carácter.", path: "struggle" },
       ],
     }],
     ending: "Booz cumple el papel de pariente redentor, se casa con Rut, y juntos tienen a Obed, abuelo del rey David — uniendo a una extranjera moabita para siempre con la línea real de Israel.",
     reflection: "Booz usó su posición e influencia no para su propio beneficio, sino para proteger y honrar a alguien vulnerable.",
+    endings: {
+      confidence: {
+        ending: "Ordenas a tus trabajadores que dejen caer a propósito espigas extra para ella, en secreto, sin que ella ni los demás lo noten de inmediato. Booz cumple el papel de pariente redentor, se casa con Rut, y juntos tienen a Obed, abuelo del rey David — uniendo a una extranjera moabita para siempre con la línea real de Israel.",
+        reflection: "Tu versión de Booz eligió bendecir a Rut sin necesidad de que nadie lo supiera. La generosidad que no busca ser vista suele ser la más genuina.",
+      },
+      struggle: {
+        ending: "Honras públicamente su lealtad hacia Noemí frente a los demás trabajadores: 'me ha sido dado a conocer todo lo que has hecho con tu suegra.' Booz cumple el papel de pariente redentor, se casa con Rut, y juntos tienen a Obed, abuelo del rey David — uniendo a una extranjera moabita para siempre con la línea real de Israel.",
+        reflection: "Tu versión de Booz decidió honrar en público a alguien que el resto quizás miraba con desconfianza por ser extranjera. A veces proteger a alguien vulnerable significa nombrar su valor delante de todos, no solo en privado.",
+      },
+    },
   },
 
   // ---- Era: Reino unido (nuevos) ----
@@ -2463,12 +2563,22 @@ const EXPERIENCES_EN = [
     scenes: [{
       text: "God commands you to march around the city once a day for six days, and seven times on the seventh day, then blow the trumpets and shout.",
       choices: [
-        { label: "Obey the instruction exactly, even though it doesn't look like a real war tactic", feedback: "You order the army to march in silence, day after day, trusting that victory will come from God, not a conventional assault." },
-        { label: "Feel the pressure of your soldiers, who expect a real battle", feedback: "Some soldiers doubt this strange strategy, but you decide to stay the course God set." },
+        { label: "Obey the instruction exactly, even though it doesn't look like a real war tactic", feedback: "You order the army to march in silence, day after day, trusting that victory will come from God, not a conventional assault.", path: "confidence" },
+        { label: "Feel the pressure of your soldiers, who expect a real battle", feedback: "Some soldiers doubt this strange strategy, but you decide to stay the course God set.", path: "struggle" },
       ],
     }],
     ending: "On the seventh day, at the seventh circling, the people shout and Jericho's walls collapse completely. Israel takes the city without any conventional assault.",
     reflection: "Jericho's victory didn't come from Israel's military strength, but from exact obedience to an instruction that made no human sense until it worked.",
+    endings: {
+      confidence: {
+        ending: "You obey the instruction exactly, not caring that it doesn't look like a real war tactic. On the seventh day, at the seventh circling, the people shout and Jericho's walls collapse completely. Israel takes the city without any conventional assault.",
+        reflection: "Your version of Joshua didn't need the strategy to make military sense to obey it to the letter. Sometimes faith is exactly that: doing what makes no human sense, simply because God asked for it.",
+      },
+      struggle: {
+        ending: "You feel the pressure of your soldiers, who expect a real battle and doubt this strange strategy, but decide to stay the course God set anyway. On the seventh day, at the seventh circling, the people shout and Jericho's walls collapse completely. Israel takes the city without any conventional assault.",
+        reflection: "Your version of Joshua felt the pressure of those doubting around him and held the course anyway. Leading sometimes means not needing the group's unanimous agreement to keep obeying what you know is right.",
+      },
+    },
   },
   {
     id: "balaam",
@@ -2623,12 +2733,22 @@ const EXPERIENCES_EN = [
     scenes: [{
       text: "The king's soldiers reach your door asking about the spies. You have seconds to decide what to do with the men you hid on your roof.",
       choices: [
-        { label: "Lie to the soldiers and protect the spies, trusting Israel's God", feedback: "You tell the soldiers the men already left, and send them in the wrong direction, while the spies stay hidden under stalks of flax." },
-        { label: "Feel the enormous risk of betraying your own city", feedback: "You know this could cost you your life if you're found out, but decide you've seen enough of that God's power to bet on him." },
+        { label: "Lie to the soldiers and protect the spies, trusting Israel's God", feedback: "You tell the soldiers the men already left, and send them in the wrong direction, while the spies stay hidden under stalks of flax.", path: "confidence" },
+        { label: "Feel the enormous risk of betraying your own city", feedback: "You know this could cost you your life if you're found out, but decide you've seen enough of that God's power to bet on him.", path: "struggle" },
       ],
     }],
     ending: "The spies promise to save your life and your family's when Israel conquers the city, in exchange for a red cord in your window. When Jericho falls, only your family is saved — and centuries later you appear in Jesus' genealogy.",
     reflection: "Rahab risked everything on a newly discovered conviction, and that decision connected her forever with the story of salvation.",
+    endings: {
+      confidence: {
+        ending: "You lie to the soldiers and protect the spies without wavering, trusting the God of Israel you'd already heard about. The spies promise to save your life and your family's when Israel conquers the city, in exchange for a red cord in your window. When Jericho falls, only your family is saved — and centuries later you appear in Jesus' genealogy.",
+        reflection: "Your version of Rahab acted with immediate conviction about whom to trust. Sometimes newly found faith moves faster than fear.",
+      },
+      struggle: {
+        ending: "You feel the enormous risk of betraying your own city, knowing this could cost you your life if you're found out, but decide you've seen enough of that God's power to bet on him. The spies promise to save your life and your family's when Israel conquers the city, in exchange for a red cord in your window. When Jericho falls, only your family is saved — and centuries later you appear in Jesus' genealogy.",
+        reflection: "Your version of Rahab felt the real weight of the risk before betting on it anyway. Faith that counts the cost and still moves forward is no less courageous than faith that acts without thinking.",
+      },
+    },
   },
   {
     id: "achan",
@@ -2641,12 +2761,22 @@ const EXPERIENCES_EN = [
     scenes: [{
       text: "Among Jericho's ruins, you see a beautiful Babylonian robe, silver, and a bar of gold. No one is watching you at that moment.",
       choices: [
-        { label: "Take the objects and hide them under your tent, thinking no one will notice", feedback: "You bury the robe, silver, and gold under the ground inside your own tent, convinced this private sin won't have public consequences." },
-        { label: "Hesitate for a moment, knowing God had been clear about that plunder", feedback: "You remember the clear order not to take anything for personal use, but the temptation of those objects ends up outweighing the warning." },
+        { label: "Take the objects and hide them under your tent, thinking no one will notice", feedback: "You bury the robe, silver, and gold under the ground inside your own tent, convinced this private sin won't have public consequences.", path: "confidence" },
+        { label: "Hesitate for a moment, knowing God had been clear about that plunder", feedback: "You remember the clear order not to take anything for personal use, but the temptation of those objects ends up outweighing the warning.", path: "struggle" },
       ],
     }],
     ending: "Israel is defeated in the next battle, at Ai, because of this hidden sin. When the truth is discovered, Achan and his family face the severest consequences for what seemed like a well-kept secret.",
     reflection: "One person's hidden sin affected an entire nation, a reminder that nothing truly stays hidden from God.",
+    endings: {
+      confidence: {
+        ending: "You take the objects and hide them under your tent without a second thought, convinced no one will notice. Israel is defeated in the next battle, at Ai, because of this hidden sin. When the truth is discovered, Achan and his family face the severest consequences for what seemed like a well-kept secret.",
+        reflection: "Your version of Achan didn't even hesitate before disobeying a clear order from God. The certainty that 'no one will notice' is often the doorway to the costliest sin.",
+      },
+      struggle: {
+        ending: "You hesitate for a moment, remembering God's clear order about that plunder, but the temptation of those objects ends up outweighing the warning. Israel is defeated in the next battle, at Ai, because of this hidden sin. When the truth is discovered, Achan and his family face the severest consequences for what seemed like a well-kept secret.",
+        reflection: "Your version of Achan did recognize the warning before disobeying it. Knowing something is wrong doesn't stop the temptation by itself — resisting it takes an active decision.",
+      },
+    },
   },
   {
     id: "deborah",
@@ -2659,12 +2789,22 @@ const EXPERIENCES_EN = [
     scenes: [{
       text: "You call the general Barak and tell him God has commanded him to go to battle. Barak answers, 'If you go with me, I will go; but if not, I will not go.'",
       choices: [
-        { label: "Agree to go with Barak into battle, without hesitation", feedback: "You tell him, 'I will go with you; but the road you are taking will not lead to your honor, for the Lord will deliver Sisera into the hands of a woman.' You go to the front without wavering." },
-        { label: "Notice Barak's lack of courage before answering", feedback: "You sense that Barak needs your presence to have the courage to act, and decide to accompany him anyway for Israel's sake." },
+        { label: "Agree to go with Barak into battle, without hesitation", feedback: "You tell him, 'I will go with you; but the road you are taking will not lead to your honor, for the Lord will deliver Sisera into the hands of a woman.' You go to the front without wavering.", path: "confidence" },
+        { label: "Notice Barak's lack of courage before answering", feedback: "You sense that Barak needs your presence to have the courage to act, and decide to accompany him anyway for Israel's sake.", path: "struggle" },
       ],
     }],
     ending: "Israel defeats Sisera's army, and the enemy general ends up dead in the tent of another brave woman, Jael. Deborah and Barak sing a victory hymn together.",
     reflection: "Deborah led at a moment when no one else dared to, showing that leadership sometimes simply means being willing when others hesitate.",
+    endings: {
+      confidence: {
+        ending: "You agree to go with Barak into battle without hesitation: 'I will go with you; but the road you are taking will not lead to your honor, for the Lord will deliver Sisera into the hands of a woman.' Israel defeats Sisera's army, and the enemy general ends up dead in the tent of another brave woman, Jael. Deborah and Barak sing a victory hymn together.",
+        reflection: "Your version of Deborah didn't hesitate for a moment at Barak's request. Sometimes leading means saying yes right away when others are still deciding whether to dare.",
+      },
+      struggle: {
+        ending: "You notice Barak's lack of courage before answering, and decide to accompany him anyway for Israel's sake, knowing he needs your presence to act. Israel defeats Sisera's army, and the enemy general ends up dead in the tent of another brave woman, Jael. Deborah and Barak sing a victory hymn together.",
+        reflection: "Your version of Deborah saw someone else's weakness clearly and decided to fill the gap with her own presence. Leading sometimes means filling the space that another's fear leaves empty.",
+      },
+    },
   },
   {
     id: "gideon",
@@ -2677,12 +2817,22 @@ const EXPERIENCES_EN = [
     scenes: [{
       text: "God reduces your army from 32,000 to just 300 men, so it will be clear the victory comes from him, not Israel's military strength.",
       choices: [
-        { label: "Trust God's strange strategy despite military logic", feedback: "You accept the 300 men, with torches hidden in jars and trumpets instead of swords, trusting God's plan more than the numbers." },
-        { label: "Ask for one more sign before advancing with so few men", feedback: "You sneak into the enemy camp at night and overhear a Midianite soldier recounting a dream that predicts your victory, which strengthens your confidence." },
+        { label: "Trust God's strange strategy despite military logic", feedback: "You accept the 300 men, with torches hidden in jars and trumpets instead of swords, trusting God's plan more than the numbers.", path: "confidence" },
+        { label: "Ask for one more sign before advancing with so few men", feedback: "You sneak into the enemy camp at night and overhear a Midianite soldier recounting a dream that predicts your victory, which strengthens your confidence.", path: "struggle" },
       ],
     }],
     ending: "With only trumpets, broken jars, and torches, your 300 men cause panic and confusion throughout the entire Midianite camp, which ends up fighting itself. Israel wins a victory impossible to explain without God.",
     reflection: "Gideon went from hiding out of fear to leading an impossible victory, once he decided to trust a plan that didn't depend on his own strength.",
+    endings: {
+      confidence: {
+        ending: "You trust God's strange strategy despite military logic, accepting the 300 men without asking for further confirmation. With only trumpets, broken jars, and torches, your 300 men cause panic and confusion throughout the entire Midianite camp, which ends up fighting itself. Israel wins a victory impossible to explain without God.",
+        reflection: "Your version of Gideon trusted God's plan without needing additional confirmation. There's a point in faith where asking for more signs stops being prudence and starts being another form of doubt.",
+      },
+      struggle: {
+        ending: "You ask for one more sign before advancing with so few men, sneaking into the enemy camp at night to overhear a dream that strengthens your confidence. With only trumpets, broken jars, and torches, your 300 men cause panic and confusion throughout the entire Midianite camp, which ends up fighting itself. Israel wins a victory impossible to explain without God.",
+        reflection: "Your version of Gideon needed one more confirmation before taking the final step, and God gave it without reproaching the doubt. Asking for an honest sign, instead of faking a confidence you don't have, is also a form of faith.",
+      },
+    },
   },
   {
     id: "jephthah",
@@ -2695,12 +2845,22 @@ const EXPERIENCES_EN = [
     scenes: [{
       text: "Before going to battle, you make a hasty vow to God: if he gives you victory, you will sacrifice whatever comes out of your house first to greet you.",
       choices: [
-        { label: "Make the vow hoping to secure victory at any cost", feedback: "You pronounce the vow without thinking through its specific consequences, trusting God will give you the victory you need." },
-        { label: "Feel, even as you say it, that this vow is too open-ended and risky", feedback: "Part of you notices that promising something with no clear conditions is dangerous, but the urgency of battle silences that doubt." },
+        { label: "Make the vow hoping to secure victory at any cost", feedback: "You pronounce the vow without thinking through its specific consequences, trusting God will give you the victory you need.", path: "confidence" },
+        { label: "Feel, even as you say it, that this vow is too open-ended and risky", feedback: "Part of you notices that promising something with no clear conditions is dangerous, but the urgency of battle silences that doubt.", path: "struggle" },
       ],
     }],
     ending: "Israel wins the battle, but the first to come out and greet you is your own daughter, your only child. The hasty vow brings you a grief that could have been avoided with more reflection before speaking.",
     reflection: "Words spoken in haste, even to God, can have consequences we don't imagine at the moment of saying them.",
+    endings: {
+      confidence: {
+        ending: "You make the vow hoping to secure victory at any cost, without stopping to think through its specific consequences. Israel wins the battle, but the first to come out and greet you is your own daughter, your only child. The hasty vow brings you a grief that could have been avoided with more reflection before speaking.",
+        reflection: "Your version of Jephthah promised without measuring the real scope of his words. Promises made in urgency, without thinking through what they actually mean, can cost what we love most.",
+      },
+      struggle: {
+        ending: "You feel, even as you say it, that this vow is too open-ended and risky — but the urgency of battle silences that doubt. Israel wins the battle, but the first to come out and greet you is your own daughter, your only child. The hasty vow brings you a grief that could have been avoided with more reflection before speaking.",
+        reflection: "Your version of Jephthah did feel the inner alarm before speaking, and ignored it anyway. Noticing the risk is worthless if you silence that voice right when it matters most to listen.",
+      },
+    },
   },
   {
     id: "samson",
@@ -2713,12 +2873,22 @@ const EXPERIENCES_EN = [
     scenes: [{
       text: "After resisting several times, you finally tell Delilah the truth. While you sleep in her lap, someone cuts your hair, and the Philistines capture you, gouge out your eyes, and set you to grinding grain in chains.",
       choices: [
-        { label: "Recognize that you lost your strength by giving up something you should have protected", feedback: "In the darkness of prison, you reflect on how you revealed, bit by bit, something sacred that shouldn't have been bargained away by pressure or misplaced love." },
-        { label: "Hold on to what little faith remains as your hair begins to grow back", feedback: "In captivity, something in you doesn't fully give up; deep down, you're still someone set apart for a purpose." },
+        { label: "Recognize that you lost your strength by giving up something you should have protected", feedback: "In the darkness of prison, you reflect on how you revealed, bit by bit, something sacred that shouldn't have been bargained away by pressure or misplaced love.", path: "confidence" },
+        { label: "Hold on to what little faith remains as your hair begins to grow back", feedback: "In captivity, something in you doesn't fully give up; deep down, you're still someone set apart for a purpose.", path: "struggle" },
       ],
     }],
     ending: "At a Philistine celebration, they bring you to their god's temple to mock you. You ask God for strength one last time, push the central pillars, and the temple collapses, defeating more enemies in your death than in your entire life.",
     reflection: "Samson's story shows that an extraordinary gift doesn't protect from bad decisions, but also that God's grace can offer one last chance even after repeated failure.",
+    endings: {
+      confidence: {
+        ending: "You clearly recognize how you lost your strength by giving up, bit by bit, something you should have protected. At a Philistine celebration, they bring you to their god's temple to mock you. You ask God for strength one last time, push the central pillars, and the temple collapses, defeating more enemies in your death than in your entire life.",
+        reflection: "Your version of Samson didn't hide from his own responsibility in the fall. Honestly recognizing how we got to a broken place can, paradoxically, be the first step toward one last chance.",
+      },
+      struggle: {
+        ending: "You hold on to what little faith remains as your hair begins to grow back, not fully giving up despite your captivity. At a Philistine celebration, they bring you to their god's temple to mock you. You ask God for strength one last time, push the central pillars, and the temple collapses, defeating more enemies in your death than in your entire life.",
+        reflection: "Your version of Samson didn't let total defeat extinguish the purpose he'd been set apart for. Sometimes an ember of faith remains even after losing almost everything — and that ember can be enough for one last meaningful act.",
+      },
+    },
   },
   {
     id: "ruth",
@@ -2731,12 +2901,22 @@ const EXPERIENCES_EN = [
     scenes: [{
       text: "Your sister-in-law Orpah says goodbye in tears and returns home. Naomi insists, 'go back with your sister-in-law.'",
       choices: [
-        { label: "Declare your complete loyalty: 'where you go I will go... your people will be my people and your God my God'", feedback: "You cling to Naomi and reject the easier option of returning to your familiar land, choosing an uncertain future by her side instead." },
-        { label: "Weigh the safety of your homeland against the unknown of Bethlehem", feedback: "You know you'd have more security in your own land, but the bond with Naomi and what you've come to believe about her God outweighs the comfort." },
+        { label: "Declare your complete loyalty: 'where you go I will go... your people will be my people and your God my God'", feedback: "You cling to Naomi and reject the easier option of returning to your familiar land, choosing an uncertain future by her side instead.", path: "confidence" },
+        { label: "Weigh the safety of your homeland against the unknown of Bethlehem", feedback: "You know you'd have more security in your own land, but the bond with Naomi and what you've come to believe about her God outweighs the comfort.", path: "struggle" },
       ],
     }],
     ending: "You arrive in Bethlehem with Naomi, work gleaning in the fields, and end up marrying Boaz, a kinsman-redeemer. From your descendants will come King David, and centuries later, Jesus himself.",
     reflection: "Ruth chose loyalty and uncertainty over the comfort of the familiar, and that decision connected her to the greatest story of all.",
+    endings: {
+      confidence: {
+        ending: "You declare your complete loyalty without hesitation: 'where you go I will go... your people will be my people and your God my God,' immediately rejecting the easier option of going home. You arrive in Bethlehem with Naomi, work gleaning in the fields, and end up marrying Boaz, a kinsman-redeemer. From your descendants will come King David, and centuries later, Jesus himself.",
+        reflection: "Your version of Ruth didn't need to weigh the options for long: she decided once, and completely. Some loyalties are better declared all at once than halfway.",
+      },
+      struggle: {
+        ending: "You weigh the safety of your homeland against the unknown of Bethlehem, knowing you'd have more security in your own land — but the bond with Naomi outweighs the comfort. You arrive in Bethlehem with Naomi, work gleaning in the fields, and end up marrying Boaz, a kinsman-redeemer. From your descendants will come King David, and centuries later, Jesus himself.",
+        reflection: "Your version of Ruth honestly weighed what she was giving up before deciding to stay. A loyalty that's been weighed and consciously chosen is no less real than one declared without a second thought.",
+      },
+    },
   },
   {
     id: "naomi",
@@ -2749,12 +2929,22 @@ const EXPERIENCES_EN = [
     scenes: [{
       text: "Arriving in Bethlehem, the women of the town barely recognize you. You tell them, 'don't call me Naomi (meaning pleasant); call me Mara (bitter), because the Almighty has made my life very bitter.'",
       choices: [
-        { label: "Let Ruth stay with you and help you, even though your heart is broken", feedback: "You let Ruth work for both of you, without pushing her away, even in the middle of your own grief and hopelessness." },
-        { label: "Guide Ruth with the wisdom you still have, despite your own bitterness", feedback: "Though you feel empty, you advise Ruth on how to approach Boaz, using what you know of your people and their customs." },
+        { label: "Let Ruth stay with you and help you, even though your heart is broken", feedback: "You let Ruth work for both of you, without pushing her away, even in the middle of your own grief and hopelessness.", path: "confidence" },
+        { label: "Guide Ruth with the wisdom you still have, despite your own bitterness", feedback: "Though you feel empty, you advise Ruth on how to approach Boaz, using what you know of your people and their customs.", path: "struggle" },
       ],
     }],
     ending: "Ruth marries Boaz and they have a son, Obed. The women of the town tell you, 'Naomi has a son,' because you care for him as your own. Your story of emptiness ends in a restored family — the one that would lead to David's line.",
     reflection: "Naomi's bitterness wasn't the end of her story: another person's loyalty helped turn her emptiness into a new fullness.",
+    endings: {
+      confidence: {
+        ending: "You let Ruth stay with you and help you, without pushing her away, even in the middle of your own grief and hopelessness. Ruth marries Boaz and they have a son, Obed. The women of the town tell you, 'Naomi has a son,' because you care for him as your own. Your story of emptiness ends in a restored family — the one that would lead to David's line.",
+        reflection: "Your version of Naomi let someone else accompany her in the pain, instead of shutting down completely. Sometimes healing begins simply by letting yourself be helped.",
+      },
+      struggle: {
+        ending: "You advise Ruth with the wisdom you still have on how to approach Boaz, even while feeling empty inside. Ruth marries Boaz and they have a son, Obed. The women of the town tell you, 'Naomi has a son,' because you care for him as your own. Your story of emptiness ends in a restored family — the one that would lead to David's line.",
+        reflection: "Your version of Naomi kept giving from the little she had left, even in the middle of her own bitterness. Sometimes serving someone else amid your own pain is what opens the door to healing.",
+      },
+    },
   },
   {
     id: "boaz",
@@ -2767,12 +2957,22 @@ const EXPERIENCES_EN = [
     scenes: [{
       text: "You ask about her and learn she is Ruth, the one who has faithfully cared for Naomi. You have the chance to treat her like any other foreign gleaner, or as something more.",
       choices: [
-        { label: "Order your workers to deliberately drop extra grain for her", feedback: "You tell Ruth she can stay in your fields, and secretly instruct your reapers to leave more grain than usual in her path." },
-        { label: "Publicly honor her loyalty to Naomi in front of the other workers", feedback: "You tell her in front of everyone, 'I've been told all about what you have done for your mother-in-law.' You honor her openly for her character." },
+        { label: "Order your workers to deliberately drop extra grain for her", feedback: "You tell Ruth she can stay in your fields, and secretly instruct your reapers to leave more grain than usual in her path.", path: "confidence" },
+        { label: "Publicly honor her loyalty to Naomi in front of the other workers", feedback: "You tell her in front of everyone, 'I've been told all about what you have done for your mother-in-law.' You honor her openly for her character.", path: "struggle" },
       ],
     }],
     ending: "Boaz fulfills the role of kinsman-redeemer, marries Ruth, and together they have Obed, King David's grandfather — forever joining a Moabite foreigner to Israel's royal line.",
     reflection: "Boaz used his position and influence not for his own benefit, but to protect and honor someone vulnerable.",
+    endings: {
+      confidence: {
+        ending: "You order your workers to deliberately drop extra grain for her, in secret, without her or anyone else noticing right away. Boaz fulfills the role of kinsman-redeemer, marries Ruth, and together they have Obed, King David's grandfather — forever joining a Moabite foreigner to Israel's royal line.",
+        reflection: "Your version of Boaz chose to bless Ruth without needing anyone to know. Generosity that doesn't seek to be seen is often the most genuine kind.",
+      },
+      struggle: {
+        ending: "You publicly honor her loyalty to Naomi in front of the other workers: 'I've been told all about what you have done for your mother-in-law.' Boaz fulfills the role of kinsman-redeemer, marries Ruth, and together they have Obed, King David's grandfather — forever joining a Moabite foreigner to Israel's royal line.",
+        reflection: "Your version of Boaz chose to publicly honor someone others may have viewed with suspicion for being a foreigner. Sometimes protecting someone vulnerable means naming their worth in front of everyone, not only in private.",
+      },
+    },
   },
 
   // ---- Era: The united kingdom (new) ----
