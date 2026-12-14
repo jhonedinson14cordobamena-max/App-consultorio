@@ -34,27 +34,37 @@ const EXPERIENCES_ES = [
       {
         text: "Llevas meses construyendo bajo el sol. Tus vecinos pasan cada día y se burlan: '¿Un barco, en medio de la tierra seca?' Nunca ha llovido así antes.",
         choices: [
-          { label: "Seguir construyendo exactamente como Dios te indicó", feedback: "Decides confiar en la palabra de Dios más que en la opinión de la gente. Sigues clavando tabla tras tabla, codo a codo, sin atajos." },
-          { label: "Sentir la tentación de simplificar el diseño para terminar antes", feedback: "Dudas un momento... pero recuerdas que Dios fue específico por una razón. Vuelves a las medidas exactas, aunque tome más tiempo." },
+          { label: "Seguir construyendo exactamente como Dios te indicó", feedback: "Decides confiar en la palabra de Dios más que en la opinión de la gente. Sigues clavando tabla tras tabla, codo a codo, sin atajos.", path: "confidence" },
+          { label: "Sentir la tentación de simplificar el diseño para terminar antes", feedback: "Dudas un momento... pero recuerdas que Dios fue específico por una razón. Vuelves a las medidas exactas, aunque tome más tiempo.", path: "struggle" },
         ],
       },
       {
         text: "El arca está terminada. De pronto, animales de toda clase comienzan a llegar por su cuenta, en parejas —y siete de los limpios—, como si algo los guiara. Entras con tu familia, y Dios mismo cierra la puerta detrás de ti.",
         choices: [
-          { label: "Sentir paz, confiando en que Dios cerró la puerta por tu protección", feedback: "Un silencio extraño llena el arca. No fuiste tú quien cerró la puerta: fue Dios. Eso te da una calma que no depende de lo que veas afuera." },
-          { label: "Sentir miedo al escuchar la puerta sellarse, sin poder salir", feedback: "El miedo es humano y real. Pero mientras escuchas la lluvia empezar a caer, entiendes que esa misma puerta cerrada es lo que los mantiene a salvo." },
+          { label: "Sentir paz, confiando en que Dios cerró la puerta por tu protección", feedback: "Un silencio extraño llena el arca. No fuiste tú quien cerró la puerta: fue Dios. Eso te da una calma que no depende de lo que veas afuera.", path: "confidence" },
+          { label: "Sentir miedo al escuchar la puerta sellarse, sin poder salir", feedback: "El miedo es humano y real. Pero mientras escuchas la lluvia empezar a caer, entiendes que esa misma puerta cerrada es lo que los mantiene a salvo.", path: "struggle" },
         ],
       },
       {
         text: "Llueve 40 días y 40 noches. El agua cubre hasta las montañas más altas. Durante meses no ves nada más que agua desde la única ventana del arca.",
         choices: [
-          { label: "Esperar con paciencia, confiando en la promesa de Dios", feedback: "Envías una paloma, y después de días, regresa con una rama de olivo en el pico: la señal de que el agua está bajando." },
-          { label: "Desesperar por no ver tierra durante tanto tiempo", feedback: "Es agotador esperar sin ver el final. Pero sigues confiando, y finalmente sientes que el arca deja de moverse: ha tocado tierra, en las montañas de Ararat." },
+          { label: "Esperar con paciencia, confiando en la promesa de Dios", feedback: "Envías una paloma, y después de días, regresa con una rama de olivo en el pico: la señal de que el agua está bajando.", path: "confidence" },
+          { label: "Desesperar por no ver tierra durante tanto tiempo", feedback: "Es agotador esperar sin ver el final. Pero sigues confiando, y finalmente sientes que el arca deja de moverse: ha tocado tierra, en las montañas de Ararat.", path: "struggle" },
         ],
       },
     ],
     ending: "Cuando la tierra se seca, sales del arca con tu familia y todos los animales. Dios pone un arcoíris en el cielo como señal de su pacto: nunca más destruirá la tierra con un diluvio.",
     reflection: "Como Noé, a veces obedecer instrucciones específicas de Dios parece exagerado ante los ojos de los demás — pero la fidelidad en lo pequeño y preciso es lo que sostiene cuando llega la tormenta.",
+    endings: {
+      confidence: {
+        ending: "Cuando la tierra se seca, sales del arca con tu familia y todos los animales. No dudaste del plan de Dios ni una vez: construiste, entraste y esperaste con una confianza firme. Dios pone un arcoíris en el cielo como señal de su pacto: nunca más destruirá la tierra con un diluvio.",
+        reflection: "Tu versión de Noé confió sin titubear. Eso no te hace mejor que quien duda — te recuerda que la fe firme también es un camino real, y que Dios honra la obediencia sostenida incluso cuando nadie más la entiende.",
+      },
+      struggle: {
+        ending: "Cuando la tierra se seca, sales del arca con tu familia y todos los animales. No todo el camino fue fácil: hubo tentación de simplificar, miedo al sellarse la puerta, desesperación por no ver tierra. Aun así, seguiste obedeciendo paso a paso. Dios pone un arcoíris en el cielo como señal de su pacto: nunca más destruirá la tierra con un diluvio.",
+        reflection: "Tu versión de Noé no tuvo una fe sin grietas — tuvo miedo, dudas, cansancio. Y aun así terminó el arca. La Biblia no exige una fe perfecta: exige una fe que sigue caminando incluso con miedo.",
+      },
+    },
   },
   {
     id: "abraham-isaac",
@@ -68,27 +78,37 @@ const EXPERIENCES_ES = [
       {
         text: "Te levantas de madrugada, preparas la leña, y emprendes un viaje de tres días junto a Isaac, sin decirle a nadie el verdadero propósito.",
         choices: [
-          { label: "Confiar en que Dios cumplirá su promesa de algún modo, aunque no entiendas cómo", feedback: "Recuerdas que Dios prometió que de Isaac vendría una gran nación. No sabes cómo se resolverá esto, pero decides obedecer confiando en el carácter de Dios." },
-          { label: "Cargar en silencio con la angustia de no entender la orden", feedback: "El camino es largo y pesado. No tienes todas las respuestas, pero sigues caminando, un paso a la vez, hacia el monte." },
+          { label: "Confiar en que Dios cumplirá su promesa de algún modo, aunque no entiendas cómo", feedback: "Recuerdas que Dios prometió que de Isaac vendría una gran nación. No sabes cómo se resolverá esto, pero decides obedecer confiando en el carácter de Dios.", path: "confidence" },
+          { label: "Cargar en silencio con la angustia de no entender la orden", feedback: "El camino es largo y pesado. No tienes todas las respuestas, pero sigues caminando, un paso a la vez, hacia el monte.", path: "struggle" },
         ],
       },
       {
         text: "Isaac te pregunta: 'Padre, aquí está el fuego y la leña, pero ¿dónde está el cordero para el sacrificio?'",
         choices: [
-          { label: "Responder con fe: 'Dios proveerá el cordero, hijo mío'", feedback: "No es una evasiva: es una convicción. Aunque no ves todavía cómo, declaras en voz alta tu confianza en que Dios proveerá." },
-          { label: "Sentir el peso de la pregunta sin saber bien qué responder", feedback: "Tragas saliva antes de responder. Aun con el nudo en la garganta, le dices a Isaac que Dios proveerá — y sigues caminando." },
+          { label: "Responder con fe: 'Dios proveerá el cordero, hijo mío'", feedback: "No es una evasiva: es una convicción. Aunque no ves todavía cómo, declaras en voz alta tu confianza en que Dios proveerá.", path: "confidence" },
+          { label: "Sentir el peso de la pregunta sin saber bien qué responder", feedback: "Tragas saliva antes de responder. Aun con el nudo en la garganta, le dices a Isaac que Dios proveerá — y sigues caminando.", path: "struggle" },
         ],
       },
       {
         text: "Llegas al lugar, construyes el altar, atas a Isaac sobre la leña, y levantas el cuchillo.",
         choices: [
-          { label: "Obedecer hasta el último instante, confiando en Dios por completo", feedback: "En el momento exacto, un ángel del Señor te llama desde el cielo: '¡Abraham, Abraham! No pongas tu mano sobre el muchacho'." },
-          { label: "Dudar en ese último segundo, con el corazón destrozado", feedback: "Tu mano tiembla. Justo entonces, la voz del ángel del Señor detiene todo: 'No pongas tu mano sobre el muchacho'." },
+          { label: "Obedecer hasta el último instante, confiando en Dios por completo", feedback: "En el momento exacto, un ángel del Señor te llama desde el cielo: '¡Abraham, Abraham! No pongas tu mano sobre el muchacho'.", path: "confidence" },
+          { label: "Dudar en ese último segundo, con el corazón destrozado", feedback: "Tu mano tiembla. Justo entonces, la voz del ángel del Señor detiene todo: 'No pongas tu mano sobre el muchacho'.", path: "struggle" },
         ],
       },
     ],
     ending: "Levantas la vista y ves un carnero atrapado por los cuernos en un matorral. Lo ofreces en lugar de Isaac. Llamas a ese lugar 'el Señor proveerá'. Dios confirma su pacto contigo: tu descendencia será tan numerosa como las estrellas.",
     reflection: "La obediencia de Abraham no fue ciega: fue confianza construida a lo largo de años de conocer el carácter de Dios. La prueba más difícil reveló que Dios provee incluso cuando el camino parece no tener salida.",
+    endings: {
+      confidence: {
+        ending: "Levantas la vista y ves un carnero atrapado por los cuernos en un matorral. Nunca soltaste la confianza en que Dios proveería, ni siquiera con el cuchillo en la mano. Lo ofreces en lugar de Isaac. Llamas a ese lugar 'el Señor proveerá'. Dios confirma su pacto contigo: tu descendencia será tan numerosa como las estrellas.",
+        reflection: "Tu versión de Abraham sostuvo la confianza de principio a fin. Esa clase de fe no nace de la nada: se construye durante años de conocer el carácter de Dios antes de que llegue la prueba más difícil.",
+      },
+      struggle: {
+        ending: "Levantas la vista y ves un carnero atrapado por los cuernos en un matorral. El camino estuvo lleno de angustia silenciosa y un último segundo de duda con el corazón destrozado — pero obedeciste hasta el final. Lo ofreces en lugar de Isaac. Llamas a ese lugar 'el Señor proveerá'. Dios confirma su pacto contigo: tu descendencia será tan numerosa como las estrellas.",
+        reflection: "Tu versión de Abraham obedeció con el corazón temblando, no sin él. La obediencia que más cuesta no es la que se siente fácil, sino la que se sostiene aunque todo en ti quiera detenerse.",
+      },
+    },
   },
   {
     id: "moses-red-sea",
@@ -102,27 +122,37 @@ const EXPERIENCES_ES = [
       {
         text: "El pueblo te grita, aterrado: '¿No había sepulcros en Egipto, que nos trajiste a morir al desierto?' El pánico se extiende rápidamente entre miles de personas.",
         choices: [
-          { label: "Responder con calma: 'No temáis; el Señor peleará por vosotros'", feedback: "Alzas la voz sobre el caos: 'Estad quietos, y ved la salvación que el Señor os dará hoy.' No tienes un plan humano, pero tienes una promesa." },
-          { label: "Sentir tú mismo el peso del miedo del pueblo antes de responder", feedback: "Por un instante, el miedo también te toca a ti. Pero clamas a Dios, y una certeza mayor que el miedo se abre paso en tu pecho." },
+          { label: "Responder con calma: 'No temáis; el Señor peleará por vosotros'", feedback: "Alzas la voz sobre el caos: 'Estad quietos, y ved la salvación que el Señor os dará hoy.' No tienes un plan humano, pero tienes una promesa.", path: "confidence" },
+          { label: "Sentir tú mismo el peso del miedo del pueblo antes de responder", feedback: "Por un instante, el miedo también te toca a ti. Pero clamas a Dios, y una certeza mayor que el miedo se abre paso en tu pecho.", path: "struggle" },
         ],
       },
       {
         text: "Dios te dice: 'Extiende tu mano sobre el mar'. Una columna de nube y fuego se mueve para ponerse entre Israel y el ejército egipcio.",
         choices: [
-          { label: "Extender la vara con obediencia inmediata", feedback: "Levantas tu vara sobre el mar. Un fuerte viento del oriente sopla toda la noche, y las aguas comienzan a dividirse ante tus ojos." },
-          { label: "Dudar un instante ante lo imposible del acto", feedback: "Es un gesto que no tiene lógica humana: levantar una vara ante un mar. Aun así, obedeces, y el mar mismo responde." },
+          { label: "Extender la vara con obediencia inmediata", feedback: "Levantas tu vara sobre el mar. Un fuerte viento del oriente sopla toda la noche, y las aguas comienzan a dividirse ante tus ojos.", path: "confidence" },
+          { label: "Dudar un instante ante lo imposible del acto", feedback: "Es un gesto que no tiene lógica humana: levantar una vara ante un mar. Aun así, obedeces, y el mar mismo responde.", path: "struggle" },
         ],
       },
       {
         text: "El pueblo camina por tierra seca, con muros de agua a ambos lados. El ejército egipcio los sigue dentro del mar abierto.",
         choices: [
-          { label: "Extender tu mano de nuevo cuando Dios te lo indica, para que el mar regrese", feedback: "Cuando el último israelita cruza, extiendes tu mano una vez más. El mar vuelve a su lugar sobre el ejército que los perseguía." },
-          { label: "Mirar atrás con asombro mientras cruzan, sin saber aún cómo terminará", feedback: "Miras el agua sostenida como paredes invisibles y no puedes evitar el asombro. Cuando todos han cruzado, obedeces la última instrucción de Dios." },
+          { label: "Extender tu mano de nuevo cuando Dios te lo indica, para que el mar regrese", feedback: "Cuando el último israelita cruza, extiendes tu mano una vez más. El mar vuelve a su lugar sobre el ejército que los perseguía.", path: "confidence" },
+          { label: "Mirar atrás con asombro mientras cruzan, sin saber aún cómo terminará", feedback: "Miras el agua sostenida como paredes invisibles y no puedes evitar el asombro. Cuando todos han cruzado, obedeces la última instrucción de Dios.", path: "struggle" },
         ],
       },
     ],
     ending: "El mar regresa a su cauce y cubre a todo el ejército egipcio. Israel ve la salvación de Dios ese día. Miriam toma un pandero y todas las mujeres cantan y bailan de alegría en la orilla.",
     reflection: "Entre el miedo del pueblo y el ejército que se acercaba, Moisés no tenía una salida humana — solo la obediencia de extender la mano cuando Dios lo pidió. A veces la liberación llega justo en el punto donde ya no hay más opciones propias.",
+    endings: {
+      confidence: {
+        ending: "El mar regresa a su cauce y cubre a todo el ejército egipcio. Hablaste con calma al pueblo aterrado y extendiste la vara sin vacilar cuando Dios te lo pidió. Israel ve la salvación de Dios ese día. Miriam toma un pandero y todas las mujeres cantan y bailan de alegría en la orilla.",
+        reflection: "Tu versión de Moisés lideró con una calma que no era indiferencia, sino certeza en la promesa de Dios en medio del caos de miles de personas aterradas.",
+      },
+      struggle: {
+        ending: "El mar regresa a su cauce y cubre a todo el ejército egipcio. El miedo del pueblo te tocó a ti también, y dudaste frente a lo imposible de levantar una vara ante un mar — pero obedeciste de todas formas. Israel ve la salvación de Dios ese día. Miriam toma un pandero y todas las mujeres cantan y bailan de alegría en la orilla.",
+        reflection: "Tu versión de Moisés no fue inmune al miedo del pueblo que lideraba. Liderar con fe no significa no sentir el peso de la situación — significa obedecer incluso sintiéndolo.",
+      },
+    },
   },
   {
     id: "david-goliath",
@@ -136,27 +166,37 @@ const EXPERIENCES_ES = [
       {
         text: "Escuchas a Goliat gritar sus insultos contra el Dios de Israel por cuadragésima vez. Nadie en el ejército se atreve a responder. Sientes algo que los soldados experimentados no sienten.",
         choices: [
-          { label: "Indignarte: '¿Quién es este filisteo incircunciso para desafiar al Dios viviente?'", feedback: "No es arrogancia: es que ves el problema desde otro ángulo. No es Israel contra Goliat; es Goliat contra el Dios viviente." },
-          { label: "Sentir miedo al ver al gigante, pero decidir hablar de todas formas", feedback: "El miedo es real —Goliat impone—, pero decides que el temor no tendrá la última palabra. Vas a hablar con el rey Saúl." },
+          { label: "Indignarte: '¿Quién es este filisteo incircunciso para desafiar al Dios viviente?'", feedback: "No es arrogancia: es que ves el problema desde otro ángulo. No es Israel contra Goliat; es Goliat contra el Dios viviente.", path: "confidence" },
+          { label: "Sentir miedo al ver al gigante, pero decidir hablar de todas formas", feedback: "El miedo es real —Goliat impone—, pero decides que el temor no tendrá la última palabra. Vas a hablar con el rey Saúl.", path: "struggle" },
         ],
       },
       {
         text: "El rey Saúl te ofrece su propia armadura: casco de bronce, cota de malla, espada. Te la pones, das unos pasos... y casi no puedes moverte.",
         choices: [
-          { label: "Quitarte la armadura y confiar en lo que ya conoces: tu honda", feedback: "'No puedo andar con esto, porque nunca lo practiqué', le dices al rey. Te quitas la armadura ajena y tomas tu cayado, tu honda y cinco piedras lisas del arroyo." },
-          { label: "Dudar si rechazar la armadura del rey es una falta de respeto", feedback: "Por un momento te preocupa lo que pensará Saúl. Pero sabes que pelear con herramientas ajenas, que no conoces, sería más peligroso que confiar en lo tuyo." },
+          { label: "Quitarte la armadura y confiar en lo que ya conoces: tu honda", feedback: "'No puedo andar con esto, porque nunca lo practiqué', le dices al rey. Te quitas la armadura ajena y tomas tu cayado, tu honda y cinco piedras lisas del arroyo.", path: "confidence" },
+          { label: "Dudar si rechazar la armadura del rey es una falta de respeto", feedback: "Por un momento te preocupa lo que pensará Saúl. Pero sabes que pelear con herramientas ajenas, que no conoces, sería más peligroso que confiar en lo tuyo.", path: "struggle" },
         ],
       },
       {
         text: "Goliat te ve acercarte y se burla: eres solo un muchacho con un cayado. Avanza hacia ti armado con espada, lanza y jabalina.",
         choices: [
-          { label: "Correr hacia él con confianza: 'Tú vienes con espada, yo vengo en el nombre del Señor'", feedback: "Corres hacia la línea de batalla, sacas una piedra de tu bolsa, la pones en la honda, y la lanzas con toda tu fuerza y precisión." },
-          { label: "Sentir el peso del momento pero avanzar de todas formas", feedback: "El corazón te late fuerte, pero tus manos ya conocen este movimiento de mil tardes pastoreando. Lanzas la piedra sin dudar." },
+          { label: "Correr hacia él con confianza: 'Tú vienes con espada, yo vengo en el nombre del Señor'", feedback: "Corres hacia la línea de batalla, sacas una piedra de tu bolsa, la pones en la honda, y la lanzas con toda tu fuerza y precisión.", path: "confidence" },
+          { label: "Sentir el peso del momento pero avanzar de todas formas", feedback: "El corazón te late fuerte, pero tus manos ya conocen este movimiento de mil tardes pastoreando. Lanzas la piedra sin dudar.", path: "struggle" },
         ],
       },
     ],
     ending: "La piedra golpea a Goliat justo en la frente, y el gigante cae al suelo. Corres, tomas su propia espada, y el ejército filisteo huye al ver caído a su campeón. Israel obtiene una gran victoria ese día.",
     reflection: "David no venció con una armadura prestada ni fingiendo ser alguien más grande: venció con lo que ya conocía, puesto al servicio de una confianza que iba más allá de su propio tamaño.",
+    endings: {
+      confidence: {
+        ending: "La piedra golpea a Goliat justo en la frente, y el gigante cae al suelo. Nunca sentiste que el tamaño del gigante fuera mayor que tu confianza en Dios. Corres, tomas su propia espada, y el ejército filisteo huye al ver caído a su campeón. Israel obtiene una gran victoria ese día.",
+        reflection: "Tu versión de David vio el problema desde la perspectiva correcta desde el primer momento: no era tu tamaño contra el de Goliat, era Dios contra un hombre que lo había desafiado.",
+      },
+      struggle: {
+        ending: "La piedra golpea a Goliat justo en la frente, y el gigante cae al suelo. Sentiste el miedo real frente a un gigante de casi tres metros, y avanzaste con el corazón latiendo con fuerza de todos modos. Corres, tomas su propia espada, y el ejército filisteo huye al ver caído a su campeón. Israel obtiene una gran victoria ese día.",
+        reflection: "Tu versión de David sintió miedo y avanzó igual. El valor no es la ausencia de miedo: es decidir que el miedo no tendrá la última palabra sobre lo que haces.",
+      },
+    },
   },
   {
     id: "daniel-lions",
@@ -170,27 +210,37 @@ const EXPERIENCES_ES = [
       {
         text: "Te enteras del decreto recién firmado. Sabes exactamente lo que implica seguir orando junto a tu ventana abierta hacia Jerusalén, como haces tres veces al día desde hace años.",
         choices: [
-          { label: "Seguir orando exactamente como siempre, con la ventana abierta, sin esconderte", feedback: "No cambias nada de tu rutina de oración. No es un acto de provocación: es sencillamente quién eres, decreto o no decreto." },
-          { label: "Considerar por un momento orar en privado para evitar el riesgo", feedback: "Por un instante piensas en lo razonable que sería orar en secreto. Pero decides que ocultar tu fe por miedo sería entregarle al decreto algo que no le corresponde." },
+          { label: "Seguir orando exactamente como siempre, con la ventana abierta, sin esconderte", feedback: "No cambias nada de tu rutina de oración. No es un acto de provocación: es sencillamente quién eres, decreto o no decreto.", path: "confidence" },
+          { label: "Considerar por un momento orar en privado para evitar el riesgo", feedback: "Por un instante piensas en lo razonable que sería orar en secreto. Pero decides que ocultar tu fe por miedo sería entregarle al decreto algo que no le corresponde.", path: "struggle" },
         ],
       },
       {
         text: "Tus rivales te sorprenden orando y corren a acusarte ante el rey Darío. El rey, angustiado, se da cuenta de que fue manipulado, pero la ley del reino no puede revocarse.",
         choices: [
-          { label: "Mantener la calma y la confianza mientras te llevan al foso", feedback: "No hay pánico en ti. Sabes en quién has confiado durante toda tu vida, y esa confianza no depende de lo que pase esa noche." },
-          { label: "Sentir la gravedad del momento mientras sellan la piedra sobre el foso", feedback: "Escuchas la piedra sellarse sobre el foso y el peso de la situación es real. Aun así, tu confianza no se basa en escapar del peligro, sino en Dios mismo." },
+          { label: "Mantener la calma y la confianza mientras te llevan al foso", feedback: "No hay pánico en ti. Sabes en quién has confiado durante toda tu vida, y esa confianza no depende de lo que pase esa noche.", path: "confidence" },
+          { label: "Sentir la gravedad del momento mientras sellan la piedra sobre el foso", feedback: "Escuchas la piedra sellarse sobre el foso y el peso de la situación es real. Aun así, tu confianza no se basa en escapar del peligro, sino en Dios mismo.", path: "struggle" },
         ],
       },
       {
         text: "Pasas la noche entera en el foso, rodeado de leones hambrientos.",
         choices: [
-          { label: "Confiar en que Dios puede cerrar la boca de los leones, como ya lo ha hecho antes con otros", feedback: "Los leones están ahí, pero no se acercan a ti. Pasas la noche en una calma que no tiene explicación humana." },
-          { label: "Vivir esa noche como la más larga de tu vida, sosteniéndote en la oración", feedback: "Cada hora se siente eterna. Pero sigues orando, igual que siempre lo has hecho, y amaneces con vida." },
+          { label: "Confiar en que Dios puede cerrar la boca de los leones, como ya lo ha hecho antes con otros", feedback: "Los leones están ahí, pero no se acercan a ti. Pasas la noche en una calma que no tiene explicación humana.", path: "confidence" },
+          { label: "Vivir esa noche como la más larga de tu vida, sosteniéndote en la oración", feedback: "Cada hora se siente eterna. Pero sigues orando, igual que siempre lo has hecho, y amaneces con vida.", path: "struggle" },
         ],
       },
     ],
     ending: "Al amanecer, el rey corre al foso y grita angustiado preguntando si tu Dios te ha librado. Respondes: 'Mi Dios envió su ángel, y cerró la boca de los leones.' No tienes ni un rasguño. El rey Darío ordena que todos en el reino teman al Dios de Daniel.",
     reflection: "Daniel no cambió su rutina de fe por miedo a un decreto humano — y esa constancia silenciosa, sostenida durante años antes de esa noche, fue lo que lo sostuvo cuando llegó la prueba más grande.",
+    endings: {
+      confidence: {
+        ending: "Al amanecer, el rey corre al foso y grita angustiado preguntando si tu Dios te ha librado. Nunca dejaste tu rutina de oración ni sentiste que el decreto mereciera ese poder sobre ti. Respondes: 'Mi Dios envió su ángel, y cerró la boca de los leones.' No tienes ni un rasguño.",
+        reflection: "Tu versión de Daniel no vaciló ni un instante frente al decreto. Esa clase de integridad firme se construye antes de la crisis, no durante ella.",
+      },
+      struggle: {
+        ending: "Al amanecer, el rey corre al foso y grita angustiado preguntando si tu Dios te ha librado. Consideraste por un momento orar en secreto, y la noche en el foso se sintió interminable — pero tu fe, aunque puesta a prueba, no se quebró. Respondes: 'Mi Dios envió su ángel, y cerró la boca de los leones.' No tienes ni un rasguño.",
+        reflection: "Tu versión de Daniel sintió la tentación de esconder su fe y el peso real del peligro. Y aun así no cedió. La fidelidad que más vale no es la que nunca es tentada, sino la que elige lo correcto estando tentada.",
+      },
+    },
   },
   {
     id: "jonah",
@@ -204,27 +254,37 @@ const EXPERIENCES_ES = [
       {
         text: "En lugar de ir a Nínive, compras un pasaje en un barco hacia Tarsis, en la dirección exactamente opuesta.",
         choices: [
-          { label: "Huir de todas formas, aunque sabes que no puedes escapar de Dios", feedback: "Sabes, en el fondo, que esto no tiene sentido — pero el resentimiento habla más fuerte que la razón en este momento, y subes al barco." },
-          { label: "Sentir el peso de la desobediencia mientras te alejas del puerto", feedback: "Mientras el barco se aleja, sientes que algo no está bien. Pero decides seguir de todos modos, tratando de acallar esa inquietud." },
+          { label: "Huir de todas formas, aunque sabes que no puedes escapar de Dios", feedback: "Sabes, en el fondo, que esto no tiene sentido — pero el resentimiento habla más fuerte que la razón en este momento, y subes al barco.", path: "confidence" },
+          { label: "Sentir el peso de la desobediencia mientras te alejas del puerto", feedback: "Mientras el barco se aleja, sientes que algo no está bien. Pero decides seguir de todos modos, tratando de acallar esa inquietud.", path: "struggle" },
         ],
       },
       {
         text: "Una tormenta violenta golpea el barco. Los marineros, aterrados, echan suertes para saber quién causó esta desgracia — y caen sobre ti.",
         choices: [
-          { label: "Confesar la verdad: 'Soy yo quien huye del Dios que hizo el mar y la tierra seca'", feedback: "Les dices toda la verdad, sin excusas. Y les pides que te arrojen al mar para que la tormenta se calme, para no arriesgar sus vidas." },
-          { label: "Dudar antes de confesar, sabiendo lo que probablemente pedirán que hagan contigo", feedback: "Te cuesta admitirlo, pero terminas contando la verdad completa. Sabes lo que viene después, y aun así lo aceptas." },
+          { label: "Confesar la verdad: 'Soy yo quien huye del Dios que hizo el mar y la tierra seca'", feedback: "Les dices toda la verdad, sin excusas. Y les pides que te arrojen al mar para que la tormenta se calme, para no arriesgar sus vidas.", path: "confidence" },
+          { label: "Dudar antes de confesar, sabiendo lo que probablemente pedirán que hagan contigo", feedback: "Te cuesta admitirlo, pero terminas contando la verdad completa. Sabes lo que viene después, y aun así lo aceptas.", path: "struggle" },
         ],
       },
       {
         text: "Te arrojan al mar. La tormenta se calma al instante. Pero en vez de ahogarte, un gran pez te traga, y pasas tres días y tres noches en su interior.",
         choices: [
-          { label: "Orar desde el fondo del mar, reconociendo la misericordia de Dios incluso en el castigo", feedback: "Desde el vientre del pez, oras. Reconoces que huiste, pero también que la salvación pertenece al Señor." },
-          { label: "Pasar esos tres días reflexionando en silencio antes de poder orar", feedback: "Al principio el shock es total. Pero con el paso de las horas en la oscuridad, terminas clamando a Dios desde ese lugar imposible." },
+          { label: "Orar desde el fondo del mar, reconociendo la misericordia de Dios incluso en el castigo", feedback: "Desde el vientre del pez, oras. Reconoces que huiste, pero también que la salvación pertenece al Señor.", path: "confidence" },
+          { label: "Pasar esos tres días reflexionando en silencio antes de poder orar", feedback: "Al principio el shock es total. Pero con el paso de las horas en la oscuridad, terminas clamando a Dios desde ese lugar imposible.", path: "struggle" },
         ],
       },
     ],
     ending: "El pez te vomita en tierra firme. Esta vez vas a Nínive y predicas el mensaje. Toda la ciudad se arrepiente, desde el rey hasta el último ciudadano, y Dios decide no destruirla. Te enojas por la misericordia de Dios hacia tus enemigos, y Dios te pregunta con paciencia: '¿Haces bien en enojarte tanto?'",
     reflection: "Jonás obedeció al final, pero seguía luchando por dentro con la idea de que Dios pudiera tener misericordia de quienes él consideraba indignos de ella — un recordatorio de que la obediencia externa no siempre resuelve de inmediato las luchas del corazón.",
+    endings: {
+      confidence: {
+        ending: "El pez te vomita en tierra firme. Esta vez vas a Nínive sin más rodeos y predicas el mensaje completo. Toda la ciudad se arrepiente, desde el rey hasta el último ciudadano, y Dios decide no destruirla. Aun así te enojas por la misericordia de Dios hacia tus enemigos, y Dios te pregunta con paciencia: '¿Haces bien en enojarte tanto?'",
+        reflection: "Tu versión de Jonás actuó rápido cuando por fin decidió obedecer — pero ni la obediencia más directa resolvió de inmediato la lucha de su corazón contra la misericordia de Dios hacia quienes odiaba.",
+      },
+      struggle: {
+        ending: "El pez te vomita en tierra firme. Esta vez vas a Nínive, aunque cada paso te cuesta, y predicas el mensaje. Toda la ciudad se arrepiente, desde el rey hasta el último ciudadano, y Dios decide no destruirla. Te enojas por la misericordia de Dios hacia tus enemigos, y Dios te pregunta con paciencia: '¿Haces bien en enojarte tanto?'",
+        reflection: "Tu versión de Jonás llegó a la obediencia dando rodeos, con resistencia en cada paso. Dios no esperó una obediencia perfecta de él — esperó que, tarde o con lucha, terminara yendo.",
+      },
+    },
   },
   {
     id: "esther",
@@ -238,27 +298,37 @@ const EXPERIENCES_ES = [
       {
         text: "Mardoqueo te dice: 'Quizás para un momento como este has llegado al reino.' Pero presentarte ante el rey sin ser llamada puede costarte la vida — es la ley del palacio, incluso para la reina.",
         choices: [
-          { label: "Decidir hablar, aunque el riesgo sea real: 'Si perezco, que perezca'", feedback: "Pides que todos ayunen contigo tres días antes de actuar. Decides que el riesgo de callar es mayor que el riesgo de hablar." },
-          { label: "Sentir miedo genuino ante la posibilidad de perder la vida", feedback: "El miedo es honesto y real —no es un capricho arriesgar la vida—, pero decides que proteger a tu pueblo pesa más que tu propia seguridad." },
+          { label: "Decidir hablar, aunque el riesgo sea real: 'Si perezco, que perezca'", feedback: "Pides que todos ayunen contigo tres días antes de actuar. Decides que el riesgo de callar es mayor que el riesgo de hablar.", path: "confidence" },
+          { label: "Sentir miedo genuino ante la posibilidad de perder la vida", feedback: "El miedo es honesto y real —no es un capricho arriesgar la vida—, pero decides que proteger a tu pueblo pesa más que tu propia seguridad.", path: "struggle" },
         ],
       },
       {
         text: "Te presentas ante el rey sin haber sido llamada. Él extiende su cetro de oro hacia ti — señal de que no serás castigada — y te pregunta qué deseas.",
         choices: [
-          { label: "Actuar con paciencia y estrategia, invitando al rey y a Amán a un banquete primero", feedback: "En lugar de acusar de inmediato, invitas al rey y a Amán a un banquete. Sabes que el momento y la manera de decir la verdad importan tanto como la verdad misma." },
-          { label: "Sentir el impulso de decirlo todo de inmediato, pero elegir esperar", feedback: "Todo en ti quiere decirlo ya, pero eliges la paciencia. Preparas un segundo banquete antes de revelar lo que está en juego." },
+          { label: "Actuar con paciencia y estrategia, invitando al rey y a Amán a un banquete primero", feedback: "En lugar de acusar de inmediato, invitas al rey y a Amán a un banquete. Sabes que el momento y la manera de decir la verdad importan tanto como la verdad misma.", path: "confidence" },
+          { label: "Sentir el impulso de decirlo todo de inmediato, pero elegir esperar", feedback: "Todo en ti quiere decirlo ya, pero eliges la paciencia. Preparas un segundo banquete antes de revelar lo que está en juego.", path: "struggle" },
         ],
       },
       {
         text: "En el segundo banquete, con el rey y Amán presentes, llega el momento de hablar.",
         choices: [
-          { label: "Revelar la verdad con valentía: 'Se ha vendido a mi pueblo para ser destruido, y yo soy judía'", feedback: "Hablas con claridad, sin rodeos. El rey se enfurece al descubrir el plan de Amán contra tu pueblo — y contra ti." },
-          { label: "Reunir el valor en el momento mismo de hablar, sintiendo el peso de cada palabra", feedback: "El corazón te late con fuerza, pero las palabras salen firmes: le cuentas al rey exactamente lo que Amán ha planeado." },
+          { label: "Revelar la verdad con valentía: 'Se ha vendido a mi pueblo para ser destruido, y yo soy judía'", feedback: "Hablas con claridad, sin rodeos. El rey se enfurece al descubrir el plan de Amán contra tu pueblo — y contra ti.", path: "confidence" },
+          { label: "Reunir el valor en el momento mismo de hablar, sintiendo el peso de cada palabra", feedback: "El corazón te late con fuerza, pero las palabras salen firmes: le cuentas al rey exactamente lo que Amán ha planeado.", path: "struggle" },
         ],
       },
     ],
     ending: "El rey ordena ejecutar a Amán en la misma horca que él había preparado para Mardoqueo. Se emite un nuevo decreto que permite a los judíos defenderse. Tu pueblo es salvado, y hasta hoy se celebra la fiesta de Purim en memoria de esta liberación.",
     reflection: "Ester no actuó por impulso ni por miedo paralizante: actuó con valentía y con paciencia estratégica a la vez, entendiendo que a veces el momento de hablar importa tanto como el coraje de hacerlo.",
+    endings: {
+      confidence: {
+        ending: "El rey ordena ejecutar a Amán en la misma horca que él había preparado para Mardoqueo. Actuaste con una resolución firme desde que decidiste hablar: 'si perezco, que perezca'. Se emite un nuevo decreto que permite a los judíos defenderse. Tu pueblo es salvado, y hasta hoy se celebra la fiesta de Purim en memoria de esta liberación.",
+        reflection: "Tu versión de Ester decidió el riesgo de una sola vez y no volvió a dudarlo. Hay momentos donde la claridad llega rápido, y el coraje está en sostenerla.",
+      },
+      struggle: {
+        ending: "El rey ordena ejecutar a Amán en la misma horca que él había preparado para Mardoqueo. El miedo te acompañó en cada paso —antes de hablar, antes de revelar la verdad— pero actuaste de todas formas. Se emite un nuevo decreto que permite a los judíos defenderse. Tu pueblo es salvado, y hasta hoy se celebra la fiesta de Purim en memoria de esta liberación.",
+        reflection: "Tu versión de Ester sintió miedo genuino en cada etapa y actuó con valentía de todas formas. El coraje real casi nunca es ausencia de miedo: es actuar a pesar de él, una y otra vez.",
+      },
+    },
   },
 
   // ---- Era: Orígenes (nuevos) ----
@@ -1460,27 +1530,37 @@ const EXPERIENCES_EN = [
       {
         text: "You've spent months building under the sun. Your neighbors pass by every day and mock you: 'A boat, in the middle of dry land?' It has never rained like that before.",
         choices: [
-          { label: "Keep building exactly as God instructed", feedback: "You decide to trust God's word more than people's opinions. You keep nailing board after board, cubit by cubit, with no shortcuts." },
-          { label: "Feel the temptation to simplify the design to finish sooner", feedback: "You hesitate for a moment... but remember God was specific for a reason. You go back to the exact measurements, even if it takes longer." },
+          { label: "Keep building exactly as God instructed", feedback: "You decide to trust God's word more than people's opinions. You keep nailing board after board, cubit by cubit, with no shortcuts.", path: "confidence" },
+          { label: "Feel the temptation to simplify the design to finish sooner", feedback: "You hesitate for a moment... but remember God was specific for a reason. You go back to the exact measurements, even if it takes longer.", path: "struggle" },
         ],
       },
       {
         text: "The ark is finished. Suddenly, animals of every kind begin arriving on their own, in pairs — and seven of the clean ones — as if something were guiding them. You go in with your family, and God himself shuts the door behind you.",
         choices: [
-          { label: "Feel peace, trusting that God shut the door for your protection", feedback: "A strange silence fills the ark. You weren't the one who closed the door: God was. That gives you a calm that doesn't depend on what you see outside." },
-          { label: "Feel fear hearing the door seal shut, unable to leave", feedback: "The fear is human and real. But as you listen to the rain begin to fall, you understand that same closed door is what's keeping you safe." },
+          { label: "Feel peace, trusting that God shut the door for your protection", feedback: "A strange silence fills the ark. You weren't the one who closed the door: God was. That gives you a calm that doesn't depend on what you see outside.", path: "confidence" },
+          { label: "Feel fear hearing the door seal shut, unable to leave", feedback: "The fear is human and real. But as you listen to the rain begin to fall, you understand that same closed door is what's keeping you safe.", path: "struggle" },
         ],
       },
       {
         text: "It rains 40 days and 40 nights. The water covers even the highest mountains. For months you see nothing but water through the ark's only window.",
         choices: [
-          { label: "Wait patiently, trusting God's promise", feedback: "You send out a dove, and after some days, it returns with an olive leaf in its beak: the sign that the water is going down." },
-          { label: "Despair at not seeing land for so long", feedback: "It's exhausting to wait without seeing the end. But you keep trusting, and finally you feel the ark stop moving: it has touched ground, on the mountains of Ararat." },
+          { label: "Wait patiently, trusting God's promise", feedback: "You send out a dove, and after some days, it returns with an olive leaf in its beak: the sign that the water is going down.", path: "confidence" },
+          { label: "Despair at not seeing land for so long", feedback: "It's exhausting to wait without seeing the end. But you keep trusting, and finally you feel the ark stop moving: it has touched ground, on the mountains of Ararat.", path: "struggle" },
         ],
       },
     ],
     ending: "When the earth dries, you come out of the ark with your family and all the animals. God places a rainbow in the sky as a sign of his covenant: he will never again destroy the earth with a flood.",
     reflection: "Like Noah, sometimes obeying God's specific instructions looks excessive in other people's eyes — but faithfulness in the small, precise details is what holds you up when the storm arrives.",
+    endings: {
+      confidence: {
+        ending: "When the earth dries, you come out of the ark with your family and all the animals. You never doubted the plan for a moment: you built, entered, and waited with unwavering confidence. God places a rainbow in the sky as a sign of his covenant: he will never again destroy the earth with a flood.",
+        reflection: "Your version of Noah trusted without wavering. That doesn't make you better than someone who doubts — it's a reminder that steady faith is a real path too, and that God honors sustained obedience even when no one else understands it.",
+      },
+      struggle: {
+        ending: "When the earth dries, you come out of the ark with your family and all the animals. Not every step was easy: there was the temptation to cut corners, fear as the door sealed shut, despair at not seeing land. Even so, you kept obeying, one step at a time. God places a rainbow in the sky as a sign of his covenant: he will never again destroy the earth with a flood.",
+        reflection: "Your version of Noah didn't have a flawless faith — it had fear, doubt, exhaustion. And still he finished the ark. Scripture doesn't demand a perfect faith; it asks for a faith that keeps walking even while afraid.",
+      },
+    },
   },
   {
     id: "abraham-isaac",
@@ -1494,27 +1574,37 @@ const EXPERIENCES_EN = [
       {
         text: "You get up before dawn, prepare the wood, and set out on a three-day journey with Isaac, without telling anyone the real purpose.",
         choices: [
-          { label: "Trust that God will fulfill his promise somehow, even if you don't understand how", feedback: "You remember God promised that a great nation would come from Isaac. You don't know how this will be resolved, but you decide to obey, trusting God's character." },
-          { label: "Carry the anguish of not understanding the order in silence", feedback: "The road is long and heavy. You don't have all the answers, but you keep walking, one step at a time, toward the mountain." },
+          { label: "Trust that God will fulfill his promise somehow, even if you don't understand how", feedback: "You remember God promised that a great nation would come from Isaac. You don't know how this will be resolved, but you decide to obey, trusting God's character.", path: "confidence" },
+          { label: "Carry the anguish of not understanding the order in silence", feedback: "The road is long and heavy. You don't have all the answers, but you keep walking, one step at a time, toward the mountain.", path: "struggle" },
         ],
       },
       {
         text: "Isaac asks you: 'Father, here is the fire and the wood, but where is the lamb for the sacrifice?'",
         choices: [
-          { label: "Answer with faith: 'God will provide the lamb, my son'", feedback: "It's not a dodge: it's a conviction. Even though you don't yet see how, you declare out loud your trust that God will provide." },
-          { label: "Feel the weight of the question without quite knowing how to answer", feedback: "You swallow hard before answering. Even with a lump in your throat, you tell Isaac that God will provide — and keep walking." },
+          { label: "Answer with faith: 'God will provide the lamb, my son'", feedback: "It's not a dodge: it's a conviction. Even though you don't yet see how, you declare out loud your trust that God will provide.", path: "confidence" },
+          { label: "Feel the weight of the question without quite knowing how to answer", feedback: "You swallow hard before answering. Even with a lump in your throat, you tell Isaac that God will provide — and keep walking.", path: "struggle" },
         ],
       },
       {
         text: "You reach the place, build the altar, bind Isaac on the wood, and raise the knife.",
         choices: [
-          { label: "Obey to the very last instant, trusting God completely", feedback: "At the exact moment, an angel of the Lord calls out from heaven: 'Abraham, Abraham! Do not lay your hand on the boy.'" },
-          { label: "Waver in that last second, with your heart breaking", feedback: "Your hand trembles. Right then, the angel's voice stops everything: 'Do not lay your hand on the boy.'" },
+          { label: "Obey to the very last instant, trusting God completely", feedback: "At the exact moment, an angel of the Lord calls out from heaven: 'Abraham, Abraham! Do not lay your hand on the boy.'", path: "confidence" },
+          { label: "Waver in that last second, with your heart breaking", feedback: "Your hand trembles. Right then, the angel's voice stops everything: 'Do not lay your hand on the boy.'", path: "struggle" },
         ],
       },
     ],
     ending: "You look up and see a ram caught by its horns in a thicket. You offer it in Isaac's place. You call that place 'the Lord will provide.' God confirms his covenant with you: your descendants will be as numerous as the stars.",
     reflection: "Abraham's obedience wasn't blind: it was trust built over years of knowing God's character. The hardest test revealed that God provides even when the road seems to have no way out.",
+    endings: {
+      confidence: {
+        ending: "You look up and see a ram caught by its horns in a thicket. You never let go of your trust that God would provide, not even with the knife in hand. You offer it in Isaac's place. You call that place 'the Lord will provide.' God confirms his covenant with you: your descendants will be as numerous as the stars.",
+        reflection: "Your version of Abraham held onto trust from start to finish. That kind of faith isn't built overnight — it's shaped over years of knowing God's character before the hardest test arrives.",
+      },
+      struggle: {
+        ending: "You look up and see a ram caught by its horns in a thicket. The road was full of silent anguish and a final second of wavering with your heart breaking — but you obeyed to the end. You offer it in Isaac's place. You call that place 'the Lord will provide.' God confirms his covenant with you: your descendants will be as numerous as the stars.",
+        reflection: "Your version of Abraham obeyed with a trembling heart, not without one. The obedience that costs the most isn't the kind that feels easy — it's the kind that holds even when everything in you wants to stop.",
+      },
+    },
   },
   {
     id: "moses-red-sea",
@@ -1528,27 +1618,37 @@ const EXPERIENCES_EN = [
       {
         text: "The people scream at you, terrified: 'Were there no graves in Egypt, that you brought us to die in the desert?' Panic spreads quickly among thousands of people.",
         choices: [
-          { label: "Answer calmly: 'Do not be afraid; the Lord will fight for you'", feedback: "You raise your voice over the chaos: 'Stand firm, and see the salvation the Lord will give you today.' You have no human plan, but you have a promise." },
-          { label: "Feel the weight of the people's fear yourself before responding", feedback: "For a moment, the fear touches you too. But you cry out to God, and a certainty greater than the fear breaks through in your chest." },
+          { label: "Answer calmly: 'Do not be afraid; the Lord will fight for you'", feedback: "You raise your voice over the chaos: 'Stand firm, and see the salvation the Lord will give you today.' You have no human plan, but you have a promise.", path: "confidence" },
+          { label: "Feel the weight of the people's fear yourself before responding", feedback: "For a moment, the fear touches you too. But you cry out to God, and a certainty greater than the fear breaks through in your chest.", path: "struggle" },
         ],
       },
       {
         text: "God tells you: 'Stretch out your hand over the sea.' A pillar of cloud and fire moves to stand between Israel and the Egyptian army.",
         choices: [
-          { label: "Stretch out your staff with immediate obedience", feedback: "You raise your staff over the sea. A strong east wind blows all night, and the waters begin to part before your eyes." },
-          { label: "Hesitate for a moment at how impossible the act seems", feedback: "It's a gesture with no human logic: raising a staff at a sea. Even so, you obey, and the sea itself responds." },
+          { label: "Stretch out your staff with immediate obedience", feedback: "You raise your staff over the sea. A strong east wind blows all night, and the waters begin to part before your eyes.", path: "confidence" },
+          { label: "Hesitate for a moment at how impossible the act seems", feedback: "It's a gesture with no human logic: raising a staff at a sea. Even so, you obey, and the sea itself responds.", path: "struggle" },
         ],
       },
       {
         text: "The people walk on dry ground, with walls of water on both sides. The Egyptian army follows them into the open sea.",
         choices: [
-          { label: "Stretch out your hand again when God tells you to, so the sea returns", feedback: "When the last Israelite crosses, you stretch out your hand once more. The sea returns to its place over the army that was chasing them." },
-          { label: "Watch in awe as they cross, not yet knowing how it will end", feedback: "You watch the water held up like invisible walls and can't help the awe you feel. When everyone has crossed, you obey God's final instruction." },
+          { label: "Stretch out your hand again when God tells you to, so the sea returns", feedback: "When the last Israelite crosses, you stretch out your hand once more. The sea returns to its place over the army that was chasing them.", path: "confidence" },
+          { label: "Watch in awe as they cross, not yet knowing how it will end", feedback: "You watch the water held up like invisible walls and can't help the awe you feel. When everyone has crossed, you obey God's final instruction.", path: "struggle" },
         ],
       },
     ],
     ending: "The sea returns to its place and covers the entire Egyptian army. Israel sees God's salvation that day. Miriam takes a tambourine and all the women sing and dance for joy on the shore.",
     reflection: "Caught between the people's fear and the approaching army, Moses had no human way out — only the obedience of stretching out his hand when God asked. Sometimes deliverance comes at the exact point where you've run out of your own options.",
+    endings: {
+      confidence: {
+        ending: "The sea returns to its place and covers the entire Egyptian army. You spoke calmly to the terrified people and stretched out the staff without hesitating when God told you to. Israel sees God's salvation that day. Miriam takes a tambourine and all the women sing and dance for joy on the shore.",
+        reflection: "Your version of Moses led with a calm that wasn't indifference, but certainty in God's promise in the middle of the panic of thousands of terrified people.",
+      },
+      struggle: {
+        ending: "The sea returns to its place and covers the entire Egyptian army. The people's fear touched you too, and you hesitated at the impossibility of raising a staff at a sea — but you obeyed anyway. Israel sees God's salvation that day. Miriam takes a tambourine and all the women sing and dance for joy on the shore.",
+        reflection: "Your version of Moses wasn't immune to the fear of the people he led. Leading in faith doesn't mean not feeling the weight of the moment — it means obeying even while feeling it.",
+      },
+    },
   },
   {
     id: "david-goliath",
@@ -1562,27 +1662,37 @@ const EXPERIENCES_EN = [
       {
         text: "You hear Goliath shout his insults against the God of Israel for the fortieth time. No one in the army dares respond. You feel something the seasoned soldiers don't seem to feel.",
         choices: [
-          { label: "Feel indignant: 'Who is this uncircumcised Philistine to defy the living God?'", feedback: "It's not arrogance: you're seeing the problem from a different angle. It isn't Israel against Goliath; it's Goliath against the living God." },
-          { label: "Feel afraid seeing the giant, but decide to speak up anyway", feedback: "The fear is real — Goliath is imposing — but you decide fear won't have the final word. You go to speak with King Saul." },
+          { label: "Feel indignant: 'Who is this uncircumcised Philistine to defy the living God?'", feedback: "It's not arrogance: you're seeing the problem from a different angle. It isn't Israel against Goliath; it's Goliath against the living God.", path: "confidence" },
+          { label: "Feel afraid seeing the giant, but decide to speak up anyway", feedback: "The fear is real — Goliath is imposing — but you decide fear won't have the final word. You go to speak with King Saul.", path: "struggle" },
         ],
       },
       {
         text: "King Saul offers you his own armor: a bronze helmet, chain mail, a sword. You put it on, take a few steps... and can barely move.",
         choices: [
-          { label: "Take off the armor and trust what you already know: your sling", feedback: "'I cannot walk in this, for I have not tested it,' you tell the king. You take off the borrowed armor and pick up your staff, your sling, and five smooth stones from the stream." },
-          { label: "Worry whether refusing the king's armor is disrespectful", feedback: "For a moment you worry about what Saul will think. But you know fighting with tools you don't know how to use would be more dangerous than trusting what's yours." },
+          { label: "Take off the armor and trust what you already know: your sling", feedback: "'I cannot walk in this, for I have not tested it,' you tell the king. You take off the borrowed armor and pick up your staff, your sling, and five smooth stones from the stream.", path: "confidence" },
+          { label: "Worry whether refusing the king's armor is disrespectful", feedback: "For a moment you worry about what Saul will think. But you know fighting with tools you don't know how to use would be more dangerous than trusting what's yours.", path: "struggle" },
         ],
       },
       {
         text: "Goliath sees you approaching and mocks you: you're just a boy with a staff. He advances toward you armed with a sword, a spear, and a javelin.",
         choices: [
-          { label: "Run toward him with confidence: 'You come with a sword, I come in the name of the Lord'", feedback: "You run toward the battle line, take a stone from your bag, put it in your sling, and hurl it with all your strength and precision." },
-          { label: "Feel the weight of the moment but move forward anyway", feedback: "Your heart pounds hard, but your hands already know this motion from a thousand afternoons of shepherding. You throw the stone without hesitation." },
+          { label: "Run toward him with confidence: 'You come with a sword, I come in the name of the Lord'", feedback: "You run toward the battle line, take a stone from your bag, put it in your sling, and hurl it with all your strength and precision.", path: "confidence" },
+          { label: "Feel the weight of the moment but move forward anyway", feedback: "Your heart pounds hard, but your hands already know this motion from a thousand afternoons of shepherding. You throw the stone without hesitation.", path: "struggle" },
         ],
       },
     ],
     ending: "The stone strikes Goliath right in the forehead, and the giant falls to the ground. You run, take his own sword, and the Philistine army flees at the sight of their fallen champion. Israel wins a great victory that day.",
     reflection: "David didn't win with borrowed armor or by pretending to be someone bigger: he won with what he already knew, put in service of a trust that went beyond his own size.",
+    endings: {
+      confidence: {
+        ending: "The stone strikes Goliath right in the forehead, and the giant falls to the ground. You never felt the giant's size as bigger than your trust in God. You run, take his own sword, and the Philistine army flees at the sight of their fallen champion. Israel wins a great victory that day.",
+        reflection: "Your version of David saw the problem from the right angle from the very first moment: it was never your size against Goliath's — it was God against a man who had defied him.",
+      },
+      struggle: {
+        ending: "The stone strikes Goliath right in the forehead, and the giant falls to the ground. You felt real fear facing a giant nearly nine feet tall, and you moved forward with your heart pounding anyway. You run, take his own sword, and the Philistine army flees at the sight of their fallen champion. Israel wins a great victory that day.",
+        reflection: "Your version of David felt afraid and moved forward anyway. Courage isn't the absence of fear — it's deciding fear doesn't get the final word over what you do.",
+      },
+    },
   },
   {
     id: "daniel-lions",
@@ -1596,27 +1706,37 @@ const EXPERIENCES_EN = [
       {
         text: "You learn of the freshly signed decree. You know exactly what it means to keep praying by your window facing Jerusalem, as you've done three times a day for years.",
         choices: [
-          { label: "Keep praying exactly as always, with the window open, without hiding", feedback: "You change nothing about your prayer routine. It isn't an act of provocation: it's simply who you are, decree or no decree." },
-          { label: "Consider, just for a moment, praying privately to avoid the risk", feedback: "For an instant you think about how reasonable it would be to pray in secret. But you decide that hiding your faith out of fear would be giving the decree something it doesn't deserve." },
+          { label: "Keep praying exactly as always, with the window open, without hiding", feedback: "You change nothing about your prayer routine. It isn't an act of provocation: it's simply who you are, decree or no decree.", path: "confidence" },
+          { label: "Consider, just for a moment, praying privately to avoid the risk", feedback: "For an instant you think about how reasonable it would be to pray in secret. But you decide that hiding your faith out of fear would be giving the decree something it doesn't deserve.", path: "struggle" },
         ],
       },
       {
         text: "Your rivals catch you praying and rush to accuse you before King Darius. The king, distressed, realizes he was manipulated, but the law of the kingdom cannot be revoked.",
         choices: [
-          { label: "Stay calm and trusting as they take you to the den", feedback: "There's no panic in you. You know whom you have trusted your whole life, and that trust doesn't depend on what happens tonight." },
-          { label: "Feel the weight of the moment as they seal the stone over the den", feedback: "You hear the stone seal over the den and the weight of the situation is real. Even so, your trust isn't based on escaping danger, but on God himself." },
+          { label: "Stay calm and trusting as they take you to the den", feedback: "There's no panic in you. You know whom you have trusted your whole life, and that trust doesn't depend on what happens tonight.", path: "confidence" },
+          { label: "Feel the weight of the moment as they seal the stone over the den", feedback: "You hear the stone seal over the den and the weight of the situation is real. Even so, your trust isn't based on escaping danger, but on God himself.", path: "struggle" },
         ],
       },
       {
         text: "You spend the whole night in the den, surrounded by hungry lions.",
         choices: [
-          { label: "Trust that God can shut the lions' mouths, as he has done before for others", feedback: "The lions are there, but they don't come near you. You spend the night in a calm that has no human explanation." },
-          { label: "Live that night as the longest of your life, holding on to prayer", feedback: "Every hour feels endless. But you keep praying, just as you always have, and you wake up alive." },
+          { label: "Trust that God can shut the lions' mouths, as he has done before for others", feedback: "The lions are there, but they don't come near you. You spend the night in a calm that has no human explanation.", path: "confidence" },
+          { label: "Live that night as the longest of your life, holding on to prayer", feedback: "Every hour feels endless. But you keep praying, just as you always have, and you wake up alive.", path: "struggle" },
         ],
       },
     ],
     ending: "At dawn, the king runs to the den and cries out anxiously, asking whether your God has rescued you. You answer: 'My God sent his angel, and shut the lions' mouths.' You don't have a single scratch. King Darius orders that everyone in the kingdom fear the God of Daniel.",
     reflection: "Daniel didn't change his routine of faith out of fear of a human decree — and that quiet consistency, kept up for years before that night, is what held him up when the greatest test came.",
+    endings: {
+      confidence: {
+        ending: "At dawn, the king runs to the den and cries out anxiously, asking whether your God has rescued you. You never left your prayer routine nor let the decree have that kind of power over you. You answer: 'My God sent his angel, and shut the lions' mouths.' You don't have a single scratch.",
+        reflection: "Your version of Daniel didn't waver for a moment in the face of the decree. That kind of steady integrity is built before the crisis, not during it.",
+      },
+      struggle: {
+        ending: "At dawn, the king runs to the den and cries out anxiously, asking whether your God has rescued you. You considered praying in secret for a moment, and the night in the den felt endless — but your faith, though tested, didn't break. You answer: 'My God sent his angel, and shut the lions' mouths.' You don't have a single scratch.",
+        reflection: "Your version of Daniel felt the pull to hide his faith and the real weight of danger. And still he didn't give in. The faithfulness that matters most isn't the kind that's never tempted — it's the kind that chooses right while being tempted.",
+      },
+    },
   },
   {
     id: "jonah",
@@ -1630,27 +1750,37 @@ const EXPERIENCES_EN = [
       {
         text: "Instead of going to Nineveh, you buy passage on a ship to Tarshish, in the exact opposite direction.",
         choices: [
-          { label: "Flee anyway, even though you know you can't escape God", feedback: "Deep down you know this makes no sense — but resentment speaks louder than reason right now, and you board the ship." },
-          { label: "Feel the weight of disobedience as you leave the harbor", feedback: "As the ship pulls away, you feel something isn't right. But you decide to go on anyway, trying to quiet that unease." },
+          { label: "Flee anyway, even though you know you can't escape God", feedback: "Deep down you know this makes no sense — but resentment speaks louder than reason right now, and you board the ship.", path: "confidence" },
+          { label: "Feel the weight of disobedience as you leave the harbor", feedback: "As the ship pulls away, you feel something isn't right. But you decide to go on anyway, trying to quiet that unease.", path: "struggle" },
         ],
       },
       {
         text: "A violent storm hits the ship. The terrified sailors cast lots to find out who caused this disaster — and it falls on you.",
         choices: [
-          { label: "Confess the truth: 'I am fleeing the God who made the sea and the dry land'", feedback: "You tell them the whole truth, no excuses. And you ask them to throw you into the sea so the storm will calm, so as not to risk their lives." },
-          { label: "Hesitate before confessing, knowing what they'll probably ask to do with you", feedback: "It's hard to admit, but you end up telling the whole truth. You know what comes next, and you accept it anyway." },
+          { label: "Confess the truth: 'I am fleeing the God who made the sea and the dry land'", feedback: "You tell them the whole truth, no excuses. And you ask them to throw you into the sea so the storm will calm, so as not to risk their lives.", path: "confidence" },
+          { label: "Hesitate before confessing, knowing what they'll probably ask to do with you", feedback: "It's hard to admit, but you end up telling the whole truth. You know what comes next, and you accept it anyway.", path: "struggle" },
         ],
       },
       {
         text: "They throw you into the sea. The storm calms instantly. But instead of drowning, a great fish swallows you, and you spend three days and three nights inside it.",
         choices: [
-          { label: "Pray from the bottom of the sea, recognizing God's mercy even in the punishment", feedback: "From the belly of the fish, you pray. You recognize that you fled, but also that salvation belongs to the Lord." },
-          { label: "Spend those three days reflecting in silence before you can pray", feedback: "At first the shock is total. But as the hours pass in the dark, you end up crying out to God from that impossible place." },
+          { label: "Pray from the bottom of the sea, recognizing God's mercy even in the punishment", feedback: "From the belly of the fish, you pray. You recognize that you fled, but also that salvation belongs to the Lord.", path: "confidence" },
+          { label: "Spend those three days reflecting in silence before you can pray", feedback: "At first the shock is total. But as the hours pass in the dark, you end up crying out to God from that impossible place.", path: "struggle" },
         ],
       },
     ],
     ending: "The fish vomits you out onto dry land. This time you go to Nineveh and preach the message. The whole city repents, from the king to the last citizen, and God decides not to destroy it. You get angry at God's mercy toward your enemies, and God asks you patiently: 'Is it right for you to be so angry?'",
     reflection: "Jonah obeyed in the end, but he was still wrestling inside with the idea that God could show mercy to people he considered unworthy of it — a reminder that outward obedience doesn't always resolve the heart's struggles right away.",
+    endings: {
+      confidence: {
+        ending: "The fish vomits you out onto dry land. This time you go to Nineveh without hesitation and preach the full message. The whole city repents, from the king to the last citizen, and God decides not to destroy it. You still get angry at God's mercy toward your enemies, and God asks you patiently: 'Is it right for you to be so angry?'",
+        reflection: "Your version of Jonah acted quickly once he finally decided to obey — but not even the most direct obedience immediately settled his heart's struggle against God's mercy toward people he hated.",
+      },
+      struggle: {
+        ending: "The fish vomits you out onto dry land. This time you go to Nineveh, even though every step costs you, and preach the message. The whole city repents, from the king to the last citizen, and God decides not to destroy it. You get angry at God's mercy toward your enemies, and God asks you patiently: 'Is it right for you to be so angry?'",
+        reflection: "Your version of Jonah arrived at obedience by a long way around, resisting every step. God didn't wait for a perfect obedience from him — he waited for him to go, even late or still struggling.",
+      },
+    },
   },
   {
     id: "esther",
@@ -1664,27 +1794,37 @@ const EXPERIENCES_EN = [
       {
         text: "Mordecai tells you: 'Perhaps you have come to the kingdom for such a time as this.' But approaching the king unsummoned could cost you your life — it's the law of the palace, even for the queen.",
         choices: [
-          { label: "Decide to speak up, even though the risk is real: 'If I perish, I perish'", feedback: "You ask everyone to fast with you for three days before acting. You decide the risk of staying silent is greater than the risk of speaking." },
-          { label: "Feel genuine fear at the possibility of losing your life", feedback: "The fear is honest and real — risking your life isn't a whim — but you decide protecting your people outweighs your own safety." },
+          { label: "Decide to speak up, even though the risk is real: 'If I perish, I perish'", feedback: "You ask everyone to fast with you for three days before acting. You decide the risk of staying silent is greater than the risk of speaking.", path: "confidence" },
+          { label: "Feel genuine fear at the possibility of losing your life", feedback: "The fear is honest and real — risking your life isn't a whim — but you decide protecting your people outweighs your own safety.", path: "struggle" },
         ],
       },
       {
         text: "You appear before the king without being summoned. He extends his golden scepter toward you — a sign you won't be punished — and asks what you wish.",
         choices: [
-          { label: "Act with patience and strategy, inviting the king and Haman to a banquet first", feedback: "Instead of accusing right away, you invite the king and Haman to a banquet. You know the timing and manner of telling the truth matter as much as the truth itself." },
-          { label: "Feel the urge to say everything at once, but choose to wait", feedback: "Everything in you wants to say it now, but you choose patience. You prepare a second banquet before revealing what's at stake." },
+          { label: "Act with patience and strategy, inviting the king and Haman to a banquet first", feedback: "Instead of accusing right away, you invite the king and Haman to a banquet. You know the timing and manner of telling the truth matter as much as the truth itself.", path: "confidence" },
+          { label: "Feel the urge to say everything at once, but choose to wait", feedback: "Everything in you wants to say it now, but you choose patience. You prepare a second banquet before revealing what's at stake.", path: "struggle" },
         ],
       },
       {
         text: "At the second banquet, with the king and Haman present, the moment to speak arrives.",
         choices: [
-          { label: "Reveal the truth courageously: 'My people have been sold for destruction, and I am a Jew'", feedback: "You speak clearly, with no hedging. The king is furious to discover Haman's plot against your people — and against you." },
-          { label: "Gather your courage in the very moment of speaking, feeling the weight of each word", feedback: "Your heart pounds, but the words come out firm: you tell the king exactly what Haman has planned." },
+          { label: "Reveal the truth courageously: 'My people have been sold for destruction, and I am a Jew'", feedback: "You speak clearly, with no hedging. The king is furious to discover Haman's plot against your people — and against you.", path: "confidence" },
+          { label: "Gather your courage in the very moment of speaking, feeling the weight of each word", feedback: "Your heart pounds, but the words come out firm: you tell the king exactly what Haman has planned.", path: "struggle" },
         ],
       },
     ],
     ending: "The king orders Haman executed on the very gallows he had prepared for Mordecai. A new decree is issued allowing the Jews to defend themselves. Your people are saved, and to this day the feast of Purim is celebrated in memory of this deliverance.",
     reflection: "Esther didn't act out of impulse or paralyzing fear: she acted with courage and strategic patience at the same time, understanding that the timing of speaking up can matter as much as the courage to do it.",
+    endings: {
+      confidence: {
+        ending: "The king orders Haman executed on the very gallows he had prepared for Mordecai. You acted with firm resolve from the moment you decided to speak: 'if I perish, I perish.' A new decree is issued allowing the Jews to defend themselves. Your people are saved, and to this day the feast of Purim is celebrated in memory of this deliverance.",
+        reflection: "Your version of Esther decided the risk once and never doubted it again. Some moments bring clarity fast, and courage is holding onto it.",
+      },
+      struggle: {
+        ending: "The king orders Haman executed on the very gallows he had prepared for Mordecai. Fear stayed with you at every step — before speaking, before revealing the truth — but you acted anyway. A new decree is issued allowing the Jews to defend themselves. Your people are saved, and to this day the feast of Purim is celebrated in memory of this deliverance.",
+        reflection: "Your version of Esther felt genuine fear at every stage and acted courageously anyway. Real courage is almost never the absence of fear — it's acting in spite of it, again and again.",
+      },
+    },
   },
 
   // ---- Era: Origins (new) ----

@@ -780,7 +780,7 @@ function renderExperienceList() {
 
 function startExperience(id) {
   const def = getExperienceById(id);
-  state.experience = { id, index: -1, moods: getMoodSequenceForExperience(id, def.era) };
+  state.experience = { id, index: -1, moods: getMoodSequenceForExperience(id, def.era), pathCounts: { confidence: 0, struggle: 0 } };
   AudioEngine.setMood(state.experience.moods[0]);
   Scene3D.setMood(state.experience.moods[0]);
   Scene3D.setFigureForExperience(def);
@@ -855,6 +855,10 @@ function chooseExperienceOption(choice) {
   feedback.textContent = choice.feedback;
   feedback.style.display = "block";
 
+  if (choice.path && state.experience.pathCounts[choice.path] !== undefined) {
+    state.experience.pathCounts[choice.path]++;
+  }
+
   const btn = document.getElementById("btn-experience-continue");
   btn.style.display = "inline-block";
   btn.onclick = () => {
@@ -863,11 +867,19 @@ function chooseExperienceOption(choice) {
   };
 }
 
+function resolveExperienceEnding(def) {
+  if (!def.endings) return { ending: def.ending, reflection: def.reflection };
+  const counts = state.experience.pathCounts || {};
+  const dominant = (counts.struggle || 0) > (counts.confidence || 0) ? "struggle" : "confidence";
+  return def.endings[dominant] || { ending: def.ending, reflection: def.reflection };
+}
+
 function endExperience() {
   const def = getExperienceById(state.experience.id);
+  const resolved = resolveExperienceEnding(def);
   document.getElementById("experience-end-title").textContent = `${def.character} — ${def.title}`;
-  document.getElementById("experience-end-text").textContent = def.ending;
-  document.getElementById("experience-reflection-text").textContent = def.reflection;
+  document.getElementById("experience-end-text").textContent = resolved.ending;
+  document.getElementById("experience-reflection-text").textContent = resolved.reflection;
 
   const portrait = document.getElementById("experience-end-portrait");
   const face = getCharacterFace(def.id);
