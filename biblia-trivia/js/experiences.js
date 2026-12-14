@@ -711,12 +711,22 @@ const EXPERIENCES_ES = [
     scenes: [{
       text: "Te quedas a lo lejos, vigilando, cuando ves a la hija del Faraón acercarse a bañarse y descubrir la cesta.",
       choices: [
-        { label: "Acercarte con valentía y ofrecer conseguir una nodriza hebrea", feedback: "Te acercas a la princesa y le preguntas si quiere que busques una nodriza. Ella acepta, y corres a traer a tu propia madre." },
-        { label: "Dudar un instante antes de acercarte a la hija del Faraón", feedback: "El riesgo de hablarle a la realeza egipcia es real, pero decides intervenir de todas formas por el bien de tu hermano." },
+        { label: "Acercarte con valentía y ofrecer conseguir una nodriza hebrea", feedback: "Te acercas a la princesa y le preguntas si quiere que busques una nodriza. Ella acepta, y corres a traer a tu propia madre.", path: "confidence" },
+        { label: "Dudar un instante antes de acercarte a la hija del Faraón", feedback: "El riesgo de hablarle a la realeza egipcia es real, pero decides intervenir de todas formas por el bien de tu hermano.", path: "struggle" },
       ],
     }],
     ending: "Gracias a tu iniciativa, tu propia madre cría a Moisés en sus primeros años, dentro del palacio egipcio. Años después, Miriam dirige a las mujeres de Israel en un canto de victoria tras cruzar el Mar Rojo.",
     reflection: "Un acto rápido de valentía de una niña cambió el curso de la historia de todo un pueblo.",
+    endings: {
+      confidence: {
+        ending: "Te acercas con valentía a la hija del Faraón y le ofreces conseguir una nodriza hebrea, sin titubear. Gracias a tu iniciativa, tu propia madre cría a Moisés en sus primeros años, dentro del palacio egipcio. Años después, Miriam dirige a las mujeres de Israel en un canto de victoria tras cruzar el Mar Rojo.",
+        reflection: "Tu versión de Miriam actuó sin dudar en el momento decisivo. A veces la ventana para actuar es tan breve que solo la valentía inmediata la aprovecha.",
+      },
+      struggle: {
+        ending: "Dudas un instante antes de acercarte a la hija del Faraón, consciente del riesgo real de hablarle a la realeza egipcia, pero decides intervenir de todas formas. Gracias a tu iniciativa, tu propia madre cría a Moisés en sus primeros años, dentro del palacio egipcio. Años después, Miriam dirige a las mujeres de Israel en un canto de victoria tras cruzar el Mar Rojo.",
+        reflection: "Tu versión de Miriam sintió el miedo real del riesgo y actuó de todas formas. El valor no necesita llegar sin duda para ser real.",
+      },
+    },
   },
   {
     id: "aaron-calf",
@@ -729,12 +739,22 @@ const EXPERIENCES_ES = [
     scenes: [{
       text: "El pueblo te presiona: 'Levántanos dioses que vayan delante de nosotros, porque a este Moisés... no sabemos qué le haya acontecido.'",
       choices: [
-        { label: "Ceder a la presión y fabricar un becerro de oro para calmarlos", feedback: "Recoges el oro del pueblo y moldeas un becerro, diciendo: 'Israel, este es tu dios que te sacó de Egipto.'" },
-        { label: "Sentir la presión pero dudar de si esto está bien", feedback: "Sabes que esto no está bien, pero el miedo a la multitud pesa más que la firmeza que deberías tener como líder." },
+        { label: "Ceder a la presión y fabricar un becerro de oro para calmarlos", feedback: "Recoges el oro del pueblo y moldeas un becerro, diciendo: 'Israel, este es tu dios que te sacó de Egipto.'", path: "confidence" },
+        { label: "Sentir la presión pero dudar de si esto está bien", feedback: "Sabes que esto no está bien, pero el miedo a la multitud pesa más que la firmeza que deberías tener como líder.", path: "struggle" },
       ],
     }],
     ending: "Moisés baja del monte, ve la idolatría, y quiebra las tablas de la Ley. Aarón intenta justificarse, pero el pecado le cuesta caro a todo el pueblo. Aun así, Dios le permite continuar como sumo sacerdote.",
     reflection: "Aarón cedió a la presión del grupo en el peor momento posible, un recordatorio de que el liderazgo a veces exige resistir a la multitud, no complacerla.",
+    endings: {
+      confidence: {
+        ending: "Cedes a la presión sin más resistencia y fabricas el becerro de oro para calmar al pueblo: 'Israel, este es tu dios que te sacó de Egipto.' Moisés baja del monte, ve la idolatría, y quiebra las tablas de la Ley. Aarón intenta justificarse, pero el pecado le cuesta caro a todo el pueblo. Aun así, Dios le permite continuar como sumo sacerdote.",
+        reflection: "Tu versión de Aarón ni siquiera se detuvo a cuestionar si estaba bien ceder. Un líder que no examina lo que le piden termina dándole al grupo lo que pide, no lo que necesita.",
+      },
+      struggle: {
+        ending: "Sientes la presión y sabes que esto no está bien, pero el miedo a la multitud pesa más que la firmeza que deberías tener como líder, y terminas fabricando el becerro de todas formas. Moisés baja del monte, ve la idolatría, y quiebra las tablas de la Ley. Aarón intenta justificarse, pero el pecado le cuesta caro a todo el pueblo. Aun así, Dios le permite continuar como sumo sacerdote.",
+        reflection: "Tu versión de Aarón supo que estaba mal y cedió igual. Reconocer el error en el momento no sirve de nada si no cambia la decisión que se toma a continuación.",
+      },
+    },
   },
   {
     id: "joshua-jericho",
@@ -765,12 +785,22 @@ const EXPERIENCES_ES = [
     scenes: [{
       text: "Tu burra se detiene de pronto en el camino, se aparta, y luego se echa al suelo, sin que tú puedas ver al ángel de Dios que le bloquea el paso con una espada.",
       choices: [
-        { label: "Golpear a la burra con enojo por su comportamiento extraño", feedback: "Golpeas al animal tres veces, frustrado, sin entender lo que ella sí puede ver: un ángel del Señor bloqueando tu camino." },
-        { label: "Detenerte a pensar por qué la burra actúa así, en vez de reaccionar de inmediato", feedback: "Por un momento consideras que algo extraño está pasando, aunque la costumbre de exigir obediencia inmediata pesa más." },
+        { label: "Golpear a la burra con enojo por su comportamiento extraño", feedback: "Golpeas al animal tres veces, frustrado, sin entender lo que ella sí puede ver: un ángel del Señor bloqueando tu camino.", path: "confidence" },
+        { label: "Detenerte a pensar por qué la burra actúa así, en vez de reaccionar de inmediato", feedback: "Por un momento consideras que algo extraño está pasando, aunque la costumbre de exigir obediencia inmediata pesa más.", path: "struggle" },
       ],
     }],
     ending: "Dios abre la boca de la burra, que te reclama por los golpes, y luego abre tus propios ojos para ver al ángel. Terminas por bendecir a Israel en lugar de maldecirlo, tal como Dios te había ordenado.",
     reflection: "A veces la advertencia de Dios llega por los canales más inesperados, y la verdadera pregunta es si estamos dispuestos a verla.",
+    endings: {
+      confidence: {
+        ending: "Golpeas a la burra con enojo tres veces, sin entender lo que ella sí puede ver. Dios abre la boca de la burra, que te reclama por los golpes, y luego abre tus propios ojos para ver al ángel. Terminas por bendecir a Israel en lugar de maldecirlo, tal como Dios te había ordenado.",
+        reflection: "Tu versión de Balaam reaccionó con enojo antes de preguntarse por qué. A veces lo que llamamos instinto de líder es solo la costumbre de exigir obediencia sin detenerse a mirar lo que el otro ve.",
+      },
+      struggle: {
+        ending: "Te detienes a pensar por qué la burra actúa así, aunque la costumbre de exigir obediencia inmediata pesa más en el momento. Dios abre la boca de la burra, que te reclama por los golpes, y luego abre tus propios ojos para ver al ángel. Terminas por bendecir a Israel en lugar de maldecirlo, tal como Dios te había ordenado.",
+        reflection: "Tu versión de Balaam al menos se detuvo a considerar que algo extraño pasaba, antes de que Dios mismo se lo mostrara sin rodeos. Esa pausa, aunque breve, fue el primer paso hacia ver lo que antes no veía.",
+      },
+    },
   },
   {
     id: "caleb",
@@ -783,12 +813,22 @@ const EXPERIENCES_ES = [
     scenes: [{
       text: "De vuelta con el pueblo, los otros diez espías difunden miedo: 'la tierra nos devora, y todo el pueblo que vimos es de gran estatura.' El pueblo empieza a llorar y a rebelarse.",
       choices: [
-        { label: "Hablar con confianza: 'subamos luego y poseámosla, porque más podremos nosotros que ellos'", feedback: "Te paras frente al pueblo asustado y hablas con una confianza que no viene de ignorar el peligro, sino de conocer a Dios." },
-        { label: "Sentir la tentación de sumarte al miedo generalizado del campamento", feedback: "El miedo colectivo es contagioso, pero decides que lo que viste de la promesa de Dios pesa más que lo que viste de los gigantes." },
+        { label: "Hablar con confianza: 'subamos luego y poseámosla, porque más podremos nosotros que ellos'", feedback: "Te paras frente al pueblo asustado y hablas con una confianza que no viene de ignorar el peligro, sino de conocer a Dios.", path: "confidence" },
+        { label: "Sentir la tentación de sumarte al miedo generalizado del campamento", feedback: "El miedo colectivo es contagioso, pero decides que lo que viste de la promesa de Dios pesa más que lo que viste de los gigantes.", path: "struggle" },
       ],
     }],
     ending: "El pueblo no te escucha, y esa generación entera vaga 40 años en el desierto por su incredulidad. Pero Caleb y Josué son los únicos de esa generación que finalmente entran a la Tierra Prometida.",
     reflection: "Caleb vio los mismos gigantes que los demás, pero eligió interpretarlos a la luz de la promesa de Dios en lugar del miedo.",
+    endings: {
+      confidence: {
+        ending: "Hablas con una confianza inquebrantable: 'subamos luego y poseámosla, porque más podremos nosotros que ellos', sin que el miedo del campamento te mueva ni un poco. El pueblo no te escucha, y esa generación entera vaga 40 años en el desierto por su incredulidad. Pero Caleb y Josué son los únicos de esa generación que finalmente entran a la Tierra Prometida.",
+        reflection: "Tu versión de Caleb no necesitó resistir la tentación del miedo colectivo porque sencillamente no lo dejó entrar. Hay una fe que ni siquiera negocia con el temor.",
+      },
+      struggle: {
+        ending: "Sientes la tentación real de sumarte al miedo generalizado del campamento, pero decides que lo que viste de la promesa de Dios pesa más que lo que viste de los gigantes. El pueblo no te escucha, y esa generación entera vaga 40 años en el desierto por su incredulidad. Pero Caleb y Josué son los únicos de esa generación que finalmente entran a la Tierra Prometida.",
+        reflection: "Tu versión de Caleb sintió el tirón del miedo colectivo y decidió no seguirlo. La fe no siempre es ausencia de tentación: a veces es la decisión consciente de no sumarse a ella.",
+      },
+    },
   },
   {
     id: "jethro",
@@ -801,12 +841,22 @@ const EXPERIENCES_ES = [
     scenes: [{
       text: "Ves a Moisés agotado, con una fila interminable de gente esperando su turno. Reconoces que este ritmo no es sostenible para nadie.",
       choices: [
-        { label: "Aconsejar a Moisés con honestidad: 'no está bien lo que haces; desfallecerás'", feedback: "Le hablas con franqueza, a pesar de ser su suegro y no su superior, porque ves un problema que él, en medio del agotamiento, no alcanza a ver." },
-        { label: "Sugerir con cuidado un sistema de jueces menores para repartir la carga", feedback: "Le propones nombrar hombres capaces sobre grupos de mil, cien, cincuenta y diez, para que solo los casos difíciles lleguen hasta él." },
+        { label: "Aconsejar a Moisés con honestidad: 'no está bien lo que haces; desfallecerás'", feedback: "Le hablas con franqueza, a pesar de ser su suegro y no su superior, porque ves un problema que él, en medio del agotamiento, no alcanza a ver.", path: "confidence" },
+        { label: "Sugerir con cuidado un sistema de jueces menores para repartir la carga", feedback: "Le propones nombrar hombres capaces sobre grupos de mil, cien, cincuenta y diez, para que solo los casos difíciles lleguen hasta él.", path: "struggle" },
       ],
     }],
     ending: "Moisés escucha tu consejo y lo pone en práctica de inmediato, aliviando su carga y sirviendo mejor al pueblo entero.",
     reflection: "A veces el consejo más valioso viene de alguien fuera de la situación, que puede ver con claridad lo que el cansancio nos impide notar.",
+    endings: {
+      confidence: {
+        ending: "Le hablas a Moisés con total franqueza: 'no está bien lo que haces; desfallecerás', sin suavizar el mensaje a pesar de ser su suegro y no su superior. Moisés escucha tu consejo y lo pone en práctica de inmediato, aliviando su carga y sirviendo mejor al pueblo entero.",
+        reflection: "Tu versión de Jetro dijo la verdad sin rodeos, aun arriesgando la relación. A veces amar a alguien significa decirle justo lo que no quiere pero necesita oír.",
+      },
+      struggle: {
+        ending: "Le sugieres con cuidado un sistema de jueces menores, proponiendo nombrar hombres capaces sobre grupos de mil, cien, cincuenta y diez, para que solo los casos difíciles lleguen hasta él. Moisés escucha tu consejo y lo pone en práctica de inmediato, aliviando su carga y sirviendo mejor al pueblo entero.",
+        reflection: "Tu versión de Jetro no solo señaló el problema: ofreció una solución concreta y medida. A veces el consejo más útil no es el más directo, sino el más práctico.",
+      },
+    },
   },
   {
     id: "korah",
@@ -819,12 +869,22 @@ const EXPERIENCES_ES = [
     scenes: [{
       text: "Te presentas ante Moisés con tu grupo y reclamas: 'toda la congregación, todos ellos, son santos... ¿por qué, pues, os levantáis vosotros sobre la congregación del Señor?'",
       choices: [
-        { label: "Insistir en tu reclamo, convencido de que mereces el mismo lugar que Moisés y Aarón", feedback: "Sostienes tu posición con firmeza, seguro de que el liderazgo de Moisés no es más legítimo que el tuyo." },
-        { label: "Sentir una punzada de duda por desafiar a quien Dios mismo había llamado", feedback: "Por un instante te preguntas si esto es en realidad sobre igualdad o sobre tu propio deseo de poder, pero sigues adelante con el reclamo." },
+        { label: "Insistir en tu reclamo, convencido de que mereces el mismo lugar que Moisés y Aarón", feedback: "Sostienes tu posición con firmeza, seguro de que el liderazgo de Moisés no es más legítimo que el tuyo.", path: "confidence" },
+        { label: "Sentir una punzada de duda por desafiar a quien Dios mismo había llamado", feedback: "Por un instante te preguntas si esto es en realidad sobre igualdad o sobre tu propio deseo de poder, pero sigues adelante con el reclamo.", path: "struggle" },
       ],
     }],
     ending: "Dios hace que la tierra se abra y trague a Coré, Datán, Abiram y sus familias, como una señal clara para todo el pueblo sobre el liderazgo que Dios mismo había establecido.",
     reflection: "La historia de Coré es una advertencia sobre confundir el deseo personal de poder con un reclamo genuino de justicia.",
+    endings: {
+      confidence: {
+        ending: "Insistes en tu reclamo con total seguridad, convencido de que mereces el mismo lugar que Moisés y Aarón. Dios hace que la tierra se abra y trague a Coré, Datán, Abiram y sus familias, como una señal clara para todo el pueblo sobre el liderazgo que Dios mismo había establecido.",
+        reflection: "Tu versión de Coré nunca dudó de que tenía razón. La convicción total de estar en lo correcto no es garantía de estarlo — a veces es la señal de que no se ha examinado lo suficiente.",
+      },
+      struggle: {
+        ending: "Sientes una punzada de duda por desafiar a quien Dios mismo había llamado, preguntándote si esto es en realidad sobre igualdad o sobre tu propio deseo de poder — pero sigues adelante con el reclamo de todas formas. Dios hace que la tierra se abra y trague a Coré, Datán, Abiram y sus familias, como una señal clara para todo el pueblo sobre el liderazgo que Dios mismo había establecido.",
+        reflection: "Tu versión de Coré sí sintió la duda honesta, y la ignoró. Reconocer una pregunta incómoda sobre nuestros propios motivos no sirve de nada si decidimos no responderla.",
+      },
+    },
   },
   {
     id: "zelophehads-daughters",
@@ -837,12 +897,22 @@ const EXPERIENCES_ES = [
     scenes: [{
       text: "Junto a tus hermanas, decides presentarte ante Moisés, el sacerdote Eleazar y todos los líderes de Israel, en la puerta del tabernáculo, para plantear tu caso.",
       choices: [
-        { label: "Hablar con claridad: 'no se elimine el nombre de nuestro padre... danos heredad'", feedback: "Presentas tu caso ante los líderes más importantes del pueblo, pidiendo algo que ninguna mujer había pedido antes de esa manera." },
-        { label: "Sentir el peso de pedir algo que la costumbre no contemplaba", feedback: "Saben que están pidiendo un cambio a una norma establecida, pero deciden que vale la pena intentarlo por el nombre de su padre." },
+        { label: "Hablar con claridad: 'no se elimine el nombre de nuestro padre... danos heredad'", feedback: "Presentas tu caso ante los líderes más importantes del pueblo, pidiendo algo que ninguna mujer había pedido antes de esa manera.", path: "confidence" },
+        { label: "Sentir el peso de pedir algo que la costumbre no contemplaba", feedback: "Saben que están pidiendo un cambio a una norma establecida, pero deciden que vale la pena intentarlo por el nombre de su padre.", path: "struggle" },
       ],
     }],
     ending: "Moisés lleva el caso ante Dios, quien responde: 'bien dicen las hijas de Zelofehad... dales la posesión de una heredad.' Se establece una nueva ley de herencia para todo Israel.",
     reflection: "Cinco mujeres presentaron una petición justa ante la autoridad más alta disponible, y esa valentía cambió la ley para siempre.",
+    endings: {
+      confidence: {
+        ending: "Hablas con total claridad ante los líderes de Israel: 'no se elimine el nombre de nuestro padre... danos heredad', presentando tu caso sin titubear. Moisés lleva el caso ante Dios, quien responde: 'bien dicen las hijas de Zelofehad... dales la posesión de una heredad.' Se establece una nueva ley de herencia para todo Israel.",
+        reflection: "Tu versión de las hijas de Zelofehad no dejó que lo inusual de su petición las detuviera. A veces cambiar una norma empieza simplemente con pedirlo en voz alta y clara.",
+      },
+      struggle: {
+        ending: "Sienten el peso real de pedir algo que la costumbre no contemplaba, sabiendo que están pidiendo un cambio a una norma establecida, pero deciden que vale la pena intentarlo por el nombre de su padre. Moisés lleva el caso ante Dios, quien responde: 'bien dicen las hijas de Zelofehad... dales la posesión de una heredad.' Se establece una nueva ley de herencia para todo Israel.",
+        reflection: "Tu versión de las hijas de Zelofehad sintió el peso de ir contra la costumbre y decidió pedir de todas formas. El cambio casi nunca se siente cómodo mientras se está pidiendo — se siente justo después.",
+      },
+    },
   },
 
   // ---- Era: Conquista y Jueces (nuevos) ----
@@ -2337,12 +2407,22 @@ const EXPERIENCES_EN = [
     scenes: [{
       text: "You stay in the distance, watching, when you see Pharaoh's daughter approach to bathe and discover the basket.",
       choices: [
-        { label: "Approach boldly and offer to find a Hebrew nurse", feedback: "You approach the princess and ask if she'd like you to find a nurse. She agrees, and you run to bring your own mother." },
-        { label: "Hesitate for a moment before approaching Pharaoh's daughter", feedback: "The risk of speaking to Egyptian royalty is real, but you decide to step in anyway for your brother's sake." },
+        { label: "Approach boldly and offer to find a Hebrew nurse", feedback: "You approach the princess and ask if she'd like you to find a nurse. She agrees, and you run to bring your own mother.", path: "confidence" },
+        { label: "Hesitate for a moment before approaching Pharaoh's daughter", feedback: "The risk of speaking to Egyptian royalty is real, but you decide to step in anyway for your brother's sake.", path: "struggle" },
       ],
     }],
     ending: "Thanks to your initiative, your own mother raises Moses in his early years, inside the Egyptian palace. Years later, Miriam leads the women of Israel in a victory song after crossing the Red Sea.",
     reflection: "A quick act of courage from a young girl changed the course of an entire people's history.",
+    endings: {
+      confidence: {
+        ending: "You approach Pharaoh's daughter boldly and offer to find a Hebrew nurse, without hesitating. Thanks to your initiative, your own mother raises Moses in his early years, inside the Egyptian palace. Years later, Miriam leads the women of Israel in a victory song after crossing the Red Sea.",
+        reflection: "Your version of Miriam acted without hesitation at the decisive moment. Sometimes the window to act is so brief that only immediate courage can seize it.",
+      },
+      struggle: {
+        ending: "You hesitate for a moment before approaching Pharaoh's daughter, aware of the real risk of speaking to Egyptian royalty, but decide to step in anyway. Thanks to your initiative, your own mother raises Moses in his early years, inside the Egyptian palace. Years later, Miriam leads the women of Israel in a victory song after crossing the Red Sea.",
+        reflection: "Your version of Miriam felt the real fear of the risk and acted anyway. Courage doesn't need to arrive without doubt to be real.",
+      },
+    },
   },
   {
     id: "aaron-calf",
@@ -2355,12 +2435,22 @@ const EXPERIENCES_EN = [
     scenes: [{
       text: "The people pressure you: 'Make us gods who will go before us, because we don't know what has happened to this Moses.'",
       choices: [
-        { label: "Give in to the pressure and make a golden calf to calm them", feedback: "You collect the people's gold and shape a calf, saying, 'Israel, this is your god who brought you out of Egypt.'" },
-        { label: "Feel the pressure but wonder whether this is right", feedback: "You know this isn't right, but fear of the crowd outweighs the firmness you should have as a leader." },
+        { label: "Give in to the pressure and make a golden calf to calm them", feedback: "You collect the people's gold and shape a calf, saying, 'Israel, this is your god who brought you out of Egypt.'", path: "confidence" },
+        { label: "Feel the pressure but wonder whether this is right", feedback: "You know this isn't right, but fear of the crowd outweighs the firmness you should have as a leader.", path: "struggle" },
       ],
     }],
     ending: "Moses comes down the mountain, sees the idolatry, and shatters the tablets of the Law. Aaron tries to justify himself, but the sin costs the whole people dearly. Even so, God lets him continue as high priest.",
     reflection: "Aaron gave in to group pressure at the worst possible moment — a reminder that leadership sometimes requires resisting the crowd, not pleasing it.",
+    endings: {
+      confidence: {
+        ending: "You give in to the pressure without further resistance and make the golden calf to calm the people: 'Israel, this is your god who brought you out of Egypt.' Moses comes down the mountain, sees the idolatry, and shatters the tablets of the Law. Aaron tries to justify himself, but the sin costs the whole people dearly. Even so, God lets him continue as high priest.",
+        reflection: "Your version of Aaron didn't even pause to question whether giving in was right. A leader who doesn't examine what's being demanded ends up giving the crowd what it wants, not what it needs.",
+      },
+      struggle: {
+        ending: "You feel the pressure and know this isn't right, but fear of the crowd outweighs the firmness you should have as a leader, and you end up making the calf anyway. Moses comes down the mountain, sees the idolatry, and shatters the tablets of the Law. Aaron tries to justify himself, but the sin costs the whole people dearly. Even so, God lets him continue as high priest.",
+        reflection: "Your version of Aaron knew it was wrong and gave in anyway. Recognizing the mistake in the moment is worthless if it doesn't change the decision that follows.",
+      },
+    },
   },
   {
     id: "joshua-jericho",
@@ -2391,12 +2481,22 @@ const EXPERIENCES_EN = [
     scenes: [{
       text: "Your donkey suddenly stops on the road, veers off, and then lies down, without you being able to see the angel of God blocking her path with a sword.",
       choices: [
-        { label: "Strike the donkey in anger for her strange behavior", feedback: "You beat the animal three times, frustrated, not understanding what she can see: an angel of the Lord blocking your way." },
-        { label: "Stop to think about why the donkey is acting this way, instead of reacting immediately", feedback: "For a moment you consider that something strange is happening, though the habit of demanding instant obedience weighs more." },
+        { label: "Strike the donkey in anger for her strange behavior", feedback: "You beat the animal three times, frustrated, not understanding what she can see: an angel of the Lord blocking your way.", path: "confidence" },
+        { label: "Stop to think about why the donkey is acting this way, instead of reacting immediately", feedback: "For a moment you consider that something strange is happening, though the habit of demanding instant obedience weighs more.", path: "struggle" },
       ],
     }],
     ending: "God opens the donkey's mouth, and she rebukes you for the beating, and then opens your own eyes to see the angel. You end up blessing Israel instead of cursing it, exactly as God had ordered.",
     reflection: "Sometimes God's warning comes through the most unexpected channels, and the real question is whether we're willing to see it.",
+    endings: {
+      confidence: {
+        ending: "You strike the donkey in anger three times, not understanding what she alone can see. God opens the donkey's mouth, and she rebukes you for the beating, and then opens your own eyes to see the angel. You end up blessing Israel instead of cursing it, exactly as God had ordered.",
+        reflection: "Your version of Balaam reacted with anger before asking why. Sometimes what we call a leader's instinct is just the habit of demanding obedience without stopping to look at what someone else sees.",
+      },
+      struggle: {
+        ending: "You stop to think about why the donkey is acting this way, even though the habit of demanding instant obedience weighs more in the moment. God opens the donkey's mouth, and she rebukes you for the beating, and then opens your own eyes to see the angel. You end up blessing Israel instead of cursing it, exactly as God had ordered.",
+        reflection: "Your version of Balaam at least paused to consider that something strange was happening, before God showed him plainly. That pause, brief as it was, was the first step toward seeing what he couldn't before.",
+      },
+    },
   },
   {
     id: "caleb",
@@ -2409,12 +2509,22 @@ const EXPERIENCES_EN = [
     scenes: [{
       text: "Back with the people, the other ten spies spread fear: 'the land devours us, and all the people we saw are of great size.' The people begin to weep and rebel.",
       choices: [
-        { label: "Speak with confidence: 'let us go up and take possession, for we can certainly do it'", feedback: "You stand before the frightened people and speak with a confidence that comes not from ignoring the danger, but from knowing God." },
-        { label: "Feel the temptation to join the camp's general fear", feedback: "Collective fear is contagious, but you decide that what you saw of God's promise outweighs what you saw of the giants." },
+        { label: "Speak with confidence: 'let us go up and take possession, for we can certainly do it'", feedback: "You stand before the frightened people and speak with a confidence that comes not from ignoring the danger, but from knowing God.", path: "confidence" },
+        { label: "Feel the temptation to join the camp's general fear", feedback: "Collective fear is contagious, but you decide that what you saw of God's promise outweighs what you saw of the giants.", path: "struggle" },
       ],
     }],
     ending: "The people don't listen to you, and that entire generation wanders 40 years in the desert for their unbelief. But Caleb and Joshua are the only ones of that generation who finally enter the Promised Land.",
     reflection: "Caleb saw the same giants as everyone else, but chose to interpret them in light of God's promise instead of fear.",
+    endings: {
+      confidence: {
+        ending: "You speak with unshakable confidence: 'let us go up and take possession, for we can certainly do it,' without the camp's fear moving you even slightly. The people don't listen to you, and that entire generation wanders 40 years in the desert for their unbelief. But Caleb and Joshua are the only ones of that generation who finally enter the Promised Land.",
+        reflection: "Your version of Caleb didn't need to resist the temptation of collective fear because he simply never let it in. There's a kind of faith that doesn't even negotiate with fear.",
+      },
+      struggle: {
+        ending: "You feel the real temptation to join the camp's general fear, but decide that what you saw of God's promise outweighs what you saw of the giants. The people don't listen to you, and that entire generation wanders 40 years in the desert for their unbelief. But Caleb and Joshua are the only ones of that generation who finally enter the Promised Land.",
+        reflection: "Your version of Caleb felt the pull of collective fear and decided not to follow it. Faith isn't always the absence of temptation — sometimes it's the conscious decision not to join it.",
+      },
+    },
   },
   {
     id: "jethro",
@@ -2427,12 +2537,22 @@ const EXPERIENCES_EN = [
     scenes: [{
       text: "You see Moses exhausted, with an endless line of people waiting their turn. You recognize this pace isn't sustainable for anyone.",
       choices: [
-        { label: "Advise Moses honestly: 'what you are doing is not good; you will surely wear yourself out'", feedback: "You speak frankly, despite being his father-in-law and not his superior, because you see a problem that he, in the middle of exhaustion, can't see." },
-        { label: "Carefully suggest a system of lesser judges to share the load", feedback: "You propose appointing capable men over groups of thousands, hundreds, fifties and tens, so only the hard cases reach him." },
+        { label: "Advise Moses honestly: 'what you are doing is not good; you will surely wear yourself out'", feedback: "You speak frankly, despite being his father-in-law and not his superior, because you see a problem that he, in the middle of exhaustion, can't see.", path: "confidence" },
+        { label: "Carefully suggest a system of lesser judges to share the load", feedback: "You propose appointing capable men over groups of thousands, hundreds, fifties and tens, so only the hard cases reach him.", path: "struggle" },
       ],
     }],
     ending: "Moses listens to your advice and puts it into practice right away, easing his burden and serving the whole people better.",
     reflection: "Sometimes the most valuable advice comes from someone outside the situation, who can clearly see what exhaustion keeps us from noticing.",
+    endings: {
+      confidence: {
+        ending: "You speak to Moses with total frankness: 'what you are doing is not good; you will surely wear yourself out,' without softening the message despite being his father-in-law and not his superior. Moses listens to your advice and puts it into practice right away, easing his burden and serving the whole people better.",
+        reflection: "Your version of Jethro told the truth without hedging, even risking the relationship. Sometimes loving someone means telling them exactly what they don't want but need to hear.",
+      },
+      struggle: {
+        ending: "You carefully suggest a system of lesser judges, proposing to appoint capable men over groups of thousands, hundreds, fifties and tens, so only the hard cases reach him. Moses listens to your advice and puts it into practice right away, easing his burden and serving the whole people better.",
+        reflection: "Your version of Jethro didn't just name the problem — he offered a concrete, measured solution. Sometimes the most useful advice isn't the most direct, but the most practical.",
+      },
+    },
   },
   {
     id: "korah",
@@ -2445,12 +2565,22 @@ const EXPERIENCES_EN = [
     scenes: [{
       text: "You come before Moses with your group and claim: 'the whole congregation is holy... why then do you set yourselves above the Lord's assembly?'",
       choices: [
-        { label: "Insist on your claim, convinced you deserve the same place as Moses and Aaron", feedback: "You hold your position firmly, sure that Moses' leadership is no more legitimate than yours." },
-        { label: "Feel a pang of doubt about challenging the one God himself had called", feedback: "For an instant you wonder if this is really about equality or about your own desire for power, but you press the claim anyway." },
+        { label: "Insist on your claim, convinced you deserve the same place as Moses and Aaron", feedback: "You hold your position firmly, sure that Moses' leadership is no more legitimate than yours.", path: "confidence" },
+        { label: "Feel a pang of doubt about challenging the one God himself had called", feedback: "For an instant you wonder if this is really about equality or about your own desire for power, but you press the claim anyway.", path: "struggle" },
       ],
     }],
     ending: "God causes the earth to open and swallow Korah, Dathan, Abiram, and their families, as a clear sign to the whole people about the leadership God himself had established.",
     reflection: "Korah's story is a warning about confusing a personal desire for power with a genuine claim of justice.",
+    endings: {
+      confidence: {
+        ending: "You insist on your claim with total certainty, convinced you deserve the same place as Moses and Aaron. God causes the earth to open and swallow Korah, Dathan, Abiram, and their families, as a clear sign to the whole people about the leadership God himself had established.",
+        reflection: "Your version of Korah never doubted he was right. Total conviction of being right is no guarantee that you are — sometimes it's a sign you haven't examined it closely enough.",
+      },
+      struggle: {
+        ending: "You feel a genuine pang of doubt about challenging the one God himself had called, wondering if this is really about equality or about your own desire for power — but you press the claim anyway. God causes the earth to open and swallow Korah, Dathan, Abiram, and their families, as a clear sign to the whole people about the leadership God himself had established.",
+        reflection: "Your version of Korah did feel that honest doubt, and ignored it. Noticing an uncomfortable question about our own motives is worthless if we decide not to answer it.",
+      },
+    },
   },
   {
     id: "zelophehads-daughters",
@@ -2463,12 +2593,22 @@ const EXPERIENCES_EN = [
     scenes: [{
       text: "Along with your sisters, you decide to appear before Moses, the priest Eleazar, and all the leaders of Israel, at the entrance of the tabernacle, to make your case.",
       choices: [
-        { label: "Speak clearly: 'do not let our father's name disappear... give us property'", feedback: "You present your case before the highest leaders of the people, asking for something no woman had asked for quite that way before." },
-        { label: "Feel the weight of asking for something custom didn't allow", feedback: "You know you're asking for a change to an established norm, but decide it's worth trying for your father's name." },
+        { label: "Speak clearly: 'do not let our father's name disappear... give us property'", feedback: "You present your case before the highest leaders of the people, asking for something no woman had asked for quite that way before.", path: "confidence" },
+        { label: "Feel the weight of asking for something custom didn't allow", feedback: "You know you're asking for a change to an established norm, but decide it's worth trying for your father's name.", path: "struggle" },
       ],
     }],
     ending: "Moses brings the case before God, who answers: 'the daughters of Zelophehad are right... give them property as an inheritance.' A new inheritance law is established for all of Israel.",
     reflection: "Five women brought a just petition before the highest authority available, and that courage changed the law forever.",
+    endings: {
+      confidence: {
+        ending: "You speak with total clarity before the leaders of Israel: 'do not let our father's name disappear... give us property,' presenting your case without hesitation. Moses brings the case before God, who answers: 'the daughters of Zelophehad are right... give them property as an inheritance.' A new inheritance law is established for all of Israel.",
+        reflection: "Your version of the daughters of Zelophehad didn't let how unusual their request was stop them. Sometimes changing a norm starts simply by asking for it out loud and clearly.",
+      },
+      struggle: {
+        ending: "You feel the real weight of asking for something custom didn't allow, knowing you're asking for a change to an established norm, but decide it's worth trying for your father's name. Moses brings the case before God, who answers: 'the daughters of Zelophehad are right... give them property as an inheritance.' A new inheritance law is established for all of Israel.",
+        reflection: "Your version of the daughters of Zelophehad felt the weight of going against custom and asked anyway. Change almost never feels comfortable while you're asking for it — it feels right only afterward.",
+      },
+    },
   },
 
   // ---- Era: Conquest and Judges (new) ----
